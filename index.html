@@ -240,6 +240,7 @@ nav {
 .card-btn-primary:hover { opacity: 0.88; }
 .card-btn-continue { background: var(--blue); color: #fff; border-color: var(--blue); justify-content: center; font-weight: 600; width: 100%; font-size: 14px; }
 .card-btn-continue:hover { opacity: 0.88; text-decoration: none; }
+.card-btn-cert { flex-shrink: 0; white-space: nowrap; font-weight: 600; }
 .card-btn-icon { width: 40px; min-height: 40px; padding: 0; justify-content: center; flex-shrink: 0; }
 
 /* Footer note */
@@ -480,18 +481,24 @@ const COURSES = [
   {id:'vectordb-certified',name:'Vector DBs',fullName:'Vector Databases: Embeddings to Applications',  icon:'VD', color:'#1565C0', colorDim:'#E8F4FD', provider:'DeepLearning.AI', cost:'Free', totalDays:10, tags:['Vector Databases','Weaviate','Embeddings','RAG'], domains:['AI','Data'], examLink:'https://www.deeplearning.ai/short-courses/vector-databases-embeddings-to-applications/'}
 ];
 
+// Some course pages write status 'complete', most write 'completed'; normalise to 'completed'.
+function normaliseProgress(p) {
+  if (p && p.status === 'complete') p.status = 'completed';
+  return p;
+}
+
 function getProgress(id) {
   try {
     const s = localStorage.getItem('cj_summary_' + id);
-    if (s) return JSON.parse(s);
+    if (s) return normaliseProgress(JSON.parse(s));
     const d = JSON.parse(localStorage.getItem('cj_' + id + '_v1') || 'null');
-    if (d) return {
+    if (d) return normaliseProgress({
       status: d.status || 'not_started',
       completed: (d.completed || []).length,
       totalHours: Object.values(d.hours || {}).reduce((a, b) => a + b, 0),
       startDate: d.startDate,
       lastActivity: d.lastActivity
-    };
+    });
   } catch(e) {}
   return { status: 'not_started', completed: 0, totalHours: 0, startDate: null, lastActivity: null };
 }
@@ -645,6 +652,7 @@ function renderGrid() {
       ${nextHint || `<div class="card-extras">${ago ? 'Active ' + ago : p.totalHours > 0 ? p.totalHours.toFixed(1) + ' h logged' : ''}</div>`}
       <div class="card-footer">
         <a class="${actionClass}" href="courses/${c.id}/index.html" aria-label="${ariaAction}">${actionLabel}</a>
+        ${p.status === 'completed' ? `<a class="card-btn card-btn-ghost card-btn-cert" href="certificate.html?c=${encodeURIComponent(c.id)}&t=${encodeURIComponent(c.fullName)}" aria-label="Get your ${c.fullName} certificate" title="Get your certificate">🎓 Certificate</a>` : ''}
         <a class="card-btn card-btn-ghost card-btn-icon" href="${c.examLink}" target="_blank" aria-label="Open ${c.name} exam page" title="Exam / official docs"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
       </div>
     </div>`;
