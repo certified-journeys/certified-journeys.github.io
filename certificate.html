@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journey complete · certified-journeys</title>
+<meta name="description" content="A self-reported study record from certified-journeys: free, open-source certification trackers.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand: #1a1a2e;
+  --brand-dim: #eeeef5;
+  --green: #16a37f;
+  --green-dim: #dcf5ed;
+  --blue: #2563eb;
+  --bg: #F5F4F0;
+  --surface: #ffffff;
+  --surface2: #EEECE5;
+  --surface3: #E8E6DF;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.16);
+  --text: #18181A;
+  --text2: #52524E;
+  --text3: #767676;
+  --radius: 14px; --radius-sm: 9px; --radius-xs: 5px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #6d63e8; --brand-dim: #1e1e3a;
+    --bg: #111113; --surface: #1C1C1F; --surface2: #252528; --surface3: #2c2c30;
+    --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.15);
+    --text: #F0EFEA; --text2: #A09F9B; --text3: #767676;
+    --green-dim: #0a2e20;
+    --shadow: 0 1px 3px rgba(0,0,0,0.25), 0 4px 16px rgba(0,0,0,0.15);
+  }
+}
+[data-theme="dark"] {
+  --brand: #6d63e8; --brand-dim: #1e1e3a;
+  --bg: #111113; --surface: #1C1C1F; --surface2: #252528; --surface3: #2c2c30;
+  --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.15);
+  --text: #F0EFEA; --text2: #A09F9B; --text3: #767676;
+  --green-dim: #0a2e20;
+  --shadow: 0 1px 3px rgba(0,0,0,0.25), 0 4px 16px rgba(0,0,0,0.15);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: clamp(14px, 0.9vw + 10.5px, 16px); }
+body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+[hidden] { display: none !important; }
+
+nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.85); border-bottom: 1px solid var(--border); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) nav { background: rgba(26,26,26,0.85); } }
+[data-theme="dark"] nav { background: rgba(26,26,26,0.85); }
+.nav-inner { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; letter-spacing: -0.025em; color: var(--text); text-decoration: none; }
+.nav-brand:hover { text-decoration: none; opacity: 0.85; }
+.brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; flex-shrink: 0; box-shadow: 0 1px 4px rgba(26,26,46,0.25); }
+.theme-btn { width: 34px; height: 34px; border-radius: 99px; flex-shrink: 0; border: 1px solid var(--border2); background: none; color: var(--text2); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s; }
+.theme-btn:hover { background: var(--surface2); color: var(--text); }
+
+.page { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+/* Certificate */
+.cert {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 3rem 2.5rem; text-align: center; position: relative; overflow: hidden;
+}
+.cert::before { content: ''; position: absolute; inset: 10px; border: 1px solid var(--border2); border-radius: var(--radius-sm); pointer-events: none; }
+.cert-mark { width: 52px; height: 52px; border-radius: 12px; margin: 0 auto 1.25rem; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+.cert-eyebrow { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); font-weight: 500; }
+.cert-title { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin: 0.4rem 0 1.5rem; }
+.cert-label { font-size: 14px; color: var(--text2); }
+.cert-name { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; margin: 0.25rem 0 1rem; overflow-wrap: anywhere; }
+.cert-course { font-size: clamp(1.1rem, 2.4vw, 1.35rem); font-weight: 600; margin-top: 0.25rem; overflow-wrap: anywhere; }
+.cert-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem 2.25rem; margin: 2rem 0 1.5rem; }
+.cert-stat-v { font-family: 'DM Mono', monospace; font-size: 1.15rem; font-weight: 500; }
+.cert-stat-l { font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+.cert-note { font-size: 12px; color: var(--text3); max-width: 460px; margin: 0 auto; }
+.cert-link { display: inline-block; margin-top: 0.75rem; font-size: 13px; }
+
+/* Panels (form / states / share) */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 2rem; text-align: center; }
+.panel h1 { font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.panel p { color: var(--text2); font-size: 15px; }
+.panel-actions { margin-top: 1.25rem; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.field { margin: 1.5rem auto 0; max-width: 380px; text-align: left; }
+.field label { display: block; font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px; }
+.field input { width: 100%; font: inherit; font-size: 15px; padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: var(--bg); color: var(--text); }
+.field input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.field-hint { font-size: 12px; color: var(--text3); margin-top: 6px; }
+
+.btn { font: inherit; font-size: 14px; font-weight: 600; padding: 10px 18px; min-height: 42px; border-radius: 99px; border: 1px solid var(--border2); background: none; color: var(--text2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s; text-decoration: none; }
+.btn:hover { background: var(--surface2); color: var(--text); text-decoration: none; }
+.btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand); color: #fff; opacity: 0.88; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.share { margin-top: 1.25rem; }
+.share-url { display: flex; gap: 8px; margin-top: 1rem; }
+.share-url input { flex: 1; min-width: 0; font-family: 'DM Mono', monospace; font-size: 12px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: var(--surface); color: var(--text2); }
+.share-status { font-size: 13px; color: var(--green); min-height: 1.4em; margin-top: 6px; text-align: center; }
+
+@media (max-width: 600px) {
+  .page { padding: 1.5rem 1rem 3rem; }
+  .cert { padding: 2.25rem 1.25rem; }
+  .panel { padding: 1.5rem 1.1rem; }
+  .share-url { flex-direction: column; }
+}
+
+@media print {
+  @page { size: landscape; margin: 12mm; }
+  html, body { background: #fff !important; color: #18181A !important; }
+  nav, .no-print, .share { display: none !important; }
+  .page { max-width: none; padding: 0; }
+  .cert { box-shadow: none; border-color: rgba(0,0,0,0.16); background: #fff; color: #18181A; padding: 2.5rem 3rem; page-break-inside: avoid; }
+  .cert-mark { background: #1a1a2e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cert-label, .cert-stat-l, .cert-note { color: #52524E !important; }
+}
+</style>
+<script>(function(){try{var t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <div class="brand-mark">CJ</div>
+      certified-journeys
+    </a>
+    <button class="theme-btn" id="theme-btn" aria-label="Switch to dark mode" onclick="toggleTheme()"></button>
+  </div>
+</nav>
+
+<main class="page">
+
+  <!-- Shared / generated certificate -->
+  <section id="view-cert" hidden>
+    <article class="cert" aria-labelledby="cert-title">
+      <div class="cert-mark" aria-hidden="true">CJ</div>
+      <div class="cert-eyebrow">certified-journeys</div>
+      <h1 class="cert-title" id="cert-title">Journey complete</h1>
+      <div class="cert-label">This records that</div>
+      <div class="cert-name" id="cert-name"></div>
+      <div class="cert-label">completed every day of the study journey</div>
+      <div class="cert-course" id="cert-course"></div>
+      <div class="cert-stats">
+        <div><div class="cert-stat-v" id="cert-date"></div><div class="cert-stat-l">Completed</div></div>
+        <div id="cert-days-wrap"><div class="cert-stat-v" id="cert-days"></div><div class="cert-stat-l">Days</div></div>
+        <div id="cert-hours-wrap"><div class="cert-stat-v" id="cert-hours"></div><div class="cert-stat-l">Hours logged</div></div>
+      </div>
+      <p class="cert-note">Self-reported study record — not an official vendor certification.</p>
+      <a class="cert-link no-print" id="cert-course-link" href="index.html">Start this journey for free →</a>
+    </article>
+
+    <div class="share" id="share" hidden>
+      <div class="share-url">
+        <input id="share-input" type="text" readonly aria-label="Your certificate link">
+        <button class="btn btn-primary" id="copy-btn" type="button">Copy link</button>
+      </div>
+      <div class="panel-actions">
+        <a class="btn" id="linkedin-btn" href="#" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <button class="btn" id="print-btn" type="button">Print / Save as PDF</button>
+      </div>
+      <div class="share-status" id="share-status" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Owner: enter name -->
+  <section id="view-form" class="panel" hidden>
+    <h1>🎓 You finished <span id="form-course"></span></h1>
+    <p>Create a certificate with a link you can share.</p>
+    <form id="cert-form" novalidate>
+      <div class="field">
+        <label for="name-input">Name on the certificate</label>
+        <input id="name-input" type="text" maxlength="80" autocomplete="name" required>
+        <div class="field-hint">Shown publicly to anyone with the link. Nothing is sent to a server.</div>
+      </div>
+      <div class="panel-actions">
+        <button class="btn btn-primary" id="create-btn" type="submit" disabled>Create my certificate</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Owner: journey not finished -->
+  <section id="view-locked" class="panel" hidden>
+    <h1>Not finished yet</h1>
+    <p>Finish all days of this journey to unlock your certificate.</p>
+    <div class="panel-actions"><a class="btn btn-primary" id="locked-link" href="index.html">Go to the journey →</a></div>
+  </section>
+
+  <!-- Bad link -->
+  <section id="view-invalid" class="panel" hidden>
+    <h1>This certificate link is incomplete</h1>
+    <p>It may have been cut off when it was copied.</p>
+    <div class="panel-actions"><a class="btn btn-primary" href="index.html">Browse journeys →</a></div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var MAX = 80;
+  var ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
+
+  function clean(v) {
+    if (v == null) return '';
+    return String(v).replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, MAX);
+  }
+  function $(id) { return document.getElementById(id); }
+  function show(id) { ['view-cert', 'view-form', 'view-locked', 'view-invalid'].forEach(function (v) { $(v).hidden = v !== id; }); }
+
+  function titleFromId(id) {
+    return id.replace(/-certified$/, '').split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+  }
+  function courseHref(id) { return 'courses/' + encodeURIComponent(id) + '/index.html'; }
+
+  function isoDate(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || '');
+    if (!m) return '';
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if (isNaN(d) || d.getUTCMonth() !== +m[2] - 1) return '';
+    return m[1] + '-' + m[2] + '-' + m[3];
+  }
+  function prettyDate(iso) {
+    var p = iso.split('-');
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  }
+  function toIsoDay(v) {
+    if (v == null || v === '') return '';
+    var d = new Date(v);
+    return isNaN(d) ? '' : d.toISOString().slice(0, 10);
+  }
+  function num(v) {
+    var n = parseFloat(v);
+    return isFinite(n) && n >= 0 && n < 100000 ? n : null;
+  }
+
+  function readSummary(id) {
+    try {
+      var s = JSON.parse(localStorage.getItem('cj_summary_' + id) || 'null');
+      if (s) return s;
+      var d = JSON.parse(localStorage.getItem('cj_' + id + '_v1') || 'null');
+      if (d) return {
+        status: d.status, completed: (d.completed || []).length,
+        totalHours: Object.values(d.hours || {}).reduce(function (a, b) { return a + (+b || 0); }, 0),
+        completedAt: d.completedAt, lastActivity: d.lastActivity
+      };
+    } catch (e) {}
+    return null;
+  }
+  function isComplete(s) {
+    if (!s) return false;
+    if (s.status === 'complete' || s.status === 'completed') return true;
+    return !!(s.total && s.completed >= s.total);
+  }
+  function completionDay(s) {
+    var latest = '';
+    var ca = s.completedAt || {};
+    Object.keys(ca).forEach(function (k) { var d = toIsoDay(ca[k]); if (d > latest) latest = d; });
+    return latest || toIsoDay(s.lastActivity) || new Date().toISOString().slice(0, 10);
+  }
+
+  function buildUrl(o) {
+    var q = new URLSearchParams();
+    q.set('c', o.c); q.set('n', o.n); q.set('d', o.d);
+    if (o.h != null) q.set('h', String(Math.round(o.h * 10) / 10));
+    if (o.days) q.set('days', String(o.days));
+    q.set('t', o.t);
+    return location.origin + location.pathname + '?' + q.toString();
+  }
+
+  function renderCert(o, owner) {
+    $('cert-name').textContent = o.n;
+    $('cert-course').textContent = o.t;
+    $('cert-date').textContent = prettyDate(o.d);
+    $('cert-days-wrap').hidden = !o.days;
+    $('cert-days').textContent = o.days ? String(o.days) : '';
+    $('cert-hours-wrap').hidden = o.h == null;
+    $('cert-hours').textContent = o.h == null ? '' : String(Math.round(o.h * 10) / 10);
+    $('cert-course-link').href = courseHref(o.c);
+    document.title = o.n + ' completed ' + o.t + ' · certified-journeys';
+    if (owner) {
+      var url = buildUrl(o);
+      $('share-input').value = url;
+      $('linkedin-btn').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
+      $('share').hidden = false;
+      try { history.replaceState(null, '', url); } catch (e) {}
+    }
+    show('view-cert');
+  }
+
+  var q = new URLSearchParams(location.search);
+  var c = clean(q.get('c')).toLowerCase();
+  var n = clean(q.get('n'));
+  var t = clean(q.get('t'));
+
+  if (!ID_RE.test(c)) { show('view-invalid'); return; }
+  if (!t) t = titleFromId(c);
+
+  if (n) {
+    // Shared link: render from params only.
+    var d = isoDate(q.get('d'));
+    if (!d) { show('view-invalid'); return; }
+    var days = parseInt(q.get('days'), 10);
+    renderCert({ c: c, n: n, t: t, d: d, h: num(q.get('h')), days: days > 0 && days < 1000 ? days : null }, false);
+    return;
+  }
+
+  // Owner mode: needs a completed journey in this browser.
+  var s = readSummary(c);
+  if (!isComplete(s)) {
+    $('locked-link').href = courseHref(c);
+    show('view-locked');
+    return;
+  }
+  $('form-course').textContent = t;
+  var input = $('name-input'), create = $('create-btn');
+  input.addEventListener('input', function () { create.disabled = !clean(input.value); });
+  $('cert-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = clean(input.value);
+    if (!name) return;
+    renderCert({
+      c: c, n: name, t: t, d: completionDay(s),
+      h: num(s.totalHours), days: s.total || s.completed || null
+    }, true);
+  });
+  show('view-form');
+  input.focus();
+
+  $('copy-btn').addEventListener('click', function () {
+    var url = $('share-input').value, status = $('share-status');
+    function done() { status.textContent = 'Link copied ✓'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { $('share-input').select(); status.textContent = 'Press Ctrl+C / ⌘C to copy'; });
+    } else { $('share-input').select(); try { document.execCommand('copy'); done(); } catch (err) { status.textContent = 'Press Ctrl+C / ⌘C to copy'; } }
+  });
+  $('print-btn').addEventListener('click', function () { window.print(); });
+})();
+
+// Theme toggle (same behaviour and storage key as the homepage)
+var MOON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+var SUN  = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+function getEffectiveTheme() {
+  var t = document.documentElement.getAttribute('data-theme');
+  if (t) return t;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+function applyThemeBtn() {
+  var btn = document.getElementById('theme-btn');
+  var dark = getEffectiveTheme() === 'dark';
+  btn.innerHTML = dark ? SUN : MOON;
+  btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+function toggleTheme() {
+  var next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('cj-theme', next); } catch (e) {}
+  applyThemeBtn();
+}
+applyThemeBtn();
+</script>
+</body>
+</html>
