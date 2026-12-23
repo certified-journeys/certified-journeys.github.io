@@ -347,6 +347,9 @@ nav {
   .filter-btn, .card-btn, #course-search, .nav-sync, .nav-brand, .modal-input { min-height: 44px; }
   .theme-btn, .card-btn-icon, .modal-close-btn, .search-clear { min-width: 44px; min-height: 44px; }
 }
+/* Visible keyboard focus; calmer motion when the system asks for it */
+:focus-visible{outline:2px solid var(--blue)!important;outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 </style>
 <script>(function(){const t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 <meta name="google-site-verification" content="aVAG8ZuwE6QcUtuPTgnaH5jx9ImeqhDjYT-u8GaKBmk" />

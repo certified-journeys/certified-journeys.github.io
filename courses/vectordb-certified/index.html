@@ -74,6 +74,9 @@ nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.85);border-bo
   .task-tick::before{content:'';position:absolute;inset:-13px;}
   .task-link{padding:13px 16px;margin:-13px -8px -13px 0;}
 }
+/* Visible keyboard focus; calmer motion when the system asks for it */
+:focus-visible{outline:2px solid var(--blue-dark)!important;outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 </style>
 <script>(function(){const t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
