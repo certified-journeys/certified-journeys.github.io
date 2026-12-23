@@ -339,6 +339,9 @@ nav {
 .card-icon { background: var(--c-dim); color: color-mix(in srgb, var(--c) 50%, #000); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card-icon { background: color-mix(in srgb, var(--c) 22%, var(--surface)); color: color-mix(in srgb, var(--c) 45%, #fff); } }
 [data-theme="dark"] .card-icon { background: color-mix(in srgb, var(--c) 22%, var(--surface)); color: color-mix(in srgb, var(--c) 45%, #fff); }
+/* Phones: keep the nav on one line (the hero already links to GitHub) */
+.nav-brand, .nav-sync { white-space: nowrap; }
+@media (max-width: 480px) { .nav-gh-icon { display: none; } }
 </style>
 <script>(function(){const t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 <meta name="google-site-verification" content="aVAG8ZuwE6QcUtuPTgnaH5jx9ImeqhDjYT-u8GaKBmk" />

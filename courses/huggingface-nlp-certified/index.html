@@ -257,6 +257,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 /* Reset btn */
 .reset-btn{font-size:11px;padding:4px 10px;border-radius:99px;border:.5px solid var(--border2);background:none;color:var(--text3);cursor:pointer;font-family:inherit;}
 .reset-btn:hover{background:var(--coral-light);color:var(--coral-dark);border-color:var(--coral);}
+/* Phones: full day titles, no orphaned stat */
+@media(max-width:640px){
+  .day-title{white-space:normal;overflow:visible;line-height:1.35;}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
 </style>
 <script>(function(){const t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
