@@ -8,9 +8,9 @@
 <style>
 
 :root{
-  --green:#D97757;--green-light:#FAEDE8;--green-dark:#993C1D;
+  --green:#D97757;--green-light:#FAEDE8;--green-dark:#993C1D;--accent-fill:#993C1D;
   --blue:#378ADD;--blue-light:#EAF3FD;--blue-dark:#185FA5;
-  --amber:#BA7517;--amber-light:#FDF3E3;
+  --amber:#BA7517;--amber-light:#FDF3E3;--amber-dark:#8A5410;
   --coral:#D85A30;--coral-light:#FAEDE8;--coral-dark:#993C1D;
   --purple:#7F77DD;--purple-light:#EEEDFE;
   --orange:#E8890C;--orange-light:#FEF3E2;
@@ -29,6 +29,7 @@
   --green-light:#2A1005;--blue-light:#061E38;--amber-light:#221900;
   --coral-light:#2A0E05;--purple-light:#161440;--orange-light:#1F1200;--teal-light:#021E26;
   --green-dark:#DD724E;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
 }}
 [data-theme="dark"]{
   --bg:#111113;--surface:#1C1C1F;--surface2:#252528;--surface3:#2E2E33;
@@ -37,6 +38,7 @@
   --green-light:#2A1005;--blue-light:#061E38;--amber-light:#221900;
   --coral-light:#2A0E05;--purple-light:#161440;--orange-light:#1F1200;--teal-light:#021E26;
   --green-dark:#DD724E;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
 }
 /* Nav */
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.85);border-bottom:0.5px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
@@ -87,21 +89,21 @@ code{font-family:'DM Mono',monospace;background:var(--surface2);padding:1px 5px;
 .bar-fill{height:100%;border-radius:99px;background:var(--green);transition:width .7s cubic-bezier(.4,0,.2,1);}
 .readiness{margin-top:8px;font-size:14px;color:var(--text2);}
 .readiness span{font-weight:500;}
-.readiness.ready span{color:var(--green);}
-.readiness.close span{color:var(--amber);}
-.readiness.early span{color:var(--coral);}
+.readiness.ready span{color:var(--green-dark);}
+.readiness.close span{color:var(--amber-dark);}
+.readiness.early span{color:var(--coral-dark);}
 .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:1.25rem;}
 .stat{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:.9rem;}
 .stat-label{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
 .stat-val{font-size:20px;font-weight:600;color:var(--text);letter-spacing:-.02em;font-family:'DM Mono',monospace;}
-.stat-val.ok{color:var(--green);} .stat-val.warn{color:var(--amber);} .stat-val.danger{color:var(--coral);}
+.stat-val.ok{color:var(--green-dark);} .stat-val.warn{color:var(--amber-dark);} .stat-val.danger{color:var(--coral-dark);}
 .tabs{display:flex;gap:2px;margin-bottom:1.25rem;background:var(--surface2);border-radius:99px;padding:4px;overflow-x:auto;}
 .tab{flex:1;min-width:max-content;font-size:14px;padding:7px 14px;cursor:pointer;color:var(--text2);border-radius:99px;border:none;background:none;font-family:inherit;font-weight:400;transition:all .2s;text-align:center;white-space:nowrap;}
 .tab.active{background:var(--surface);color:var(--text);font-weight:500;box-shadow:0 1px 4px rgba(0,0,0,0.08);}
 .panel{display:none;} .panel.active{display:block;}
 .day-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden;transition:border-color .2s;}
 .day-card.completed{border-color:var(--green-dark);}
-.day-card.completed .day-num{background:var(--green);color:#fff;border-color:var(--green);}
+.day-card.completed .day-num{background:var(--accent-fill);color:#fff;border-color:var(--green);}
 .day-header{display:flex;align-items:center;gap:12px;padding:.95rem 1.1rem;cursor:pointer;user-select:none;}
 .day-header:hover{background:var(--surface2);}
 .day-num{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--text2);flex-shrink:0;font-family:'DM Mono',monospace;transition:all .2s;}
@@ -111,7 +113,7 @@ code{font-family:'DM Mono',monospace;background:var(--surface2);padding:1px 5px;
 .day-badge{font-size:11px;padding:3px 10px;border-radius:99px;font-weight:500;flex-shrink:0;}
 .badge-learn{background:var(--green-light);color:var(--green-dark);}
 .badge-practice{background:var(--blue-light);color:var(--blue-dark);}
-.badge-review{background:var(--amber-light);color:var(--amber);}
+.badge-review{background:var(--amber-light);color:var(--amber-dark);}
 .badge-exam{background:var(--coral-light);color:var(--coral-dark);}
 .chevron{font-size:11px;color:var(--text3);flex-shrink:0;transition:transform .2s;}
 .day-card.open .chevron{transform:rotate(180deg);}
@@ -181,7 +183,7 @@ a.res-pill:hover{background:var(--surface3);border-color:var(--border2);color:va
 .ai-link-btn:hover{background:var(--surface2);color:var(--text);text-decoration:none;}
 .page-footer{font-size:11px;color:var(--text3);text-align:center;margin-top:2rem;padding-top:1rem;border-top:.5px solid var(--border);}
 .reset-btn{font-size:11px;color:var(--text3);background:none;border:.5px solid var(--border2);border-radius:99px;padding:5px 12px;cursor:pointer;font-family:inherit;transition:all .2s;}
-.reset-btn:hover{color:var(--coral);border-color:var(--coral);}
+.reset-btn:hover{color:var(--coral-dark);border-color:var(--coral);}
 .res-section{margin-bottom:1.25rem;}
 .res-section-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:8px;padding-bottom:6px;border-bottom:.5px solid var(--border);}
 .res-link-list{display:flex;flex-direction:column;gap:0;}
@@ -207,8 +209,8 @@ a.res-pill:hover{background:var(--surface3);border-color:var(--border2);color:va
 }
 .nav-gh-icon { width: 34px; height: 34px; border-radius: 99px; flex-shrink: 0; border: 0.5px solid var(--border2); background: none; color: var(--text2); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.15s; }
 .nav-gh-icon:hover { background: var(--surface2); color: var(--text); text-decoration: none; }
-.meta-val-free { color: var(--green) !important; }
-.meta-val-paid { color: var(--amber) !important; }
+.meta-val-free { color: var(--green-dark) !important; }
+.meta-val-paid { color: var(--amber-dark) !important; }
 </style>
 <script>(function(){const t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
@@ -657,7 +659,7 @@ function renderSchedule(){
           <a class="nb-btn" href="https://github.com/certified-journeys/certified-journeys.github.io/edit/main/courses/${COURSE_ID}/notes/day-${String(i+1).padStart(2,'0')}.md" target="_blank">📝 notes/day-${String(i+1).padStart(2,'0')}.md</a>
         </div>
         <div class="tip-box"><p><strong>💡 Tip:</strong> ${d.tip}</p></div>
-        ${(dayTopics[i]||[]).length?`<div class="day-topic-pills">${(dayTopics[i]||[]).map(t=>`<span class="day-topic-pill" style="background:${t.color}18;color:${t.color};border-color:${t.color}40" onclick="event.stopPropagation();showPanel('topics',document.querySelectorAll('.tab')[1])" title="View topic in Topics tab">${t.name}</span>`).join('')}</div>`:''}
+        ${(dayTopics[i]||[]).length?`<div class="day-topic-pills">${(dayTopics[i]||[]).map(t=>`<span class="day-topic-pill" style="background:${t.color}18;color:var(--text);border-color:${t.color}40" onclick="event.stopPropagation();showPanel('topics',document.querySelectorAll('.tab')[1])" title="View topic in Topics tab">${t.name}</span>`).join('')}</div>`:''}
         ${(()=>{const tot=d.tasks.length;const done=(state.tasksDone[i]||[]).length;return tot?`<div class="task-progress"><div class="task-progress-fill" style="width:${Math.round(done/tot*100)}%"></div></div>`:''})()}
         <div class="task-list">${d.tasks.map((t,j)=>renderTask(t,i,j)).join('')}</div>
         <div class="resources-row">${d.resources.map(renderRes).join('')}</div>
@@ -732,7 +734,7 @@ function renderExam(){
     <div class="info-box"><strong>Notes:</strong> ${e.notes}</div>
     <div class="info-box"><strong>Upgrade path:</strong> After completing this course, explore the MCP Advanced Topics course, then AWS Bedrock or Vertex AI integrations for cloud-scale deployments.</div>
     <div style="margin-top:12px;">
-      <a href="${e.link}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:10px 20px;border-radius:var(--radius-sm);background:var(--green);color:#fff;font-weight:500;text-decoration:none;">Enroll on Anthropic Academy →</a>
+      <a href="${e.link}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:10px 20px;border-radius:var(--radius-sm);background:var(--accent-fill);color:#fff;font-weight:500;text-decoration:none;">Enroll on Anthropic Academy →</a>
     </div>
     <div class="info-box" style="margin-top:12px;">
       <strong>📋 Readiness checklist:</strong><br>

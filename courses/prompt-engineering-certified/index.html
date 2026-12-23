@@ -7,9 +7,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --green:#E040FB; --green-light:#FCE4FF; --green-dark:#AA00CC;
+  --green:#E040FB; --green-light:#FCE4FF; --green-dark:#AA00CC;--accent-fill:#AA00CC;
   --blue:#378ADD; --blue-light:#EAF3FD; --blue-dark:#185FA5;
-  --amber:#BA7517; --amber-light:#FDF3E3;
+  --amber:#BA7517; --amber-light:#FDF3E3;--amber-dark:#8A5410;
   --coral:#D85A30; --coral-light:#FAEDE8; --coral-dark:#993C1D;
   --purple:#7F77DD; --purple-light:#EEEDFE;
   --orange:#E8890C; --orange-light:#FEF3E2;
@@ -30,6 +30,7 @@
   --coral-light:#2A0E05; --purple-light:#161440;
   --orange-light:#1F1200; --teal-light:#021E26;
   --green-dark:#E047FF;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
 }}
 [data-theme="dark"]{
   --bg:#111113; --surface:#1C1C1F; --surface2:#252528; --surface3:#2E2E33;
@@ -40,6 +41,7 @@
   --coral-light:#2A0E05; --purple-light:#161440;
   --orange-light:#1F1200; --teal-light:#021E26;
   --green-dark:#E047FF;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
 }
 /* Nav */
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.85);border-bottom:0.5px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
@@ -98,7 +100,7 @@ a.res-pill:hover{background:var(--surface3);border-color:var(--border2);color:va
 .gh-field input{width:100%;font-size:13px;padding:8px 10px;border:.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-family:'DM Mono',monospace;}
 .gh-field input:focus{outline:none;border-color:var(--green);}
 .gh-modal-actions{display:flex;gap:8px;align-items:center;margin-top:1rem;flex-wrap:wrap;}
-.gh-btn-save{font-size:13px;padding:8px 18px;border-radius:var(--radius-sm);background:var(--green);color:#fff;border:none;font-family:inherit;font-weight:500;cursor:pointer;}
+.gh-btn-save{font-size:13px;padding:8px 18px;border-radius:var(--radius-sm);background:var(--accent-fill);color:#fff;border:none;font-family:inherit;font-weight:500;cursor:pointer;}
 .gh-btn-save:hover{background:var(--green-dark);}
 .gh-btn-cancel{font-size:13px;padding:8px 14px;border-radius:var(--radius-sm);background:none;color:var(--text2);border:.5px solid var(--border2);font-family:inherit;cursor:pointer;}
 .gh-btn-cancel:hover{background:var(--surface2);}
@@ -135,25 +137,25 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
 .prog-strip{background:var(--surface);border-radius:var(--radius);border:.5px solid var(--border);padding:1.25rem 1.5rem;margin-bottom:1rem;box-shadow:var(--shadow);}
 .prog-strip-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
 .prog-label{font-size:13px;font-weight:500;}
-.prog-pct{font-size:22px;font-weight:700;color:var(--green);}
+.prog-pct{font-size:22px;font-weight:700;color:var(--green-dark);}
 .bar-bg{height:6px;border-radius:99px;background:var(--surface2);margin-bottom:10px;overflow:hidden;}
 .bar-fill{height:100%;background:var(--green);border-radius:99px;transition:width .4s;}
 .readiness{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--surface2);color:var(--text3);}
 .readiness.early{background:var(--surface2);color:var(--text3);}
-.readiness.close{background:var(--amber-light);color:var(--amber);}
+.readiness.close{background:var(--amber-light);color:var(--amber-dark);}
 .readiness.ready{background:var(--green-light);color:var(--green-dark);}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
 .stat{background:var(--surface2);border-radius:var(--radius-sm);padding:8px 10px;display:flex;flex-direction:column;gap:2px;}
 .stat-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;}
 .stat-val{font-size:16px;font-weight:700;}
 .stat-val.ok{color:var(--green-dark);}
-.stat-val.warn{color:var(--amber);}
+.stat-val.warn{color:var(--amber-dark);}
 .stat-val.danger{color:var(--coral-dark);}
 /* Tabs */
 .tabs{display:flex;gap:4px;margin-bottom:1rem;flex-wrap:wrap;}
 .tab{font-size:13px;padding:7px 14px;border-radius:var(--radius-sm);border:.5px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;font-family:inherit;transition:all .15s;font-weight:400;}
 .tab:hover{background:var(--surface2);color:var(--text);}
-.tab.active{background:var(--green);color:#fff;border-color:var(--green);font-weight:500;}
+.tab.active{background:var(--accent-fill);color:#fff;border-color:var(--green);font-weight:500;}
 .panel{display:none;}
 .panel.active{display:block;}
 /* Day cards */
@@ -217,8 +219,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
 /* Shared */
 .info-box{background:var(--surface2);border-radius:var(--radius-sm);padding:10px 14px;font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:12px;}
 .badge-learn{background:var(--blue-light);color:var(--blue-dark);}
-.badge-practice{background:var(--orange-light);color:var(--orange);}
-.badge-review{background:var(--amber-light);color:var(--amber);}
+.badge-practice{background:var(--orange-light);color:var(--amber-dark);}
+.badge-review{background:var(--amber-light);color:var(--amber-dark);}
 .badge-exam{background:var(--green-light);color:var(--green-dark);}
 .page-footer{text-align:center;font-size:12px;color:var(--text3);margin-top:2rem;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
 .page-footer a{color:var(--text3);text-decoration:none;}
@@ -715,7 +717,7 @@ function renderSchedule() {
     const topicPills = (dayTopics[i]||[]).length
       ? `<div class="day-topic-pills">${(dayTopics[i]||[]).map(t =>
           `<span class="day-topic-pill"
-            style="background:${t.color}18;color:${t.color};border-color:${t.color}40"
+            style="background:${t.color}18;color:var(--text);border-color:${t.color}40"
             onclick="event.stopPropagation();showPanel('topics',document.querySelectorAll('.tab')[1])"
             title="View topic in Topics tab">${t.name}</span>`
         ).join('')}</div>` : '';

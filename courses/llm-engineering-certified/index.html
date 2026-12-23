@@ -7,9 +7,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --green:#1C7A4A; --green-light:#E6F5ED; --green-dark:#145C37;
+  --green:#1C7A4A; --green-light:#E6F5ED; --green-dark:#145C37;--accent-fill:#145C37;
   --blue:#378ADD; --blue-light:#EAF3FD; --blue-dark:#185FA5;
-  --amber:#BA7517; --amber-light:#FDF3E3;
+  --amber:#BA7517; --amber-light:#FDF3E3;--amber-dark:#8A5410;
   --coral:#D85A30; --coral-light:#FAEDE8; --coral-dark:#993C1D;
   --purple:#7F77DD; --purple-light:#EEEDFE;
   --orange:#E8890C; --orange-light:#FEF3E2;
@@ -30,6 +30,7 @@
   --coral-light:#2A0E05; --purple-light:#161440;
   --orange-light:#1F1200; --teal-light:#021E26;
   --green-dark:#23A362;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
 }}
 [data-theme="dark"]{
   --bg:#111113; --surface:#1C1C1F; --surface2:#252528; --surface3:#2E2E33;
@@ -40,6 +41,7 @@
   --coral-light:#2A0E05; --purple-light:#161440;
   --orange-light:#1F1200; --teal-light:#021E26;
   --green-dark:#23A362;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
 }
 /* Nav */
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.85);border-bottom:0.5px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
@@ -98,7 +100,7 @@ a.res-pill:hover{background:var(--surface3);border-color:var(--border2);color:va
 .gh-field input{width:100%;font-size:13px;padding:8px 10px;border:.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-family:'DM Mono',monospace;}
 .gh-field input:focus{outline:none;border-color:var(--green);}
 .gh-modal-actions{display:flex;gap:8px;align-items:center;margin-top:1rem;flex-wrap:wrap;}
-.gh-btn-save{font-size:13px;padding:8px 18px;border-radius:var(--radius-sm);background:var(--green);color:#fff;border:none;font-family:inherit;font-weight:500;cursor:pointer;}
+.gh-btn-save{font-size:13px;padding:8px 18px;border-radius:var(--radius-sm);background:var(--accent-fill);color:#fff;border:none;font-family:inherit;font-weight:500;cursor:pointer;}
 .gh-btn-save:hover{background:var(--green-dark);}
 .gh-btn-cancel{font-size:13px;padding:8px 14px;border-radius:var(--radius-sm);background:none;color:var(--text2);border:.5px solid var(--border2);font-family:inherit;cursor:pointer;}
 .gh-btn-cancel:hover{background:var(--surface2);}
@@ -107,9 +109,9 @@ a.res-pill:hover{background:var(--surface3);border-color:var(--border2);color:va
 /* Sync badge */
 .sync-badge{font-size:12px;padding:4px 10px;border-radius:99px;border:.5px solid var(--border2);background:none;color:var(--text2);cursor:pointer;font-family:inherit;transition:all .15s;}
 .sync-badge:hover{background:var(--surface2);}
-.sync-badge.connected{color:var(--green);border-color:var(--green);}
+.sync-badge.connected{color:var(--green-dark);border-color:var(--green);}
 .sync-badge.syncing{color:var(--blue);border-color:var(--blue);}
-.sync-badge.error{color:var(--coral);border-color:var(--coral);}
+.sync-badge.error{color:var(--coral-dark);border-color:var(--coral);}
 /* Layout */
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;}
@@ -141,16 +143,16 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);lin
 .bar-fill{height:100%;background:var(--green);border-radius:99px;transition:width .4s;}
 .readiness{font-size:12px;padding:3px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;}
 .readiness.early{background:var(--surface2);color:var(--text2);}
-.readiness.close{background:var(--amber-light);color:var(--amber);}
+.readiness.close{background:var(--amber-light);color:var(--amber-dark);}
 .readiness.ready{background:var(--green-light);color:var(--green-dark);}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.75rem;}
 @media(max-width:640px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
 .stat{background:var(--surface2);border-radius:var(--radius-sm);padding:.6rem .75rem;}
 .stat-label{font-size:11px;color:var(--text3);margin-bottom:2px;}
 .stat-val{font-size:16px;font-weight:700;font-family:'DM Mono',monospace;}
-.stat-val.ok{color:var(--green);}
-.stat-val.warn{color:var(--amber);}
-.stat-val.danger{color:var(--coral);}
+.stat-val.ok{color:var(--green-dark);}
+.stat-val.warn{color:var(--amber-dark);}
+.stat-val.danger{color:var(--coral-dark);}
 /* Tabs */
 .tabs{display:flex;gap:4px;margin-bottom:1rem;flex-wrap:wrap;}
 .tab{font-size:13px;padding:7px 14px;border-radius:var(--radius-sm);border:.5px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;font-family:inherit;transition:all .15s;}
@@ -223,7 +225,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);lin
 /* Badges */
 .badge-learn{background:#EAF3FD;color:#185FA5;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
 .badge-practice{background:var(--green-light);color:var(--green-dark);font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
-.badge-review{background:var(--amber-light);color:var(--amber);font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+.badge-review{background:var(--amber-light);color:var(--amber-dark);font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
 .badge-exam{background:#EEF0FF;color:#4A47B8;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
 /* Checklist */
 .checklist{display:flex;flex-direction:column;gap:.5rem;margin-top:.75rem;}
@@ -893,7 +895,7 @@ function renderSchedule() {
         <div class="tip-box"><p><strong>💡 Tip:</strong> ${d.tip}</p></div>
         ${(dayTopics[i]||[]).length ? `<div class="day-topic-pills">
           ${(dayTopics[i]||[]).map(t => `<span class="day-topic-pill"
-            style="background:${t.color}18;color:${t.color};border-color:${t.color}40"
+            style="background:${t.color}18;color:var(--text);border-color:${t.color}40"
             onclick="event.stopPropagation();showPanel('topics',document.querySelectorAll('.tab')[1])"
             title="View topic in Topics tab">${t.name}</span>`).join('')}
         </div>` : ''}
