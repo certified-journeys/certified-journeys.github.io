@@ -232,6 +232,19 @@ code{font-family:'DM Mono',monospace;background:var(--surface2);padding:1px 5px;
 }
 /* Space between the day header line and its first row */
 .day-card.open .day-body{padding-top:14px;}
+/* Phones: 44px touch targets */
+@media(max-width:640px){
+  button:not(.task-tick),.nb-btn,.ai-link-btn,.day-body input[type=number]{min-height:44px;}
+  .breadcrumb a,.page-footer a{display:inline-flex;align-items:center;min-height:44px;}
+  input[type=checkbox]{width:20px!important;height:20px!important;}
+  .theme-btn,.nav-gh-icon,.nav-brand{min-width:44px;min-height:44px;}
+  .topic-day-btn{min-width:44px;}
+  a.res-pill,.day-topic-pill{display:inline-flex;align-items:center;min-height:44px;white-space:normal;}
+  .task{padding:12px 0;}
+  .task-tick{position:relative;width:20px;height:20px;margin-top:1px;}
+  .task-tick::before{content:'';position:absolute;inset:-13px;}
+  .task-link{padding:13px 16px;margin:-13px -8px -13px 0;}
+}
 </style>
 <script>(function(){const t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
