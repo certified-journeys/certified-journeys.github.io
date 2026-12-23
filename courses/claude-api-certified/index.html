@@ -669,7 +669,7 @@ function renderSchedule(){
   document.getElementById('panel-schedule').innerHTML=days.map((d,i)=>{
     const comp=isCompleted(i),open=state.openDay===i,score=state.scores[i],hrs=state.hours[i];
     return`<div class="day-card ${comp?'completed':''} ${open?'open':''}">
-      <div class="day-header" onclick="toggleDay(${i})">
+      <div class="day-header" role="button" tabindex="0" aria-expanded="${state.openDay===i}" onclick="toggleDay(${i})">
         <div class="day-num">${comp?'✓':(i+1)}</div>
         <div class="day-meta"><div class="day-title">Day ${i+1}: ${d.title}</div><div class="day-sub">${d.sub}</div></div>
         <span class="day-badge ${badgeClass(d.badge)}">${badgeLabel(d.badge)}</span>
@@ -682,7 +682,7 @@ function renderSchedule(){
           <a class="nb-btn" href="https://github.com/certified-journeys/certified-journeys.github.io/edit/main/courses/${COURSE_ID}/notes/day-${String(i+1).padStart(2,'0')}.md" target="_blank">📝 notes/day-${String(i+1).padStart(2,'0')}.md</a>
         </div>
         <div class="tip-box"><p><strong>💡 Tip:</strong> ${d.tip}</p></div>
-        ${(dayTopics[i]||[]).length?`<div class="day-topic-pills">${(dayTopics[i]||[]).map(t=>`<span class="day-topic-pill" style="background:${t.color}18;color:var(--text);border-color:${t.color}40" onclick="event.stopPropagation();showPanel('topics',document.querySelectorAll('.tab')[1])" title="View topic in Topics tab">${t.name}</span>`).join('')}</div>`:''}
+        ${(dayTopics[i]||[]).length?`<div class="day-topic-pills">${(dayTopics[i]||[]).map(t=>`<span class="day-topic-pill" role="button" tabindex="0" style="background:${t.color}18;color:var(--text);border-color:${t.color}40" onclick="event.stopPropagation();showPanel('topics',document.querySelectorAll('.tab')[1])" title="View topic in Topics tab">${t.name}</span>`).join('')}</div>`:''}
         ${(()=>{const tot=d.tasks.length;const done=(state.tasksDone[i]||[]).length;return tot?`<div class="task-progress"><div class="task-progress-fill" style="width:${Math.round(done/tot*100)}%"></div></div>`:''})()}
         <div class="task-list">${d.tasks.map((t,j)=>renderTask(t,i,j)).join('')}</div>
         <div class="resources-row">${d.resources.map(renderRes).join('')}</div>
@@ -838,6 +838,41 @@ function getEffectiveTheme(){const t=document.documentElement.getAttribute('data
 function applyThemeBtn(){const btn=document.getElementById('theme-btn');if(!btn)return;const dark=getEffectiveTheme()==='dark';btn.innerHTML=dark?SUN:MOON;btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}
 window.toggleTheme=function(){const next=getEffectiveTheme()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);localStorage.setItem('cj-theme',next);applyThemeBtn();};
 applyThemeBtn();
+</script>
+<script>
+/* Keyboard access: Enter/Space on day headers and topic pills; keep focus when the plan redraws */
+(function(){
+  const KINDS=['.day-header','.task-tick','.complete-btn','.day-topic-pill','a','button','input'];
+  const draw=renderSchedule;
+  renderSchedule=function(){
+    const el=document.activeElement,card=el&&el.closest('#panel-schedule .day-card');
+    let day,kind,nth;
+    if(card){
+      day=[...document.querySelectorAll('#panel-schedule .day-card')].indexOf(card);
+      kind=KINDS.find(k=>el.matches(k));
+      nth=kind?[...card.querySelectorAll(kind)].indexOf(el):-1;
+    }
+    draw.apply(this,arguments);
+    if(kind){
+      const now=document.querySelectorAll('#panel-schedule .day-card')[day];
+      const to=now&&(now.querySelectorAll(kind)[nth]||now.querySelector('.day-header'));
+      if(to)to.focus({preventScroll:true});
+    }
+  };
+  document.addEventListener('keydown',function(e){
+    if((e.key!=='Enter'&&e.key!==' ')||!e.target.matches('.day-header,.day-topic-pill'))return;
+    e.preventDefault();
+    if(e.repeat)return;
+    const pill=e.target.matches('.day-topic-pill');
+    e.target.click();
+    if(pill){const tab=document.querySelector('.tab.active');if(tab)tab.focus();}
+  });
+  /* "Day N" buttons in Topics: a keyboard press (detail 0) moves focus to the opened day */
+  document.addEventListener('click',function(e){
+    if(e.detail!==0||!e.target.closest('.topic-day-btn'))return;
+    setTimeout(function(){const h=document.querySelector('.day-card.open .day-header');if(h)h.focus({preventScroll:true});},80);
+  });
+})();
 </script>
 </body>
 </html>
