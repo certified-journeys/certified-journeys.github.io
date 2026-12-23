@@ -24,7 +24,7 @@ No fallback to `Inter`, `Roboto`, `Arial`, or `system-ui` as primary display fon
 
 --text:  #18181A    /* primary body text */
 --text2: #52524E    /* secondary / metadata */
---text3: #767676    /* muted labels — minimum 4.5:1 contrast on --bg */
+--text3: #696862    /* muted labels: at least 4.5:1 on --bg, --surface and --surface2 (dark mode: #94938E) */
 ```
 
 ### Brand color (homepage + shared nav)
@@ -108,7 +108,7 @@ Use multiples of 4px. Common values: 4, 8, 12, 16, 20, 24, 32, 40, 48.
 ## Accessibility
 
 - Body text: minimum 15px
-- Muted text (`--text3`): #767676 — minimum 4.5:1 contrast on `--bg: #F5F4F0`
+- Muted text (`--text3`): #696862 light, #94938E dark. At least 4.5:1 on `--bg`, `--surface` and `--surface2`
 - Touch targets: 44px minimum height on interactive elements
 - All action buttons need `aria-label` when text alone is ambiguous
 - Form inputs must have visible labels (no placeholder-as-label)
