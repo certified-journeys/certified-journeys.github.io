@@ -7,6 +7,7 @@ const GHSync = (() => {
   let creds       = null; // { pat, gistId }
   let allProgress = {};   // in-memory cache of every course
   let saveTimer   = null;
+  const dirty     = new Set(); // courses changed here and not yet saved to the gist
 
   // ── init ─────────────────────────────────────────────────
 
@@ -34,6 +35,7 @@ const GHSync = (() => {
 
   function saveCreds(c) {
     creds = c;
+    if (!c) clearTimeout(saveTimer);
     try {
       if (c) localStorage.setItem(CREDS_KEY, JSON.stringify(c));
       else   localStorage.removeItem(CREDS_KEY);
@@ -42,6 +44,31 @@ const GHSync = (() => {
 
   function getCreds()    { return creds; }
   function isConnected() { return !!(creds && creds.pat && creds.gistId); }
+
+  // ── this browser's copy of a course ───────────────────────
+
+  function readLocal(id) {
+    try { return JSON.parse(localStorage.getItem('cj_' + id + '_v1')) || null; } catch(e) { return null; }
+  }
+
+  // lastActivity is a number on some course pages and an ISO date on others
+  function activity(s) { return (s && new Date(s.lastActivity || 0).getTime()) || 0; }
+
+  // Used when connecting: keeps everything finished in either copy.
+  function merge(a, b) {
+    if (!a || !b) return a || b;
+    const [old, recent] = activity(a) > activity(b) ? [b, a] : [a, b];
+    const both = (x, y) => [...new Set([...(x || []), ...(y || [])])];
+    const out  = { ...old, ...recent };
+    for (const k of ['scores', 'hours', 'completedAt', 'tasksDone']) out[k] = { ...old[k], ...recent[k] };
+    for (const d in out.tasksDone) out.tasksDone[d] = both((old.tasksDone || {})[d], (recent.tasksDone || {})[d]);
+    out.completed = both(old.completed, recent.completed);
+    out.startDate = old.startDate || recent.startDate || null;
+    const finished = [recent, old].find(s => /^complete/.test(s.status));
+    out.status = finished ? finished.status
+      : out.completed.length ? 'in_progress' : recent.status || 'not_started';
+    return out;
+  }
 
   // ── GitHub Gist API ───────────────────────────────────────
 
@@ -64,7 +91,34 @@ const GHSync = (() => {
     try { window.dispatchEvent(new CustomEvent('cj-synced', { detail: ts })); } catch(e) {}
   }
 
-  // ── find or create gist (called once on connect) ──────────
+  // ── read and write the gist ───────────────────────────────
+
+  // data is null unless the file was really read, so a failed read
+  // can never be mistaken for "no progress saved yet".
+  async function readGist(c) {
+    try {
+      // no-store: GitHub lets browsers reuse a gist for a minute, which would hide another device's save
+      const res = await fetch(`https://api.github.com/gists/${c.gistId}`, { headers: hdrs(c.pat), cache: 'no-store' });
+      if (!res.ok) return { status: res.status, data: null };
+      const file = (await res.json()).files[FILENAME];
+      if (!file) return { status: 200, data: {} };
+      // file.content may be truncated for large gists — fall back to raw_url
+      const text = file.truncated ? await (await fetch(file.raw_url, { cache: 'no-store' })).text() : file.content;
+      const data = JSON.parse(text);
+      return { status: 200, data: data && typeof data === 'object' && !Array.isArray(data) ? data : null };
+    } catch(e) { console.warn('GHSync.readGist:', e); return { status: 0, data: null }; }
+  }
+
+  async function writeGist(c, all) {
+    try {
+      const res = await fetch(`https://api.github.com/gists/${c.gistId}`, {
+        method:  'PATCH',
+        headers: hdrs(c.pat),
+        body: JSON.stringify({ files: { [FILENAME]: { content: JSON.stringify(all, null, 2) } } }),
+      });
+      return res.ok;
+    } catch(e) { console.warn('GHSync.writeGist:', e); return false; }
+  }
 
   async function findOrCreateGist(pat) {
     const h = hdrs(pat);
@@ -72,9 +126,9 @@ const GHSync = (() => {
     for (let page = 1; page <= 5; page++) {
       const res = await fetch(
         `https://api.github.com/gists?per_page=100&page=${page}`,
-        { headers: h }
+        { headers: h, cache: 'no-store' }
       );
-      if (!res.ok) break;
+      if (!res.ok) return null; // don't create a second gist because the search failed
       const list = await res.json();
       const hit  = list.find(g => g.files && g.files[FILENAME]);
       if (hit) return hit.id;
@@ -95,89 +149,101 @@ const GHSync = (() => {
     return data.id;
   }
 
-  // ── public: connect (called from main page UI) ────────────
-  // Only requires a PAT — gist is auto-found or created.
+  // ── public: connect (homepage and course pages) ───────────
+  // Takes a token (the gist is found or created) or a transfer code from
+  // another device. Progress here and in the gist is combined. Nothing is
+  // changed in this browser, not even an older connection, unless it all works.
 
-  async function connect(pat) {
-    if (!pat) return { ok: false, msg: 'Enter your Personal Access Token.' };
+  async function connect(input) {
+    input = (input || '').trim();
+    if (!input) return { ok: false, msg: 'Paste a GitHub token or a transfer code.' };
+    const code = importConfig(input);
+    const pat  = code ? code.pat : input;
     try {
-      // 1. Validate token & get username
       const userRes = await fetch('https://api.github.com/user', { headers: hdrs(pat) });
-      if (userRes.status === 401) return { ok: false, msg: 'Invalid token.' };
+      if (userRes.status === 401) return { ok: false, msg: 'GitHub did not accept that token. Check it, or create a new one.' };
       if (!userRes.ok) return { ok: false, msg: `GitHub error ${userRes.status}.` };
       const user = await userRes.json();
 
-      // 2. Find or create the progress gist
-      const gistId = await findOrCreateGist(pat);
-      if (!gistId) return { ok: false, msg: 'Could not access gists. Make sure the token has Gist scope.' };
+      const gistId = code ? code.gistId : await findOrCreateGist(pat);
+      if (!gistId) return { ok: false, msg: 'Could not open your gists. Make sure the token has the "gist" scope.' };
 
-      saveCreds({ pat, gistId });
+      const c = { pat, gistId }, saved = await readGist(c);
+      if (saved.status === 404) return { ok: false, msg: 'The saved progress was not found. Connect with a token instead.' };
+      if (!saved.data) return { ok: false, msg: 'Could not read your saved progress. Nothing was changed; try again.' };
+
+      allProgress = {};
+      seedFromLocalStorage();
+      const all = { ...saved.data };
+      for (const id in allProgress) all[id] = merge(allProgress[id], saved.data[id]);
+      if (!await writeGist(c, all)) return { ok: false, msg: 'Could not save to your gist. Make sure the token has the "gist" scope.' };
+
+      for (const id in all) {
+        if (!/^[\w-]+$/.test(id) || !all[id] || typeof all[id] !== 'object') continue;
+        try {
+          localStorage.setItem('cj_' + id + '_v1', JSON.stringify(all[id]));
+          localStorage.removeItem('cj_summary_' + id); // out of date now; pages fall back to the full copy
+        } catch(e) {}
+      }
+      allProgress = all;
+      dirty.clear();
+      saveCreds(c);
+      markSynced();
       return { ok: true, msg: `Connected as ${user.login}`, gistId };
     } catch(e) {
       return { ok: false, msg: 'Network error — check your connection.' };
     }
   }
 
-  // ── fetch all progress from the gist ─────────────────────
-
-  async function fetchAll() {
-    if (!isConnected()) return null;
-    try {
-      const res = await fetch(
-        `https://api.github.com/gists/${creds.gistId}`,
-        { headers: hdrs() }
-      );
-      if (res.status === 404) return {};
-      if (!res.ok) return null;
-      const data = await res.json();
-      const file = data.files[FILENAME];
-      if (!file) return {};
-      // file.content may be truncated for large gists — fall back to raw_url
-      const text = file.truncated
-        ? await (await fetch(file.raw_url)).text()
-        : file.content;
-      return JSON.parse(text);
-    } catch(e) { console.warn('GHSync.fetchAll:', e); return null; }
-  }
-
-  // ── push allProgress to the gist ─────────────────────────
+  // ── save changed courses ──────────────────────────────────
+  // Reads the gist first and replaces only the courses changed here, so
+  // other courses saved from another device are kept.
 
   async function pushAll(onDone) {
+    const finish = ok => {
+      if (ok) markSynced();
+      else try { window.dispatchEvent(new CustomEvent('cj-sync-failed')); } catch(e) {}
+      if (onDone) onDone(ok);
+      return ok;
+    };
     if (!isConnected()) { if (onDone) onDone(false); return false; }
     try { window.dispatchEvent(new CustomEvent('cj-syncing')); } catch(e) {}
-    try {
-      const res = await fetch(`https://api.github.com/gists/${creds.gistId}`, {
-        method:  'PATCH',
-        headers: hdrs(),
-        body: JSON.stringify({
-          files: { [FILENAME]: { content: JSON.stringify(allProgress, null, 2) } },
-        }),
-      });
-      if (!res.ok) { try { window.dispatchEvent(new CustomEvent('cj-sync-failed')); } catch(e2) {} if (onDone) onDone(false); return false; }
-      markSynced();
-      if (onDone) onDone(true);
-      return true;
-    } catch(e) { console.warn('GHSync.pushAll:', e); try { window.dispatchEvent(new CustomEvent('cj-sync-failed')); } catch(e2) {} if (onDone) onDone(false); return false; }
+    const c = creds, { data } = await readGist(c);
+    if (!data) return finish(false);
+    const ids = [...dirty], all = { ...allProgress, ...data };
+    ids.forEach(id => { all[id] = allProgress[id]; dirty.delete(id); });
+    if (!await writeGist(c, all)) { ids.forEach(id => dirty.add(id)); return finish(false); }
+    return finish(true);
   }
 
   // ── course-page API (backward-compatible) ─────────────────
 
+  // The newer copy wins. Returns null only when the gist could not be read.
   async function fetchState(courseId) {
-    const all = await fetchAll();
-    if (all === null) return null;
-    allProgress = { ...allProgress, ...all }; // GitHub wins on conflict
-    return allProgress[courseId] || null;
+    if (!isConnected()) return null;
+    const { data } = await readGist(creds);
+    if (!data) return null;
+    const local = readLocal(courseId);
+    allProgress = { ...allProgress, ...data };
+    if (local && (!data[courseId] || activity(local) > activity(data[courseId]))) {
+      // e.g. the page was closed before its last change reached GitHub
+      saveDebounced(courseId, local, 0);
+      return local;
+    }
+    return data[courseId] || {};
   }
 
   function saveDebounced(courseId, courseState, delay, onStart, onDone) {
     allProgress[courseId] = courseState;
+    dirty.add(courseId);
     clearTimeout(saveTimer);
     if (onStart) onStart();
-    saveTimer = setTimeout(() => pushAll(onDone), delay || 2500);
+    saveTimer = setTimeout(() => pushAll(onDone), delay ?? 2500);
   }
 
   async function pushState(courseId, courseState, onDone) {
     allProgress[courseId] = courseState;
+    dirty.add(courseId);
     return pushAll(onDone);
   }
 
@@ -218,3 +284,49 @@ const GHSync = (() => {
     testConnection, exportConfig, importConfig, getLastSynced,
   };
 })();
+
+// ── "Connect GitHub" window on course pages ─────────────────
+// One shared window, so no course page carries its own copy. The page
+// only needs <button id="sync-badge" onclick="openGHModal()">.
+
+window.openGHModal = function () {
+  let d = document.getElementById('gh-dialog');
+  if (!d) {
+    d = document.createElement('dialog');
+    d.id = 'gh-dialog';
+    d.className = 'gh-modal-box';
+    d.setAttribute('aria-labelledby', 'gh-title');
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  }
+  const connected = GHSync.isConnected();
+  d.innerHTML = '<h2 id="gh-title">GitHub Sync</h2>' + (connected ? `
+    <p>Connected. Your progress in every course is saved to a secret gist on your GitHub account.</p>
+    <p>To use another device, copy the transfer code and paste it there. It contains your token, so treat it like a password.</p>
+    <div class="gh-row"><button type="button" id="gh-copy">Copy transfer code</button>
+    <button type="button" id="gh-off">Disconnect</button><button type="button" id="gh-close">Done</button></div>` : `
+    <form><p>Save your progress in every course to a secret gist on your GitHub account, and use it on your other devices.</p>
+    <p><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=certified-journeys" target="_blank" rel="noopener">Create a classic token with only the gist scope</a>, then paste it here.</p>
+    <label for="gh-pat">GitHub token, or transfer code from another device</label>
+    <input id="gh-pat" type="password" autocomplete="off" spellcheck="false">
+    <div class="gh-row"><button type="submit" class="gh-main">Connect</button><button type="button" id="gh-close">Cancel</button></div></form>`)
+    + '<p id="gh-msg" role="status"></p>';
+  const $ = id => d.querySelector('#' + id), say = m => { $('gh-msg').textContent = m; };
+  $('gh-close').onclick = () => d.close();
+  if (connected) {
+    $('gh-copy').onclick = () => navigator.clipboard.writeText(GHSync.exportConfig())
+      .then(() => say('Copied. Paste it on your other device.'), () => say('Your browser blocked copying.'));
+    $('gh-off').onclick = () => { GHSync.saveCreds(null); updateSyncBadge('disconnected'); d.close(); };
+  } else {
+    d.querySelector('form').onsubmit = async e => {
+      e.preventDefault();
+      const b = d.querySelector('.gh-main');
+      if (b.disabled) return;
+      b.disabled = true; say('Connecting…');
+      const r = await GHSync.connect($('gh-pat').value);
+      if (r.ok) { await loadState(); renderAll(); if (d.open) openGHModal(); }
+      else { b.disabled = false; say(r.msg); }
+    };
+  }
+  if (!d.open) d.showModal();
+};

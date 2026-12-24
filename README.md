@@ -154,52 +154,34 @@ All notebooks follow the certified-journeys standard defined in [`_prompts/new-c
 
 ## Syncing progress across devices
 
-By default progress is saved in your browser's `localStorage` — it stays on that device only. To sync across multiple devices (mobile, laptop, work machine) you can connect **GitHub Sync**, which saves your progress as a JSON file committed to any GitHub repo you own.
+By default progress is saved in your browser's `localStorage` and stays on that device. To use several devices, connect **GitHub Sync**. It saves your progress in one secret gist (a small file on your GitHub account). You don't need a fork or a repository.
 
 ### How it works
 
 ```
 Every change you make
-  → saved to localStorage immediately (instant, local)
-  → pushed to GitHub after 2.5 s (debounced, cross-device)
+  → saved in the browser at once
+  → saved to your gist after 2.5 s
 
 When you open a course
-  → localStorage loaded first (fast paint)
-  → GitHub state fetched and merged (authoritative)
+  → the browser's copy loads first
+  → the gist is read, and the newer copy is used
 ```
-
-Progress is stored at `courses/{course-id}/progress.json` in your connected repo.
 
 ### Set up GitHub Sync
 
-**Step 1 — Create a fine-grained Personal Access Token**
+**First device**
 
-1. Go to [github.com/settings/tokens](https://github.com/settings/tokens) → **Fine-grained tokens** → **Generate new token**
-2. Set **Repository access** → Only select repositories → choose your repo
-3. Under **Permissions** → **Contents** → set to **Read and Write**
-4. Click **Generate token** and copy it — you won't see it again
+1. [Create a classic token with only the `gist` scope](https://github.com/settings/tokens/new?scopes=gist&description=certified-journeys) and copy it.
+2. Click **☁ Connect** on the homepage, or **☁ Connect GitHub** at the bottom of any course.
+3. Paste the token and click **Connect**. One connection covers every course.
 
-**Step 2 — Connect on your first device**
+**Other devices**
 
-1. Open any course tracker
-2. Click **☁ Connect GitHub** in the footer
-3. Fill in:
-   - **Personal Access Token** — the token you just created
-   - **Owner** — your GitHub username or org
-   - **Repository** — the repo name (e.g. `certified-journeys.github.io`)
-   - **Branch** — `main` (default)
-4. Click **Test & Save** — the badge changes to **☁ Synced** when connected
+1. On the connected device, open the same window and copy the **transfer code**.
+2. On the other device, paste the code and connect.
 
-**Step 3 — Transfer to another device (one click)**
-
-Once connected on device 1:
-
-1. Click **☁ Synced** → the modal opens with a **Config string** pre-filled
-2. Click **Copy**
-3. On device 2, open the same modal → paste the string into the config field → click **Import**
-4. Fields auto-fill — click **Test & Save** to connect
-
-No need to re-enter your token manually on each device.
+When you connect, progress on the device and in the gist is combined: anything finished in either place stays finished.
 
 ### What gets synced
 
@@ -214,10 +196,10 @@ No need to re-enter your token manually on each device.
 
 ### Notes
 
-- The config string contains your PAT — treat it like a password, don't share it publicly
-- Sync is per-course — each course pushes to its own `progress.json`
-- If two devices save at the same time, the last push wins (no conflict merging)
-- To disconnect, open the modal → **Disconnect**
+- Your token is kept in your browser, and the transfer code contains it. Treat both like a password. You can [delete the token](https://github.com/settings/tokens) at any time.
+- A secret gist isn't listed publicly, but anyone who has its link can read it.
+- If you change the same course on two devices at once, the last one to save wins. Other courses are not affected.
+- To disconnect, open the same window and choose **Disconnect**. Your progress stays on the device.
 
 ---
 
@@ -228,7 +210,7 @@ No need to re-enter your token manually on each device.
 | Hosting | GitHub Pages | Free, zero config |
 | Frontend | Vanilla HTML/CSS/JS | No build step, forkable instantly |
 | Fonts | Google Fonts (Anybody, DM Sans, DM Mono) | Only external dependency |
-| Progress storage | `localStorage` + GitHub API | Local-first, optional cross-device sync |
+| Progress storage | `localStorage` + optional GitHub gist | Local-first, optional cross-device sync |
 | Notebooks | Jupyter / Google Colab | Interactive, zero-install via Colab |
 | Course generation | LLM + `_prompts/new-course.md` | Consistent format across courses |
 
@@ -246,7 +228,9 @@ No need to re-enter your token manually on each device.
 
 ## License
 
-MIT — see [LICENSE](LICENSE) if present, otherwise assume MIT. Fork freely.
+[MIT](LICENSE). It covers this project's own code, notebooks and course text.
+
+It does not cover other people's work. Courses link to outside documentation, videos and classes, which keep their own licences. Product, exam and company names belong to their owners. Certified Journeys is independent: it is not run or endorsed by them, and its certificates are not official credentials.
 
 ---
 
