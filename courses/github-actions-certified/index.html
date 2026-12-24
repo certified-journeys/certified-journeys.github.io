@@ -7,37 +7,43 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --green:#24292F; --green-light:#F0F2F4; --green-dark:#1A1E22;
+  --green:#24292F; --green-light:#F0F2F4; --green-dark:#1A1E22;--accent-fill:#1A1E22;
   --blue:#378ADD; --blue-light:#EAF3FD; --blue-dark:#185FA5;
-  --amber:#BA7517; --amber-light:#FDF3E3;
+  --amber:#BA7517; --amber-light:#FDF3E3;--amber-dark:#8A5410;
   --coral:#D85A30; --coral-light:#FAEDE8; --coral-dark:#993C1D;
-  --purple:#7F77DD; --purple-light:#EEEDFE;
+  --purple:#7F77DD; --purple-light:#EEEDFE;--purple-dark:#5A51C4;
   --orange:#E8890C; --orange-light:#FEF3E2;
   --teal:#0891B2; --teal-light:#E0F5FA;
   --bg:#F5F4F0; --surface:#FFFFFF; --surface2:#EEECE5; --surface3:#E8E6DF;
   --border:rgba(0,0,0,0.08); --border2:rgba(0,0,0,0.16);
-  --text:#18181A; --text2:#52524E; --text3:#8C8B85;
+  --text:#18181A; --text2:#52524E; --text3:#696862;
   --radius:14px; --radius-sm:9px; --radius-xs:5px;
   --shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 16px rgba(0,0,0,0.04);
   --shadow-md:0 4px 12px rgba(0,0,0,0.1),0 1px 3px rgba(0,0,0,0.06);
 }
-@media(prefers-color-scheme:dark){:root{
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#111113; --surface:#1C1C1F; --surface2:#252528; --surface3:#2E2E33;
   --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.15);
-  --text:#F0EFEA; --text2:#A09F9B; --text3:#5E5D58;
+  --text:#F0EFEA; --text2:#A09F9B; --text3:#94938E;
   --green-light:#050607;
   --blue-light:#061E38; --amber-light:#221900;
   --coral-light:#2A0E05; --purple-light:#161440;
   --orange-light:#1F1200; --teal-light:#021E26;
+  --green-dark:#82919F;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
+  --purple-dark:#A9A3F0;
 }}
 [data-theme="dark"]{
   --bg:#111113; --surface:#1C1C1F; --surface2:#252528; --surface3:#2E2E33;
   --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.15);
-  --text:#F0EFEA; --text2:#A09F9B; --text3:#5E5D58;
+  --text:#F0EFEA; --text2:#A09F9B; --text3:#94938E;
   --green-light:#050607;
   --blue-light:#061E38; --amber-light:#221900;
   --coral-light:#2A0E05; --purple-light:#161440;
   --orange-light:#1F1200; --teal-light:#021E26;
+  --green-dark:#82919F;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
+  --purple-dark:#A9A3F0;
 }
 /* Nav */
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.85);border-bottom:0.5px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
@@ -96,7 +102,7 @@ a.res-pill:hover{background:var(--surface3);border-color:var(--border2);color:va
 .gh-field input{width:100%;font-size:13px;padding:8px 10px;border:.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-family:'DM Mono',monospace;}
 .gh-field input:focus{outline:none;border-color:var(--green);}
 .gh-modal-actions{display:flex;gap:8px;align-items:center;margin-top:1rem;flex-wrap:wrap;}
-.gh-btn-save{font-size:13px;padding:8px 18px;border-radius:var(--radius-sm);background:var(--green);color:#fff;border:none;font-family:inherit;font-weight:500;cursor:pointer;}
+.gh-btn-save{font-size:13px;padding:8px 18px;border-radius:var(--radius-sm);background:var(--accent-fill);color:#fff;border:none;font-family:inherit;font-weight:500;cursor:pointer;}
 .gh-btn-save:hover{background:var(--green-dark);}
 .gh-btn-cancel{font-size:13px;padding:8px 14px;border-radius:var(--radius-sm);background:none;color:var(--text2);border:.5px solid var(--border2);font-family:inherit;cursor:pointer;}
 .gh-btn-cancel:hover{background:var(--surface2);}
@@ -140,7 +146,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
 .bar-fill{height:100%;background:var(--green);border-radius:99px;transition:width .4s;}
 .readiness{font-size:12px;font-weight:500;padding:4px 10px;border-radius:99px;display:inline-block;margin-bottom:10px;}
 .readiness.early{background:var(--surface2);color:var(--text2);}
-.readiness.close{background:var(--amber-light);color:var(--amber);}
+.readiness.close{background:var(--amber-light);color:var(--amber-dark);}
 .readiness.ready{background:var(--green-light);color:var(--green-dark);}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
 @media(max-width:640px){.stats-grid{grid-template-columns:repeat(2,1fr);}.hero-meta{flex-direction:column;}.topic-grid{grid-template-columns:1fr;}}
@@ -148,8 +154,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
 .stat-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
 .stat-val{font-size:20px;font-weight:700;letter-spacing:-.03em;}
 .stat-val.ok{color:var(--green-dark);}
-.stat-val.warn{color:var(--amber);}
-.stat-val.danger{color:var(--coral);}
+.stat-val.warn{color:var(--amber-dark);}
+.stat-val.danger{color:var(--coral-dark);}
 /* Tabs */
 .tabs{display:flex;gap:4px;margin-bottom:1rem;background:var(--surface);border-radius:var(--radius-sm);padding:4px;border:.5px solid var(--border);overflow-x:auto;}
 .tab{flex:1;font-size:12px;padding:7px 6px;border-radius:6px;border:none;background:none;color:var(--text2);cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s;font-weight:500;}
@@ -163,14 +169,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
 .day-header{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;}
 .day-header:hover{background:var(--surface2);}
 .day-num{width:32px;height:32px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text2);flex-shrink:0;font-family:'DM Mono',monospace;}
-.day-card.completed .day-num{background:var(--green);color:#fff;}
+.day-card.completed .day-num{background:var(--accent-fill);color:#fff;}
 .day-meta{flex:1;min-width:0;}
 .day-title{font-size:14px;font-weight:600;line-height:1.3;margin-bottom:2px;}
 .day-sub{font-size:11px;color:var(--text3);}
 .day-badge{font-size:10px;padding:3px 8px;border-radius:99px;font-weight:600;flex-shrink:0;}
 .badge-learn{background:var(--blue-light);color:var(--blue-dark);}
-.badge-practice{background:var(--purple-light);color:var(--purple);}
-.badge-review{background:var(--amber-light);color:var(--amber);}
+.badge-practice{background:var(--purple-light);color:var(--purple-dark);}
+.badge-review{background:var(--amber-light);color:var(--amber-dark);}
 .badge-exam{background:var(--green-light);color:var(--green-dark);}
 .chevron{font-size:12px;color:var(--text3);flex-shrink:0;transition:transform .2s;}
 .day-card.open .chevron{transform:rotate(90deg);}
@@ -217,12 +223,35 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
 .sync-badge{font-size:11px;padding:4px 10px;border-radius:99px;border:.5px solid var(--border2);background:none;color:var(--text3);cursor:pointer;font-family:inherit;transition:all .15s;}
 .sync-badge:hover{background:var(--surface2);color:var(--text);}
 .sync-badge.connected{color:var(--green-dark);border-color:var(--green);}
-.sync-badge.syncing{color:var(--amber);border-color:var(--amber);}
-.sync-badge.error{color:var(--coral);border-color:var(--coral);}
+.sync-badge.syncing{color:var(--amber-dark);border-color:var(--amber);}
+.sync-badge.error{color:var(--coral-dark);border-color:var(--coral);}
 /* Footer */
 .page-footer{text-align:center;font-size:11px;color:var(--text3);margin-top:2rem;padding-top:1rem;border-top:.5px solid var(--border);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
 .page-footer a{color:var(--text3);}
 .page-footer a:hover{color:var(--text);}
+/* Phones: full day titles, no orphaned stat */
+@media(max-width:640px){
+  .day-title{white-space:normal;overflow:visible;line-height:1.35;}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+/* Space between the day header line and its first row */
+.day-card.open .day-body{padding-top:14px;}
+/* Phones: 44px touch targets */
+@media(max-width:640px){
+  button:not(.task-tick),.nb-btn,.ai-link-btn,.day-body input[type=number]{min-height:44px;}
+  .breadcrumb a,.page-footer a{display:inline-flex;align-items:center;min-height:44px;}
+  input[type=checkbox]{width:20px!important;height:20px!important;}
+  .theme-btn,.nav-gh-icon,.nav-brand{min-width:44px;min-height:44px;}
+  .topic-day-btn{min-width:44px;}
+  a.res-pill,.day-topic-pill{display:inline-flex;align-items:center;min-height:44px;white-space:normal;}
+  .task{padding:12px 0;}
+  .task-tick{position:relative;width:20px;height:20px;margin-top:1px;}
+  .task-tick::before{content:'';position:absolute;inset:-13px;}
+  .task-link{padding:13px 16px;margin:-13px -8px -13px 0;}
+}
+/* Visible keyboard focus; calmer motion when the system asks for it */
+:focus-visible{outline:2px solid var(--blue-dark)!important;outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 </style>
 <script>(function(){const t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
@@ -691,7 +720,7 @@ function renderSchedule() {
     const ticksDone = (state.tasksDone[i] || []).length;
     const pct   = tot ? Math.round(ticksDone / tot * 100) : 0;
     return `<div class="day-card${comp?' completed':''}${open?' open':''}" id="day-card-${i}">
-      <div class="day-header" onclick="toggleDay(${i})">
+      <div class="day-header" role="button" tabindex="0" aria-expanded="${state.openDay===i}" onclick="toggleDay(${i})">
         <div class="day-num">${comp ? '✓' : i+1}</div>
         <div class="day-meta">
           <div class="day-title">${d.title}</div>
@@ -710,8 +739,8 @@ function renderSchedule() {
         </div>
         <div class="tip-box"><p><strong>💡 Tip:</strong> ${d.tip}</p></div>
         ${(dayTopics[i]||[]).length ? `<div class="day-topic-pills">
-          ${(dayTopics[i]||[]).map(t => `<span class="day-topic-pill"
-            style="background:${t.color}18;color:${t.color};border-color:${t.color}40"
+          ${(dayTopics[i]||[]).map(t => `<span class="day-topic-pill" role="button" tabindex="0"
+            style="background:${t.color}18;color:var(--text);border-color:${t.color}40"
             onclick="event.stopPropagation();showPanel('topics',document.querySelectorAll('.tab')[1])"
             title="View topic in Topics tab">${t.name}</span>`).join('')}
         </div>` : ''}
@@ -1092,6 +1121,41 @@ window.toggleTheme=function(){const next=getEffectiveTheme()==='dark'?'light':'d
 applyThemeBtn();
 
 loadState().then(renderAll);
+</script>
+<script>
+/* Keyboard access: Enter/Space on day headers and topic pills; keep focus when the plan redraws */
+(function(){
+  const KINDS=['.day-header','.task-tick','.complete-btn','.day-topic-pill','a','button','input'];
+  const draw=renderSchedule;
+  renderSchedule=function(){
+    const el=document.activeElement,card=el&&el.closest('#panel-schedule .day-card');
+    let day,kind,nth;
+    if(card){
+      day=[...document.querySelectorAll('#panel-schedule .day-card')].indexOf(card);
+      kind=KINDS.find(k=>el.matches(k));
+      nth=kind?[...card.querySelectorAll(kind)].indexOf(el):-1;
+    }
+    draw.apply(this,arguments);
+    if(kind){
+      const now=document.querySelectorAll('#panel-schedule .day-card')[day];
+      const to=now&&(now.querySelectorAll(kind)[nth]||now.querySelector('.day-header'));
+      if(to)to.focus({preventScroll:true});
+    }
+  };
+  document.addEventListener('keydown',function(e){
+    if((e.key!=='Enter'&&e.key!==' ')||!e.target.matches('.day-header,.day-topic-pill'))return;
+    e.preventDefault();
+    if(e.repeat)return;
+    const pill=e.target.matches('.day-topic-pill');
+    e.target.click();
+    if(pill){const tab=document.querySelector('.tab.active');if(tab)tab.focus();}
+  });
+  /* "Day N" buttons in Topics: a keyboard press (detail 0) moves focus to the opened day */
+  document.addEventListener('click',function(e){
+    if(e.detail!==0||!e.target.closest('.topic-day-btn'))return;
+    setTimeout(function(){const h=document.querySelector('.day-card.open .day-header');if(h)h.focus({preventScroll:true});},80);
+  });
+})();
 </script>
 </body>
 </html>

@@ -7,37 +7,41 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --green:#E92063; --green-light:#FDE8EF; --green-dark:#B5004A;
+  --green:#E92063; --green-light:#FDE8EF; --green-dark:#B5004A;--accent-fill:#B5004A;
   --blue:#378ADD; --blue-light:#EAF3FD; --blue-dark:#185FA5;
-  --amber:#BA7517; --amber-light:#FDF3E3;
+  --amber:#BA7517; --amber-light:#FDF3E3;--amber-dark:#8A5410;
   --coral:#D85A30; --coral-light:#FAEDE8; --coral-dark:#993C1D;
   --purple:#7F77DD; --purple-light:#EEEDFE;
   --orange:#E8890C; --orange-light:#FEF3E2;
   --teal:#0891B2; --teal-light:#E0F5FA;
   --bg:#F5F4F0; --surface:#FFFFFF; --surface2:#EEECE5; --surface3:#E8E6DF;
   --border:rgba(0,0,0,0.08); --border2:rgba(0,0,0,0.16);
-  --text:#18181A; --text2:#52524E; --text3:#8C8B85;
+  --text:#18181A; --text2:#52524E; --text3:#696862;
   --radius:14px; --radius-sm:9px; --radius-xs:5px;
   --shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 16px rgba(0,0,0,0.04);
   --shadow-md:0 4px 12px rgba(0,0,0,0.1),0 1px 3px rgba(0,0,0,0.06);
 }
-@media(prefers-color-scheme:dark){:root{
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#111113; --surface:#1C1C1F; --surface2:#252528; --surface3:#2E2E33;
   --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.15);
-  --text:#F0EFEA; --text2:#A09F9B; --text3:#5E5D58;
+  --text:#F0EFEA; --text2:#A09F9B; --text3:#94938E;
   --green-light:#2D0014;
   --blue-light:#061E38; --amber-light:#221900;
   --coral-light:#2A0E05; --purple-light:#161440;
   --orange-light:#1F1200; --teal-light:#021E26;
+  --green-dark:#FF4591;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
 }}
 [data-theme="dark"]{
   --bg:#111113; --surface:#1C1C1F; --surface2:#252528; --surface3:#2E2E33;
   --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.15);
-  --text:#F0EFEA; --text2:#A09F9B; --text3:#5E5D58;
+  --text:#F0EFEA; --text2:#A09F9B; --text3:#94938E;
   --green-light:#2D0014;
   --blue-light:#061E38; --amber-light:#221900;
   --coral-light:#2A0E05; --purple-light:#161440;
   --orange-light:#1F1200; --teal-light:#021E26;
+  --green-dark:#FF4591;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
 }
 /* Nav */
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.85);border-bottom:0.5px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
@@ -78,20 +82,20 @@ a:hover{text-decoration:underline;}
 .prog-strip{background:var(--surface);border:.5px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;margin-bottom:1.25rem;box-shadow:var(--shadow);}
 .prog-strip-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
 .prog-label{font-size:14px;font-weight:500;}
-.prog-pct{font-size:clamp(18px,1.8vw+11px,22px);font-weight:700;font-family:'DM Mono',monospace;color:var(--green);}
+.prog-pct{font-size:clamp(18px,1.8vw+11px,22px);font-weight:700;font-family:'DM Mono',monospace;color:var(--green-dark);}
 .bar-bg{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:10px;}
 .bar-fill{height:100%;background:var(--green);border-radius:99px;transition:width .4s;}
 .readiness{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:99px;background:var(--surface2);color:var(--text3);margin-bottom:10px;}
-.readiness.early{background:var(--amber-light);color:var(--amber);}
-.readiness.close{background:var(--orange-light);color:var(--orange);}
+.readiness.early{background:var(--amber-light);color:var(--amber-dark);}
+.readiness.close{background:var(--orange-light);color:var(--amber-dark);}
 .readiness.ready{background:var(--green-light);color:var(--green-dark);}
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 .stat{background:var(--surface2);border-radius:var(--radius-sm);padding:10px 12px;}
 .stat-label{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
 .stat-val{font-size:18px;font-weight:700;font-family:'DM Mono',monospace;}
 .stat-val.ok{color:var(--green-dark);}
-.stat-val.warn{color:var(--amber);}
-.stat-val.danger{color:var(--coral);}
+.stat-val.warn{color:var(--amber-dark);}
+.stat-val.danger{color:var(--coral-dark);}
 .tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap;}
 .tab{font-size:13px;padding:7px 14px;border-radius:var(--radius-sm);border:.5px solid var(--border);background:none;color:var(--text2);cursor:pointer;font-family:inherit;transition:all .15s;}
 .tab:hover{background:var(--surface2);}
@@ -109,7 +113,7 @@ a:hover{text-decoration:underline;}
 .day-badge{font-size:12px;padding:2px 9px;border-radius:99px;font-weight:600;flex-shrink:0;}
 .badge-learn{background:var(--blue-light);color:var(--blue-dark);}
 .badge-practice{background:var(--green-light);color:var(--green-dark);}
-.badge-review{background:var(--amber-light);color:var(--amber);}
+.badge-review{background:var(--amber-light);color:var(--amber-dark);}
 .badge-exam{background:var(--coral-light);color:var(--coral-dark);}
 .chevron{font-size:11px;color:var(--text3);transition:transform .2s;flex-shrink:0;}
 .day-card.open .chevron{transform:rotate(180deg);}
@@ -207,7 +211,7 @@ a.res-pill:hover{background:var(--surface3);border-color:var(--border2);color:va
 .gh-field input{width:100%;font-size:13px;padding:8px 10px;border:.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-family:'DM Mono',monospace;}
 .gh-field input:focus{outline:none;border-color:var(--green);}
 .gh-modal-actions{display:flex;gap:8px;align-items:center;margin-top:1rem;flex-wrap:wrap;}
-.gh-btn-save{font-size:13px;padding:8px 18px;border-radius:var(--radius-sm);background:var(--green);color:#fff;border:none;font-family:inherit;font-weight:500;cursor:pointer;}
+.gh-btn-save{font-size:13px;padding:8px 18px;border-radius:var(--radius-sm);background:var(--accent-fill);color:#fff;border:none;font-family:inherit;font-weight:500;cursor:pointer;}
 .gh-btn-save:hover{background:var(--green-dark);}
 .gh-btn-cancel{font-size:13px;padding:8px 14px;border-radius:var(--radius-sm);background:none;color:var(--text2);border:.5px solid var(--border2);font-family:inherit;cursor:pointer;}
 .gh-btn-cancel:hover{background:var(--surface2);}
@@ -222,8 +226,31 @@ a.res-pill:hover{background:var(--surface3);border-color:var(--border2);color:va
 }
 .nav-gh-icon { width: 34px; height: 34px; border-radius: 99px; flex-shrink: 0; border: 0.5px solid var(--border2); background: none; color: var(--text2); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.15s; }
 .nav-gh-icon:hover { background: var(--surface2); color: var(--text); text-decoration: none; }
-.meta-val-free { color: var(--green) !important; }
-.meta-val-paid { color: var(--amber) !important; }
+.meta-val-free { color: var(--green-dark) !important; }
+.meta-val-paid { color: var(--amber-dark) !important; }
+/* Phones: full day titles, no orphaned stat */
+@media(max-width:640px){
+  .day-title{white-space:normal;overflow:visible;line-height:1.35;}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+/* Space between the day header line and its first row */
+.day-card.open .day-body{padding-top:14px;}
+/* Phones: 44px touch targets */
+@media(max-width:640px){
+  button:not(.task-tick),.nb-btn,.ai-link-btn,.day-body input[type=number]{min-height:44px;}
+  .breadcrumb a,.page-footer a{display:inline-flex;align-items:center;min-height:44px;}
+  input[type=checkbox]{width:20px!important;height:20px!important;}
+  .theme-btn,.nav-gh-icon,.nav-brand{min-width:44px;min-height:44px;}
+  .topic-day-btn{min-width:44px;}
+  a.res-pill,.day-topic-pill{display:inline-flex;align-items:center;min-height:44px;white-space:normal;}
+  .task{padding:12px 0;}
+  .task-tick{position:relative;width:20px;height:20px;margin-top:1px;}
+  .task-tick::before{content:'';position:absolute;inset:-13px;}
+  .task-link{padding:13px 16px;margin:-13px -8px -13px 0;}
+}
+/* Visible keyboard focus; calmer motion when the system asks for it */
+:focus-visible{outline:2px solid var(--blue-dark)!important;outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 </style>
 <script>(function(){const t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
@@ -739,7 +766,7 @@ function renderSchedule() {
     const tot   = d.tasks.length;
     const done  = (state.tasksDone[i] || []).length;
     return `<div class="day-card${comp ? ' completed' : ''}${open ? ' open' : ''}" id="day-${i}">
-      <div class="day-header" onclick="toggleDay(${i})">
+      <div class="day-header" role="button" tabindex="0" aria-expanded="${state.openDay===i}" onclick="toggleDay(${i})">
         <span class="day-num">${comp ? '✓' : ('0' + (i + 1)).slice(-2)}</span>
         <div class="day-meta">
           <div class="day-title">${d.title}</div>
@@ -755,7 +782,7 @@ function renderSchedule() {
           <a class="nb-btn nb-btn-colab" href="https://colab.research.google.com/github/certified-journeys/certified-journeys.github.io/blob/main/courses/${COURSE_ID}/notebooks/${NOTEBOOKS[i]}.ipynb" target="_blank">▶ Open in Colab</a>
           <a class="nb-btn" href="https://github.com/certified-journeys/certified-journeys.github.io/edit/main/courses/${COURSE_ID}/notes/day-${String(i + 1).padStart(2, '0')}.md" target="_blank">📝 notes/day-${String(i + 1).padStart(2, '0')}.md</a>
         </div>
-        ${(dayTopics[i] || []).length ? `<div class="day-topic-pills">${(dayTopics[i] || []).map(t => `<span class="day-topic-pill" style="background:${t.color}18;color:${t.color};border-color:${t.color}40" onclick="event.stopPropagation();showPanel('topics',document.querySelectorAll('.tab')[1])" title="View topic in Topics tab">${t.name}</span>`).join('')}</div>` : ''}
+        ${(dayTopics[i] || []).length ? `<div class="day-topic-pills">${(dayTopics[i] || []).map(t => `<span class="day-topic-pill" role="button" tabindex="0" style="background:${t.color}18;color:var(--text);border-color:${t.color}40" onclick="event.stopPropagation();showPanel('topics',document.querySelectorAll('.tab')[1])" title="View topic in Topics tab">${t.name}</span>`).join('')}</div>` : ''}
         ${tot ? `<div class="task-progress"><div class="task-progress-fill" style="width:${Math.round(done / tot * 100)}%"></div></div>` : ''}
         <div class="task-list">${d.tasks.map((t, j) => renderTask(t, i, j)).join('')}</div>
         <div class="resources-row">${d.resources.map(renderRes).join('')}</div>
@@ -884,7 +911,7 @@ function renderExam() {
       • Consistent progress — each day's tasks genuinely completed, not rushed through
     </div>
     <div style="margin-top:12px;">
-      <a href="${exam.link}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:10px 20px;border-radius:var(--radius-sm);background:var(--green);color:#fff;font-weight:500;text-decoration:none;">Get Pydantic Certified →</a>
+      <a href="${exam.link}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:10px 20px;border-radius:var(--radius-sm);background:var(--accent-fill);color:#fff;font-weight:500;text-decoration:none;">Get Pydantic Certified →</a>
     </div>`;
 }
 
@@ -950,6 +977,41 @@ function getEffectiveTheme(){const t=document.documentElement.getAttribute('data
 function applyThemeBtn(){const btn=document.getElementById('theme-btn');if(!btn)return;const dark=getEffectiveTheme()==='dark';btn.innerHTML=dark?SUN:MOON;btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}
 window.toggleTheme=function(){const next=getEffectiveTheme()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);localStorage.setItem('cj-theme',next);applyThemeBtn();};
 applyThemeBtn();
+</script>
+<script>
+/* Keyboard access: Enter/Space on day headers and topic pills; keep focus when the plan redraws */
+(function(){
+  const KINDS=['.day-header','.task-tick','.complete-btn','.day-topic-pill','a','button','input'];
+  const draw=renderSchedule;
+  renderSchedule=function(){
+    const el=document.activeElement,card=el&&el.closest('#panel-schedule .day-card');
+    let day,kind,nth;
+    if(card){
+      day=[...document.querySelectorAll('#panel-schedule .day-card')].indexOf(card);
+      kind=KINDS.find(k=>el.matches(k));
+      nth=kind?[...card.querySelectorAll(kind)].indexOf(el):-1;
+    }
+    draw.apply(this,arguments);
+    if(kind){
+      const now=document.querySelectorAll('#panel-schedule .day-card')[day];
+      const to=now&&(now.querySelectorAll(kind)[nth]||now.querySelector('.day-header'));
+      if(to)to.focus({preventScroll:true});
+    }
+  };
+  document.addEventListener('keydown',function(e){
+    if((e.key!=='Enter'&&e.key!==' ')||!e.target.matches('.day-header,.day-topic-pill'))return;
+    e.preventDefault();
+    if(e.repeat)return;
+    const pill=e.target.matches('.day-topic-pill');
+    e.target.click();
+    if(pill){const tab=document.querySelector('.tab.active');if(tab)tab.focus();}
+  });
+  /* "Day N" buttons in Topics: a keyboard press (detail 0) moves focus to the opened day */
+  document.addEventListener('click',function(e){
+    if(e.detail!==0||!e.target.closest('.topic-day-btn'))return;
+    setTimeout(function(){const h=document.querySelector('.day-card.open .day-header');if(h)h.focus({preventScroll:true});},80);
+  });
+})();
 </script>
 </body>
 </html>

@@ -118,6 +118,11 @@ nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.85);
   .cert-mark { background: #1a1a2e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cert-label, .cert-stat-l, .cert-note { color: #52524E !important; }
 }
+/* Phones: 44px touch targets */
+@media (max-width: 640px) { .theme-btn, .nav-brand { min-width: 44px; min-height: 44px; } }
+/* Visible keyboard focus; calmer motion when the system asks for it */
+:focus-visible{outline:2px solid var(--blue, #2563eb)!important;outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 </style>
 <script>(function(){try{var t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>

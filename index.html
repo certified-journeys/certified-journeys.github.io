@@ -11,6 +11,8 @@
   --brand-dim: #eeeef5;
   --green: #16a37f;
   --green-dim: #dcf5ed;
+  --green-dark: #0b6b53;  /* green text */
+  --green-fill: #0f7a5e;  /* green behind white text */
   --blue: #2563eb;
   --blue-dim: #dbeafe;
   --bg: #F5F4F0;
@@ -20,14 +22,14 @@
   --border2: rgba(0,0,0,0.16);
   --text: #18181A;
   --text2: #52524E;
-  --text3: #767676;
+  --text3: #696862;
   --r: 14px; --radius: 14px; --radius-sm: 9px; --radius-xs: 5px;
   --surface3: #E8E6DF;
   --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --brand: #6d63e8;
+    --brand: #6358e0;
     --brand-dim: #1e1e3a;
     --bg: #111113;
     --surface: #1C1C1F;
@@ -36,14 +38,18 @@
     --border2: rgba(255,255,255,0.15);
     --text: #F0EFEA;
     --text2: #A09F9B;
-    --text3: #767676;
+    --text3: #94938E;
     --green-dim: #0a2e20;
     --blue-dim: #0d1f3c;
     --shadow: 0 1px 3px rgba(0,0,0,0.25), 0 4px 16px rgba(0,0,0,0.15);
+    --surface3: #2E2E33;
+    --green-dark: #3cc9a3;
+    --blue: #6ea0f8;
+    color-scheme: dark;
   }
 }
 [data-theme="dark"] {
-  --brand: #6d63e8;
+  --brand: #6358e0;
   --brand-dim: #1e1e3a;
   --bg: #111113;
   --surface: #1C1C1F;
@@ -52,10 +58,14 @@
   --border2: rgba(255,255,255,0.15);
   --text: #F0EFEA;
   --text2: #A09F9B;
-  --text3: #767676;
+  --text3: #94938E;
   --green-dim: #0a2e20;
   --blue-dim: #0d1f3c;
   --shadow: 0 1px 3px rgba(0,0,0,0.25), 0 4px 16px rgba(0,0,0,0.15);
+    --surface3: #2E2E33;
+    --green-dark: #3cc9a3;
+    --blue: #6ea0f8;
+    color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: clamp(14px, 0.9vw + 10.5px, 16px); }
@@ -129,13 +139,13 @@ nav {
 }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 12px; font-weight: 600; color: var(--green);
+  font-size: 12px; font-weight: 600; color: var(--green-dark);
   background: var(--green-dim); padding: 4px 12px; border-radius: 99px;
   margin-bottom: 1.1rem; letter-spacing: 0.04em; text-transform: uppercase;
   border: 1px solid rgba(22,163,127,0.2);
 }
 .hero h1 { font-size: clamp(22px, 2.5vw + 10px, 38px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.18; margin-bottom: 12px; }
-.hero h1 em { font-style: normal; color: var(--green); }
+.hero h1 em { font-style: normal; color: var(--green-dark); }
 .hero p { font-size: 14px; color: var(--text2); max-width: 520px; line-height: 1.75; margin-bottom: 1.5rem; }
 .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn {
@@ -170,10 +180,10 @@ nav {
 .search-clear:hover { color: var(--text); }
 .filter-bar { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
 .filter-btn { font-size: 13px; padding: 6px 18px; border-radius: 99px; border: 1px solid var(--border2); color: var(--text2); background: none; cursor: pointer; font-family: inherit; font-weight: 500; transition: all 0.15s; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.filter-btn .fc { font-size: 11px; font-weight: 700; background: var(--surface3); color: var(--text3); border-radius: 99px; padding: 1px 6px; min-width: 18px; text-align: center; }
+.filter-btn .fc { font-size: 11px; font-weight: 700; background: var(--surface3); color: var(--text2); border-radius: 99px; padding: 1px 6px; min-width: 18px; text-align: center; }
 .filter-btn:hover { background: var(--surface2); color: var(--text); }
 .filter-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
-.filter-btn.active .fc { background: rgba(255,255,255,0.2); color: rgba(255,255,255,0.85); }
+.filter-btn.active .fc { background: rgba(0,0,0,0.25); color: #fff; }
 .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 @media (max-width: 800px) { .course-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) {
@@ -213,11 +223,11 @@ nav {
 }
 .badge-ns { background: var(--surface2); color: var(--text3); }
 .badge-ip { background: var(--blue-dim); color: var(--blue); }
-.badge-done { background: var(--green-dim); color: var(--green); }
-.cost-free { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--green-dim); color: var(--green); border: 1px solid rgba(22,163,127,0.2); line-height: 1.6; }
+.badge-done { background: var(--green-dim); color: var(--green-dark); }
+.cost-free { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--green-dim); color: var(--green-dark); border: 1px solid rgba(22,163,127,0.2); line-height: 1.6; }
 .cost-paid { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--surface2); color: var(--text3); border: 1px solid var(--border2); line-height: 1.6; }
 .card-featured { border-color: rgba(22,163,127,0.35); }
-.card-featured-badge { font-size: 11px; font-weight: 600; color: var(--green); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
+.card-featured-badge { font-size: 11px; font-weight: 600; color: var(--green-dark); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
 
 .card-name { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
 .card-meta { font-size: 12px; color: var(--text3); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -236,9 +246,9 @@ nav {
   display: inline-flex; align-items: center; min-height: 40px;
 }
 .card-btn:hover { background: var(--surface2); color: var(--text); text-decoration: none; }
-.card-btn-primary { background: var(--green); color: #fff; border-color: var(--green); justify-content: center; font-weight: 600; width: 100%; font-size: 14px; }
+.card-btn-primary { background: var(--green-fill); color: #fff; border-color: var(--green-fill); justify-content: center; font-weight: 600; width: 100%; font-size: 14px; }
 .card-btn-primary:hover { opacity: 0.88; }
-.card-btn-continue { background: var(--blue); color: #fff; border-color: var(--blue); justify-content: center; font-weight: 600; width: 100%; font-size: 14px; }
+.card-btn-continue { background: #2563eb; color: #fff; border-color: #2563eb; justify-content: center; font-weight: 600; width: 100%; font-size: 14px; }
 .card-btn-continue:hover { opacity: 0.88; text-decoration: none; }
 .card-btn-cert { flex-shrink: 0; white-space: nowrap; font-weight: 600; }
 .card-btn-icon { width: 40px; min-height: 40px; padding: 0; justify-content: center; flex-shrink: 0; }
@@ -259,7 +269,7 @@ nav {
   background: none; font-family: inherit; font-weight: 500; transition: all 0.15s;
 }
 .nav-sync:hover { background: var(--surface2); color: var(--text); }
-.nav-sync.connected { color: var(--green); border-color: rgba(22,163,127,0.3); background: var(--green-dim); }
+.nav-sync.connected { color: var(--green-dark); border-color: rgba(22,163,127,0.3); background: var(--green-dim); }
 .sync-banner {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
   background: var(--surface); border-top: 1px solid var(--border2);
@@ -300,7 +310,7 @@ nav {
   font-size: 12px; padding: 8px 12px; border-radius: 8px; margin-top: 10px;
   display: none; line-height: 1.5;
 }
-.modal-status.ok { background: var(--green-dim); color: var(--green); display: block; }
+.modal-status.ok { background: var(--green-dim); color: var(--green-dark); display: block; }
 .modal-status.err { background: #fee2e2; color: #c0392b; display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .modal-status.err { background: #3f1212; color: #f87171; } }
 [data-theme="dark"] .modal-status.err { background: #3f1212; color: #f87171; }
@@ -325,6 +335,21 @@ nav {
 .theme-btn:hover { background: var(--surface2); color: var(--text); }
 .nav-gh-icon { width: 34px; height: 34px; border-radius: 99px; flex-shrink: 0; border: 1px solid var(--border2); background: none; color: var(--text2); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.15s; }
 .nav-gh-icon:hover { background: var(--surface2); color: var(--text); text-decoration: none; }
+/* Course icons: tint from the course color, readable in both themes */
+.card-icon { background: var(--c-dim); color: color-mix(in srgb, var(--c) 50%, #000); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card-icon { background: color-mix(in srgb, var(--c) 22%, var(--surface)); color: color-mix(in srgb, var(--c) 45%, #fff); } }
+[data-theme="dark"] .card-icon { background: color-mix(in srgb, var(--c) 22%, var(--surface)); color: color-mix(in srgb, var(--c) 45%, #fff); }
+/* Phones: keep the nav on one line (the hero already links to GitHub) */
+.nav-brand, .nav-sync { white-space: nowrap; }
+@media (max-width: 480px) { .nav-gh-icon { display: none; } }
+/* Phones: 44px touch targets */
+@media (max-width: 640px) {
+  .filter-btn, .card-btn, #course-search, .nav-sync, .nav-brand, .modal-input { min-height: 44px; }
+  .theme-btn, .card-btn-icon, .modal-close-btn, .search-clear { min-width: 44px; min-height: 44px; }
+}
+/* Visible keyboard focus; calmer motion when the system asks for it */
+:focus-visible{outline:2px solid var(--blue)!important;outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
 </style>
 <script>(function(){const t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 <meta name="google-site-verification" content="aVAG8ZuwE6QcUtuPTgnaH5jx9ImeqhDjYT-u8GaKBmk" />
@@ -371,7 +396,7 @@ nav {
   <div class="grid-header">
     <div class="search-wrap">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="course-search" type="search" placeholder="Search courses, tags, providers…" oninput="onSearch(this.value)" onkeydown="if(event.key==='Escape'){clearSearch()}" autocomplete="off" spellcheck="false">
+      <input id="course-search" type="search" aria-label="Search courses" placeholder="Search courses, tags, providers…" oninput="onSearch(this.value)" onkeydown="if(event.key==='Escape'){clearSearch()}" autocomplete="off" spellcheck="false">
       <button class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="Clear search">&#x2715;</button>
     </div>
     <div class="filter-bar" id="filter-bar"></div>
@@ -637,7 +662,7 @@ function renderGrid() {
     return `
     <div class="card${c.featured ? ' card-featured' : ''}">
       <div class="card-top">
-        <div class="card-icon" style="background:${c.colorDim};color:${c.color};">${c.icon}</div>
+        <div class="card-icon" style="--c:${c.color};--c-dim:${c.colorDim}">${c.icon}</div>
         <span class="badge ${si.cls}">${si.label}</span>
       </div>
       <div class="card-name">${c.fullName}</div>
