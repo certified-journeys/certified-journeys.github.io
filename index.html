@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-line="0">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -353,8 +353,10 @@ nav {
 </style>
 <script>(function(){const t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 <meta name="google-site-verification" content="aVAG8ZuwE6QcUtuPTgnaH5jx9ImeqhDjYT-u8GaKBmk" />
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ride.css">
 </head>
-<body>
+<body class="ride-home">
 
 <nav>
   <div class="nav-inner">
@@ -362,6 +364,8 @@ nav {
       <div class="brand-mark">CJ</div>
       certified-journeys
     </a>
+    <div class="ride-find"><input id="course-search" type="search" aria-label="Search courses" placeholder="Search courses" autocomplete="off" spellcheck="false"><div id="found" hidden></div></div>
+    <button type="button" id="view-btn" class="ride-view">Table view</button>
     <div class="nav-right">
       <button class="theme-btn" id="theme-btn" aria-label="Switch to dark mode" onclick="toggleTheme()"></button>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px;">
@@ -375,39 +379,22 @@ nav {
   </div>
 </nav>
 
-<div class="page">
-
-  <div class="hero">
-    <span class="hero-eyebrow">✦ Open-source · Free · No sign-up</span>
-    <h1>Learn in public.<br><em>Build your edge.</em></h1>
-    <p>Free, open-source certification trackers for engineers. Structured daily plans — no fluff, no paywalls, no sign-ups. Fork any repo and make it yours.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="courses/claude-api-certified/index.html">Start your first journey →</a>
-      <a class="btn btn-ghost" href="https://github.com/certified-journeys" target="_blank">Browse on GitHub</a>
-    </div>
-    <div class="stats-row">
-      <div class="stat"><span class="stat-val" id="hs-total">0</span><span class="stat-label">Journeys</span></div>
-      <div class="stat"><span class="stat-val" id="hs-active">0</span><span class="stat-label">In progress</span></div>
-      <div class="stat"><span class="stat-val" id="hs-done">0</span><span class="stat-label">Completed</span></div>
-      <div class="stat"><span class="stat-val" id="hs-hours">0 h</span><span class="stat-label">Hours logged</span></div>
-    </div>
-  </div>
-
-  <div class="grid-header">
-    <div class="search-wrap">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="course-search" type="search" aria-label="Search courses" placeholder="Search courses, tags, providers…" oninput="onSearch(this.value)" onkeydown="if(event.key==='Escape'){clearSearch()}" autocomplete="off" spellcheck="false">
-      <button class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="Clear search">&#x2715;</button>
-    </div>
-    <div class="filter-bar" id="filter-bar"></div>
-  </div>
-  <div class="course-grid" id="course-grid"></div>
-
-  <div class="note">
-    <strong>How it works:</strong> Each journey is a standalone HTML tracker saved in your browser — no account, no server, no tracking. Progress syncs from localStorage. Fork any repo on GitHub and it auto-configures to your username.
-  </div>
-
-</div>
+<canvas id="track" aria-hidden="true"></canvas>
+<main id="info"></main>
+<p id="say" class="ride-say" role="status"></p>
+<div class="ride-bar"><span data-logo="mark"></span><button type="button" id="pv" aria-label="Previous stop">←</button><div class="ride-map" id="map"></div><select id="pick" aria-label="Jump to a stop"></select><button type="button" id="nx" aria-label="Next stop">→</button></div>
+<div id="len"></div>
+<main id="table-view" hidden>
+  <h1>All courses</h1>
+  <p id="table-count" role="status"></p>
+  <div id="topics" role="group" aria-label="Filter by topic"></div>
+  <table>
+    <thead><tr><th data-k="name"><button type="button">Course</button></th><th data-k="line"><button type="button">Line</button></th><th data-k="days"><button type="button">Days</button></th><th data-k="cost"><button type="button">Cost</button></th><th data-k="progress"><button type="button">Progress</button></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="ride-how"><strong>How it works:</strong> each journey is a standalone page saved in your browser, with no account, server or tracking. Fork any repo on GitHub and it sets itself up for your username. <a href="https://github.com/certified-journeys" target="_blank" rel="noopener">Browse on GitHub</a></p>
+  <footer class="ride-foot" data-logo="full"></footer>
+</main>
 
 <!-- GitHub Sync banner (shown on forked sites when not connected) -->
 <div class="sync-banner" id="sync-banner">
@@ -468,6 +455,7 @@ nav {
 </div>
 
 <script src="github-sync.js"></script>
+<script src="ride.js"></script>
 <script>
 const COURSES = [
   {id:'claude-api-certified', name:'Claude API', fullName:'Building with the Claude API',              icon:'CL', color:'#d97757', colorDim:'#faede8', provider:'Anthropic',   cost:'Free', totalDays:10, tags:['Claude','Python','AI'],         domains:['AI','Python'],    featured:true, examLink:'https://anthropic.skilljar.com/claude-with-the-anthropic-api'},
@@ -537,14 +525,6 @@ function timeAgo(ts) {
   return Math.floor(s / 86400) + 'd ago';
 }
 
-function statusInfo(s) {
-  return {
-    not_started: { label: 'Not started', cls: 'badge-ns' },
-    in_progress:  { label: 'In progress', cls: 'badge-ip' },
-    completed:    { label: 'Completed',   cls: 'badge-done' }
-  }[s] || { label: 'Not started', cls: 'badge-ns' };
-}
-
 const NEXT_JOURNEY = {
   'claude-api-certified':  'aws-ml-certified',
   'aws-ml-certified':      'terraform-certified',
@@ -569,122 +549,112 @@ const NEXT_JOURNEY = {
   'llm-engineering-certified': 'ai-agents-certified',
 };
 
-let activeFilter = 'All';
-let searchQuery = '';
-
-function onSearch(val) {
-  searchQuery = val.trim().toLowerCase();
-  document.getElementById('search-clear').style.display = searchQuery ? 'block' : 'none';
-  renderGrid();
-}
-
-function clearSearch() {
-  searchQuery = '';
-  const el = document.getElementById('course-search');
-  if (el) el.value = '';
-  document.getElementById('search-clear').style.display = 'none';
-  renderGrid();
-}
-
-function setFilter(domain) {
-  activeFilter = domain;
-  renderFilterBar();
-  renderGrid();
-}
-
-function renderFilterBar() {
-  const domains = ['All', 'Cloud', 'AI', 'Data', 'Python', 'Agile', 'IaC'];
-  const counts = { All: COURSES.length };
-  ['Cloud', 'AI', 'Data', 'Python', 'Agile', 'IaC'].forEach(d => {
-    counts[d] = COURSES.filter(c => c.domains && c.domains.includes(d)).length;
-  });
-  document.getElementById('filter-bar').innerHTML = domains.map(d =>
-    `<button class="filter-btn${activeFilter === d ? ' active' : ''}" onclick="setFilter('${d}')">${d} <span class="fc">${counts[d]}</span></button>`
-  ).join('');
-}
+// ── Ride homepage ───────────────────────────────────────────
+// Each course must appear in LINES in ride.js. A course missing there joins the last line.
+const BY_ID = Object.fromEntries(COURSES.map(c => [c.id, c]));
+const ROUTE = Ride.LINES.map((l, i) => ({ name: l.name, line: i, list: l.ids.map(id => BY_ID[id]).filter(Boolean) }));
+COURSES.forEach(c => { if (!ROUTE.some(r => r.list.includes(c))) ROUTE[ROUTE.length - 1].list.push(c); });
+const STOPS = []; let _pos = 1;
+ROUTE.forEach(r => { r.a = _pos - .5; r.list.forEach(c => STOPS.push({ c, line: r.line, t: _pos++, label: c.name })); r.b = _pos - .5; _pos++; });
+const $id = i => document.getElementById(i), SEG = () => innerWidth < 760 ? 300 : 380, END = STOPS[STOPS.length - 1].t;
+const safe = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const cleanProvider = c => c.provider.replace(/ \((Self-paced|Free)\)/, '');
+let shown = null, idle = 0, track = null, tableOn = false, sortBy = 'line', sortDir = 1, topic = 'All', sayLater = 0;
+const keep = (k, v) => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k)); sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+// Course pages save dates as numbers or as text; saved data can also be damaged.
+const progress = id => { const p = getProgress(id) || {}; return { status: ['in_progress', 'completed'].includes(p.status) ? p.status : 'not_started', completed: +p.completed || 0, totalHours: +p.totalHours || 0, lastActivity: new Date(p.lastActivity || 0).getTime() || 0 }; };
+const totals = () => { const n = f => STOPS.filter(f).length, h = STOPS.reduce((a, x) => a + x.p.totalHours, 0), a = n(x => x.p.status === 'in_progress'), d = n(x => x.done); return a || d || h ? `${a} in progress, ${d} finished, ${h.toFixed(1)} hours logged.` : ''; };
 
 function render() {
-  const all = COURSES.map(c => ({ c, p: getProgress(c.id) }));
-  const inProg = all.filter(x => x.p.status === 'in_progress').length;
-  const done   = all.filter(x => x.p.status === 'completed').length;
-  const hours  = all.reduce((a, x) => a + (x.p.totalHours || 0), 0);
-  document.getElementById('hs-total').textContent  = COURSES.length;
-  document.getElementById('hs-active').textContent = inProg;
-  document.getElementById('hs-done').textContent   = done;
-  document.getElementById('hs-hours').textContent  = hours > 0 ? hours.toFixed(1) + ' h' : '0 h';
-  renderFilterBar();
-  renderGrid();
+  STOPS.forEach(s => { s.p = progress(s.c.id); s.done = s.p.status === 'completed'; s.part = s.done ? 0 : Math.min(1, (s.p.completed || 0) / s.c.totalDays); });
+  $id('map').innerHTML = ROUTE.map(r => `<div style="--l:${Ride.COLOR[r.line]};flex:${r.list.length}"><small title="${r.name}">${Ride.LINES[r.line].short}</small><span>${STOPS.filter(s => s.line === r.line).map(s => `<button type="button" class="${s.p.status}" data-go="${s.c.id}" title="${safe(s.c.fullName)}" aria-label="${safe(s.c.fullName)}"></button>`).join('')}</span></div>`).join('');
+  $id('pick').innerHTML = ROUTE.map(r => `<optgroup label="${r.name}">${r.list.map(c => `<option value="${c.id}">${safe(c.fullName)}</option>`).join('')}</optgroup>`).join('');
+  shown = null; if (track) panel(nearest(track.at()));
+  if (tableOn) renderTable();
 }
 
-function renderGrid() {
-  const all = COURSES.map(c => ({ c, p: getProgress(c.id) }));
+// ── Table view: the same courses as plain rows ──
+const matches = (c, q) => [c.fullName, c.name, c.provider, ...(c.tags || []), ...(c.domains || [])].join(' ').toLowerCase().includes(q);
+const price = c => c.cost === 'Free' ? 0 : parseFloat(String(c.cost).replace(/[^\d.]/g, '')) || 0;
+const SORT = { name: s => s.c.fullName.toLowerCase(), line: s => s.t, days: s => s.c.totalDays, cost: s => price(s.c), progress: s => s.done ? 1 : s.p.status === 'in_progress' ? s.part - .001 : -1 };
+function renderTable(all) {
+  const q = all ? '' : $id('course-search').value.trim().toLowerCase(), only = all ? 'All' : topic, key = SORT[sortBy];
+  const list = STOPS.filter(s => (!q || matches(s.c, q)) && (only === 'All' || (s.c.domains || []).includes(only))).sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * sortDir || a.t - b.t; });
+  $id('table-count').textContent = q || only !== 'All' ? `${list.length} of ${STOPS.length} courses` : `${STOPS.length} courses. ${totals()}`;
+  document.querySelectorAll('#topics button').forEach(b => b.setAttribute('aria-pressed', b.dataset.topic === topic));
+  $id('rows').innerHTML = list.map(s => {
+    const c = s.c, line = `<i style="background:${Ride.COLOR[s.line]}"></i>${ROUTE[s.line].name}`, cost = c.cost === 'Free' ? 'Free' : 'Exam ' + safe(c.cost);
+    const n = Math.min(c.totalDays, s.p.completed || 0), prog = s.done ? `Finished <a href="certificate.html?c=${encodeURIComponent(c.id)}&t=${encodeURIComponent(c.fullName)}" aria-label="Certificate for ${safe(c.fullName)}">Certificate</a>` : s.p.status === 'in_progress' ? `${n} of ${c.totalDays} days` : 'Not started';
+    return `<tr><th scope="row"><a href="courses/${c.id}/index.html">${safe(c.fullName)}</a><small>${line}, ${cost.toLowerCase()}</small></th><td class="ln">${line}</td><td class="num">${c.totalDays}</td><td class="cost">${cost}</td><td>${prog}</td></tr>`;
+  }).join('') || '<tr><td colspan="5">No course matches that. Try a tool, such as Polars.</td></tr>';
+  document.querySelectorAll('#table-view thead th').forEach(h => h.dataset.k === sortBy ? h.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending') : h.removeAttribute('aria-sort'));
+}
+document.querySelectorAll('#table-view thead th').forEach(h => { h.firstChild.onclick = () => { const k = h.dataset.k; sortDir = k === sortBy ? -sortDir : k === 'progress' ? -1 : 1; sortBy = k; renderTable(); }; });
+$id('topics').innerHTML = ['All', 'Cloud', 'AI', 'Data', 'Python', 'Agile', 'IaC'].map(d => `<button type="button" data-topic="${d}">${d} <span>${d === 'All' ? COURSES.length : COURSES.filter(c => (c.domains || []).includes(d)).length}</span></button>`).join('');
+$id('topics').onclick = e => { const b = e.target.closest('button'); if (b) { topic = b.dataset.topic; renderTable(); } };
+let leftAt = null;
+function setTable(on, save) {
+  if (on && !tableOn) leftAt = nearest(scrollY / SEG());
+  tableOn = on; document.body.classList.toggle('as-table', on); $id('table-view').hidden = !on; $id('info').hidden = on; $id('found').hidden = true;
+  $id('view-btn').textContent = on ? 'Ride view' : 'Table view';
+  if (on) { renderTable(); scrollTo(0, 0); } else { $id('course-search').value = ''; ride(leftAt, true); }
+  if (save) { try { localStorage.setItem('cj-view', on ? 'table' : 'ride'); } catch (e) {} if (location.hash === '#table') history.replaceState(null, '', location.pathname + location.search); }
+}
+$id('view-btn').onclick = () => setTable(!tableOn, true);
+const nearest = v => v < .5 ? null : STOPS.reduce((a, b) => Math.abs(b.t - v) < Math.abs(a.t - v) ? b : a);
+function ride(stop, now) { const t = stop ? stop.t : 0; scrollTo({ top: t * SEG(), behavior: 'instant' }); if (now && track) track.jump(t); }
+const stopOf = id => STOPS.find(s => s.c.id === id);
 
-  // Apply search filter
-  const afterSearch = searchQuery
-    ? all.filter(({ c }) => {
-        const hay = [c.fullName, c.name, c.provider, ...(c.tags || [])].join(' ').toLowerCase();
-        return hay.includes(searchQuery);
-      })
-    : all;
-
-  // Apply domain filter
-  const filtered = activeFilter === 'All'
-    ? afterSearch
-    : afterSearch.filter(({ c }) => c.domains && c.domains.includes(activeFilter));
-
-  // Sort: in_progress first, then not_started, then completed
-  const ORDER = { in_progress: 0, not_started: 1, completed: 2 };
-  filtered.sort((a, b) => (ORDER[a.p.status] ?? 1) - (ORDER[b.p.status] ?? 1));
-
-  if (filtered.length === 0) {
-    document.getElementById('course-grid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--text3);font-size:15px;">No courses match <strong style="color:var(--text2)">"${searchQuery}"</strong>. Try a different keyword.</div>`;
-    return;
+function panel(s) {
+  const key = s ? s.c.id : 'start'; if (key === shown) return; const first = shown === null; shown = key;
+  const info = $id('info'), had = info.contains(document.activeElement);
+  clearTimeout(sayLater); if (!first) sayLater = setTimeout(() => { $id('say').textContent = s ? `${s.c.fullName}, ${s.done ? 'finished' : s.part ? `${s.p.completed} of ${s.c.totalDays} days done` : 'not started'}` : 'Start of the ride'; }, 700);
+  if (!s) {
+    $id('info').innerHTML = `<div class="in"><h1>${COURSES.length} free courses. ${['', 'One line', 'Two lines', 'Three lines', 'Four lines', 'Five lines', 'Six lines'][ROUTE.length]}. Scroll to ride.</h1><p>Each stop is a day-by-day study plan. No account: progress stays in this browser.</p>${totals() ? `<p>${totals()}</p>` : ''}<div class="acts"><button type="button" class="ride-go" id="first">Go to the first stop</button><a href="https://github.com/certified-journeys" target="_blank" rel="noopener">Browse on GitHub</a></div></div>`;
+    $id('first').onclick = () => ride(STOPS[0]);
+  } else {
+    const c = s.c, p = s.p, n = Math.min(c.totalDays, p.completed || 0), ago = p.status !== 'not_started' ? timeAgo(p.lastActivity) : null, nx = NEXT_JOURNEY[c.id] && stopOf(NEXT_JOURNEY[c.id]);
+    const act = p.status === 'completed' ? 'Review this course' : p.status === 'in_progress' ? `Continue with day ${Math.min(c.totalDays, n + 1)}` : 'Start day 1';
+    $id('info').innerHTML = `<div class="in"><p class="ride-line">${ROUTE[s.line].name}</p><h2>${safe(c.fullName)}</h2><p>${c.totalDays} days. ${safe(cleanProvider(c))}. ${c.cost === 'Free' ? 'Free.' : 'Free plan, exam ' + c.cost + '.'}${ago ? ' Last opened ' + ago + '.' : ''}</p>
+      <span class="ride-ticks" role="img" aria-label="${n} of ${c.totalDays} days done">${Array.from({ length: c.totalDays }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>
+      <div class="acts"><a class="ride-go" href="courses/${c.id}/index.html">${act}</a>${p.status === 'completed' ? `<a href="certificate.html?c=${encodeURIComponent(c.id)}&t=${encodeURIComponent(c.fullName)}">Get your certificate</a>${nx ? `<a href="#" data-go="${nx.c.id}">Next: ${safe(nx.c.name)}</a>` : ''}` : ''}<a href="${c.examLink}" target="_blank" rel="noopener">Official page</a></div></div>`;
   }
-
-  document.getElementById('course-grid').innerHTML = filtered.map(({ c, p }) => {
-    const pct  = Math.round((p.completed / c.totalDays) * 100);
-    const si   = statusInfo(p.status);
-    const ago  = p.status !== 'not_started' ? timeAgo(p.lastActivity) : null;
-    const actionLabel = p.status === 'not_started' ? 'Start →' : p.status === 'completed' ? 'Review →' : 'Continue →';
-    const ariaAction  = p.status === 'not_started' ? `Start ${c.fullName} journey` : p.status === 'completed' ? `Review ${c.fullName}` : `Continue ${c.fullName}`;
-    const actionClass = p.status === 'in_progress' ? 'card-btn card-btn-continue' : 'card-btn card-btn-primary';
-
-    // "What's next" for completed courses
-    let nextHint = '';
-    if (p.status === 'completed') {
-      const nextId = NEXT_JOURNEY[c.id];
-      const nextCourse = nextId && COURSES.find(x => x.id === nextId);
-      if (nextCourse) {
-        nextHint = `<div class="card-extras" style="color:var(--green);font-family:inherit;font-size:12px;">Try next: ${nextCourse.name} →</div>`;
-      }
-    }
-
-    return `
-    <div class="card${c.featured ? ' card-featured' : ''}">
-      <div class="card-top">
-        <div class="card-icon" style="--c:${c.color};--c-dim:${c.colorDim}">${c.icon}</div>
-        <span class="badge ${si.cls}">${si.label}</span>
-      </div>
-      <div class="card-name">${c.fullName}</div>
-      <div class="card-meta">
-        <span class="${c.cost === 'Free' ? 'cost-free' : 'cost-paid'}">${c.cost}</span>
-        <span>${c.provider} · ${c.totalDays} days</span>
-      </div>
-      <div class="bar-wrap">
-        <div class="bar-row"><span>${p.completed}/${c.totalDays} days</span><span>${pct}%</span></div>
-        <div class="bar"><div class="bar-fill" style="width:${pct}%;background:${c.color};"></div></div>
-      </div>
-      ${nextHint || `<div class="card-extras">${ago ? 'Active ' + ago : p.totalHours > 0 ? p.totalHours.toFixed(1) + ' h logged' : ''}</div>`}
-      <div class="card-footer">
-        <a class="${actionClass}" href="courses/${c.id}/index.html" aria-label="${ariaAction}">${actionLabel}</a>
-        ${p.status === 'completed' ? `<a class="card-btn card-btn-ghost card-btn-cert" href="certificate.html?c=${encodeURIComponent(c.id)}&t=${encodeURIComponent(c.fullName)}" aria-label="Get your ${c.fullName} certificate" title="Get your certificate">🎓 Certificate</a>` : ''}
-        <a class="card-btn card-btn-ghost card-btn-icon" href="${c.examLink}" target="_blank" aria-label="Open ${c.name} exam page" title="Exam / official docs"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-      </div>
-    </div>`;
-  }).join('');
+  if (had) info.querySelector('.ride-go').focus({ preventScroll: true });
+  document.querySelectorAll('#map [data-go]').forEach(b => s && b.dataset.go === s.c.id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  if (s) $id('pick').value = s.c.id; $id('pv').disabled = !s; $id('nx').disabled = s === STOPS[STOPS.length - 1];
 }
+const step = d => { const s = nearest(scrollY / SEG()), i = s ? STOPS.indexOf(s) + d : d > 0 ? 0 : -1; if (i < STOPS.length) ride(i < 0 ? null : STOPS[i]); };
+$id('pv').onclick = () => step(-1); $id('nx').onclick = () => step(1);
+$id('pick').onchange = e => ride(stopOf(e.target.value));
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); ride(stopOf(b.dataset.go)); $id('course-search').value = ''; $id('found').hidden = true; } else if (!e.target.closest('.ride-find')) $id('found').hidden = true; });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeSyncModal(); return; } if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || tableOn || document.querySelector('.modal-overlay.open')) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+addEventListener('scroll', () => { idle = performance.now(); }, { passive: true });
+const search = $id('course-search'), found = $id('found');
+search.oninput = search.onfocus = () => { if (tableOn) { renderTable(); return; } const q = search.value.trim().toLowerCase(); if (!q) { found.hidden = true; return; } const r = COURSES.filter(c => matches(c, q)); found.hidden = false; found.innerHTML = r.length ? r.map(c => `<button type="button" data-go="${c.id}">${safe(c.fullName)}<small>${c.totalDays} days</small></button>`).join('') : '<p>No course matches that. Try a tool, such as Polars.</p>'; };
+search.onkeydown = e => { const b = found.querySelector('button'); if (e.key === 'Escape') { search.value = ''; found.hidden = true; if (tableOn) renderTable(); } else if (b && !found.hidden && e.key === 'Enter') b.click(); else if (b && !found.hidden && e.key === 'ArrowDown') { e.preventDefault(); b.focus(); } };
+found.onkeydown = e => { const all = [...found.querySelectorAll('button')], i = all.indexOf(document.activeElement); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); (all[i + (e.key === 'ArrowDown' ? 1 : -1)] || search).focus(); } else if (e.key === 'Escape') { e.stopPropagation(); search.focus(); search.value = ''; found.hidden = true; } };
+const setLen = () => { $id('len').style.height = `calc(${END * SEG()}px + 100vh)`; };
+let _w = innerWidth; addEventListener('resize', () => { if (innerWidth === _w) return; if (tableOn) { _w = innerWidth; setLen(); return; } const s = nearest(track.at()); _w = innerWidth; setLen(); ride(s, true); });
 
-render();
+render(); setLen(); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const resume = STOPS.filter(s => s.p.status === 'in_progress').sort((a, b) => b.p.lastActivity - a.p.lastActivity)[0];
+const was = keep('cj-at'), begin = was && !(resume && !was.stop && resume.p.lastActivity > was.at) ? stopOf(was.stop) : resume; // Back returns to where you were
+if (was) { if (SORT[was.sortBy]) { sortBy = was.sortBy; sortDir = was.sortDir; } topic = was.topic || 'All'; }
+track = Ride.stage($id('track'), {
+  start: begin ? begin.t : 0, stops: () => STOPS, segs: () => ROUTE,
+  hidden: () => tableOn,
+  target: ti => { if (tableOn) return leftAt ? leftAt.t : 0; const t = scrollY / SEG(); if (!Ride.calm && ti - idle < 140) return t; const s = nearest(t); return s ? s.t : 0; },
+  onframe: s => panel(nearest(s)),
+  view: (w, h) => { const top = document.querySelector('nav').getBoundingClientRect().bottom + 34, low = h <= 480 && w < 1100, small = w < 1100; const st = low ? h - 72 : small ? $id('info').getBoundingClientRect().top : h * .74;
+    return { x: w * (low ? .77 : small ? .5 : .69), top, ground: Math.max(top + 50, st - Math.min(w * .06, 56)), sway: w * (low ? .16 : w < 760 ? .62 : .36), lean: small ? 0 : w * .05, width: low ? 70 : Math.min(w * .2, 170) }; }
+});
+ride(begin || null, true);
+let _view = null; try { _view = localStorage.getItem('cj-view'); } catch (e) {}
+if (location.hash === '#table' || _view === 'table') { setTable(true); if (was) { search.value = was.q || ''; renderTable(); scrollTo(0, was.y); } }
+addEventListener('hashchange', () => { if (location.hash === '#table' && !tableOn) setTable(true); });
+addEventListener('pagehide', () => { const s = tableOn ? leftAt : nearest(scrollY / SEG()); keep('cj-at', { at: Date.now(), stop: s ? s.c.id : null, y: tableOn ? scrollY : 0, q: tableOn ? search.value : '', sortBy, sortDir, topic }); });
+addEventListener('beforeprint', () => renderTable(!tableOn)); // from the ride, print every course
+addEventListener('pageshow', e => { if (e.persisted) render(); });
 
 // ── GitHub Gist Sync UI ─────────────────────────────────────
 (function () {

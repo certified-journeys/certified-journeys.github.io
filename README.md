@@ -76,7 +76,7 @@ https://colab.research.google.com/github/certified-journeys/certified-journeys.g
 
 ```
 certified-journeys.github.io/
-├── index.html                        # Landing page — course grid + progress
+├── index.html                        # Landing page — the ride, course table, progress
 ├── courses/
 │   ├── dlt-certified/
 │   │   ├── index.html                # Course tracker (daily plan, topics, AI tools, exam prep, resources)
@@ -90,12 +90,13 @@ certified-journeys.github.io/
 │   │       └── ...
 │   └── [other courses]/
 │       └── index.html
+├── ride.js, ride.css                 # Shared look: track, lines, colours, logo (see DESIGN.md)
 ├── github-sync.js                    # GitHub Sync module — cross-device progress via GitHub API
 └── _prompts/
     └── new-course.md                 # Prompt template for generating new courses with an LLM
 ```
 
-Each course tracker (`index.html`) is fully self-contained — no build tools, no frameworks, no `node_modules`. The only external dependency is Google Fonts.
+Each course is one HTML page holding its own content and progress code, with no build tools, frameworks or `node_modules`. Pages share `ride.css` and `ride.js` for their look and `github-sync.js` for sync. The only external dependency is Google Fonts.
 
 ---
 
@@ -119,7 +120,9 @@ Use the prompt template in [`_prompts/new-course.md`](_prompts/new-course.md):
 2. Fill in the `[COURSE INPUT]` block at the top with your course metadata and day-by-day content
 3. Paste the full file into Claude (or any capable LLM)
 4. The model outputs a complete `index.html` tracker + all `.ipynb` notebooks
-5. Drop the files into a new `courses/[course-id]/` directory and submit a PR
+5. Drop the files into a new `courses/[course-id]/` directory
+6. Give it the site's look: follow "Adding a course" in [`DESIGN.md`](DESIGN.md)
+7. Submit a PR
 
 ### Improve an existing course
 
@@ -224,7 +227,7 @@ No need to re-enter your token manually on each device.
 |---|---|---|
 | Hosting | GitHub Pages | Free, zero config |
 | Frontend | Vanilla HTML/CSS/JS | No build step, forkable instantly |
-| Fonts | Google Fonts (DM Sans + DM Mono) | Only external dependency |
+| Fonts | Google Fonts (Anybody, DM Sans, DM Mono) | Only external dependency |
 | Progress storage | `localStorage` + GitHub API | Local-first, optional cross-device sync |
 | Notebooks | Jupyter / Google Colab | Interactive, zero-install via Colab |
 | Course generation | LLM + `_prompts/new-course.md` | Consistent format across courses |
@@ -233,7 +236,7 @@ No need to re-enter your token manually on each device.
 
 ## Principles
 
-1. **Single HTML file per course** — open it anywhere, no server needed
+1. **One HTML page per course** — no build step and no server; the look is shared across pages
 2. **localStorage first** — progress is always saved locally; GitHub sync is optional
 3. **MIT licensed** — fork, modify, redistribute freely
 4. **Zero paywalls** — no premium tier, no upsell, no email capture, ever

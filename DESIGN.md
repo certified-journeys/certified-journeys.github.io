@@ -1,124 +1,72 @@
-# Design System — certified-journeys
+# Design System: Ride
 
-## Typography
+The site is a ride along six coloured lines. A track floats across the page, and its stops are courses (homepage) or the items of the open tab (course pages). Shared files, all in the root folder:
 
-| Role | Font | Weight | Size |
-|------|------|--------|------|
-| Body | DM Sans | 400/500 | 15px |
-| Headings | DM Sans | 600/700 | variable |
-| Monospace | DM Mono | 400/500 | inherit |
+| File | What it does |
+|---|---|
+| `ride.js` | The lines (`LINES`), the track, course-page behaviour and the logo |
+| `ride.css` | The look of every page. It loads after a page's own `<style>` and overrides it |
+| `logo.svg`, `logo-dark.svg`, `logo-mark.svg` | Logo for light backgrounds, for dark ones, and the symbol alone |
 
-No fallback to `Inter`, `Roboto`, `Arial`, or `system-ui` as primary display font.
+Pages keep their own markup and older styles underneath. Change the look in `ride.css`, not page by page.
 
-## Color Tokens
+## Lines
 
-### Base palette (shared across homepage + course pages)
-```css
---bg:      #F5F4F0   /* warm off-white page background */
---surface: #FFFFFF   /* card / modal surface */
---surface2: #EEECE5  /* muted fill, hover states */
---surface3: #E8E6DF  /* deeper muted fill */
+| No. | Line | Colour | Light sky | Dark sky |
+|---|---|---|---|---|
+| 0 | Build with LLMs | `#e8401f` | `#ffc3b3` | `#3a1812` |
+| 1 | AI agents | `#7a44e6` | `#d3c5ff` | `#251a45` |
+| 2 | Data pipelines | `#0f6fe0` | `#b4dcff` | `#0e2747` |
+| 3 | Data quality and reporting | `#008f5d` | `#a9ebcb` | `#0b2e23` |
+| 4 | Machine learning operations | `#d98200` | `#ffdf8a` | `#372608` |
+| 5 | Ship and deliver | `#d92f86` | `#ffc4df` | `#3b1428` |
 
---border:  rgba(0,0,0,0.08)
---border2: rgba(0,0,0,0.16)
+Every course belongs to one line and uses its colour. A page gets it from `data-line` on `<html>`. Line colours are for the track, progress fills, line dots and the logo. Do not put text on them.
 
---text:  #18181A    /* primary body text */
---text2: #52524E    /* secondary / metadata */
---text3: #696862    /* muted labels: at least 4.5:1 on --bg, --surface and --surface2 (dark mode: #94938E) */
-```
+## Colour
 
-### Brand color (homepage + shared nav)
-```css
---brand:     #1a1a2e   /* dark navy — CJ mark, primary CTAs */
---brand-dim: #eeeef5   /* light navy tint */
-```
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--ink` | `#17130f` | `#fbf4e6` | Text and borders |
+| `--paper` | `#ffffff` | `#1b181c` | Boxes and bars |
+| `--tint` | `#f1ede6` | `#2b272d` | Quiet fills and hover |
+| `--soft` | `#574f46` | `#c9c0b2` | Secondary text |
+| `--btn` / `--btn-fg` | ink / white | cream / ink | Main buttons, chosen tab |
+| `--line`, `--sky` | per line | per line | Set by the page and the track |
 
-### Action colors (course pages + card actions)
-```css
---green: #16a37f   /* default action / progress green */
---blue:  #2563eb   /* link / info */
-```
+Dark mode follows the system unless the visitor picks a theme (`data-theme`, saved as `cj-theme`). A new colour needs both values.
 
-### Per-course accent colors
-Each course has its own `color` and `colorDim`. These are used ONLY on:
-- Card icon background/foreground
-- Progress bar fill
-- Course page headings and accents
+## Type
 
-Never use per-course colors for navigation, primary CTAs, or shared UI chrome.
+| Role | Font |
+|---|---|
+| Headings, labels, buttons, numbers | Anybody, weight 650 to 850; large headings at 118% width |
+| Running text | DM Sans, 16px or larger on the page |
+| Prompts and code | DM Mono |
 
-| Course | Accent | Dim |
-|--------|--------|-----|
-| Claude API | `#D97757` | `#FAEDE8` |
-| PSPO I | `#16a37f` | `#dcf5ed` |
-| AWS ML | `#E8890C` | `#FEF3E2` |
-| dlt | `#2563eb` | `#dbeafe` |
-| Polars | `#0891B2` | `#E0F5FA` |
-| Terraform | `#7F77DD` | `#EEEDFE` |
-| Power BI | `#D85A30` | `#FAEDE8` |
-| Typer CLI | `#6C47FF` | `#EEE9FF` |
-| Hamilton  | `#3B82F6` | `#EFF6FF` |
+## Shape and layout
 
-## Dark Mode
-
-All `--bg`, `--surface`, `--surface2`, `--surface3`, `--border`, `--border2`, `--text`, `--text2`, `--text3`, and per-course `colorDim` values have dark mode overrides via `@media (prefers-color-scheme: dark)`. Always add dark overrides when introducing new color variables.
-
-## Border Radius
-
-```css
---radius:    14px   /* cards, modals, panels */
---radius-sm: 9px    /* smaller panels, stat boxes */
---radius-xs: 5px    /* inline elements */
-/* pills / badges: 99px (always) */
-```
-
-## Spacing Scale
-
-Use multiples of 4px. Common values: 4, 8, 12, 16, 20, 24, 32, 40, 48.
-
-## Component Rules
-
-### Cards
-- Cards earn their existence — use when the card IS the interaction (course nav, day list)
-- No decorative card grids where a list would work
-- Card border: 0.5px solid `var(--border)` (course pages) or 1px solid `var(--border)` (homepage)
-- Hover: `box-shadow: var(--shadow)`, `border-color: var(--border2)`, `transform: translateY(-1px)`
-
-### Buttons
-- Primary CTA: dark navy (`var(--brand)`) on homepage; course accent on course pages
-- Touch targets: minimum 44px height on interactive buttons
-- Always use `aria-label` when button text lacks context (e.g., "Start →" needs the course name)
-- Pills: `border-radius: 99px`
-
-### Badges / Status
-- `badge-ns` (not started): `--surface2` bg, `--text3` text
-- `badge-ip` (in progress): `--blue-dim` bg, `--blue` text
-- `badge-done` (completed): `--green-dim` bg, `--green` text
-
-### Progress bars
-- Height: 8px (course pages), 3px (homepage cards)
-- Fill color: per-course accent
-- Background: `var(--surface2)`
-
-### Forms / Modals
-- Input focus ring: `box-shadow: 0 0 0 3px rgba(22,163,127,0.12)`, `border-color: var(--green)`
-- Modal overlay: `rgba(0,0,0,0.4)` + `backdrop-filter: blur(4px)`
-- Modal width: max 400px on homepage modals
+- Square corners and 3px ink borders. Circles are only for stops, day numbers and dots. No shadows.
+- From 1100px wide, content is on the left and the track on the right. Below that, the track sits on top.
+- The bottom bar moves between stops. Course tabs stay in view and wrap to two rows on phones.
+- The homepage opens on the ride. The table is optional (`Table view`, or `index.html#table`), and the choice is saved as `cj-view`.
+- The logo goes in the page footer. The homepage ride has no footer, so its symbol is in the bottom bar.
 
 ## Accessibility
 
-- Body text: minimum 15px
-- Muted text (`--text3`): #696862 light, #94938E dark. At least 4.5:1 on `--bg`, `--surface` and `--surface2`
-- Touch targets: 44px minimum height on interactive elements
-- All action buttons need `aria-label` when text alone is ambiguous
-- Form inputs must have visible labels (no placeholder-as-label)
-- Keyboard focus: use browser default + enhance with visible `:focus-visible` outline
+- Text contrast at least 4.5:1. Touch targets at least 44px.
+- Everything works from the keyboard, with a visible focus ring that no fixed bar covers.
+- The track is decoration for screen readers: every stop is also a button or link.
+- With reduced motion, the track is a still picture. Otherwise drawing stops a few seconds after the last movement.
 
-## Adding a New Course
+## Saved progress
 
-When adding a course to `COURSES` in `index.html`:
-1. Pick a unique `color` + `colorDim` from the per-course palette above (or pick a new pair — warm/saturated accent on white/pastel dim)
-2. Use a 2-letter `icon` abbreviation (all-caps)
-3. Add a `NEXT_JOURNEY` mapping pointing to a related course
-4. Create `courses/<id>/index.html` using the course page template (DM Sans, course accent as `--green`)
-5. Update this file with the new course's accent color
+Progress is stored by day and task position. Restyling must never remove, insert or reorder days or tasks, or change `COURSE_ID` or `STORAGE_KEY`.
+
+## Adding a course
+
+1. Create `courses/<id>/index.html` from `_prompts/new-course.md`.
+2. Add the course to `COURSES` and `NEXT_JOURNEY` in `index.html`. The older `icon`, `color` and `colorDim` fields are no longer shown.
+3. Add its id, without `-certified`, to one of the `LINES` in `ride.js`. Its position there is its place on the ride.
+4. Run `python3 _scripts/add_ride.py <id>`.
+5. Run `python3 -m unittest discover -s _scripts/tests`, then open the course and check each tab on a phone-sized and a wide window.

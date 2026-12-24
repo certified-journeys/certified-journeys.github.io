@@ -255,12 +255,18 @@ Read `index.html` to find the COURSES array. Add the new course:
 
 Also add to `NEXT_JOURNEY`: point the new course to the most topically related existing course.
 
+Then give the page the shared Ride look (see "Adding a course" in `DESIGN.md`):
+
+1. Add the id, without `-certified`, to the best matching line in `LINES` in `ride.js`.
+2. Run `python3 _scripts/add_ride.py [COURSE_ID]`.
+3. Run `python3 -m unittest discover -s _scripts/tests`.
+
 ### 4b. Commit
 
-Stage only the new course files + index.html + orchestrator-state.json:
+Stage only the new course files + index.html + ride.js + orchestrator-state.json:
 
 ```bash
-git add courses/[COURSE_ID]/ index.html _prompts/orchestrator-state.json
+git add courses/[COURSE_ID]/ index.html ride.js _prompts/orchestrator-state.json
 git commit -m "feat: add [COURSE_FULL_NAME] course ([TOTAL_DAYS] days)"
 git push origin main
 ```
