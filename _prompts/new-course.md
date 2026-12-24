@@ -1289,6 +1289,10 @@ Notes:
 - [ ] Each notes file has the 3-section template (Notes, Key takeaways, Questions)
 ```
 
+### Add the shared look
+
+Do not write Ride styles into the page. Generate it as specified above, then follow "Adding a course" in `DESIGN.md`: list the course in `LINES` in `ride.js` and run `python3 _scripts/add_ride.py [COURSE_ID]`.
+
 ### Post-manager verification checklist
 
 Open `courses/[COURSE_ID]/index.html` in a browser:
