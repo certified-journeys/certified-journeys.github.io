@@ -17,6 +17,7 @@ Key routing rules:
 - Save progress → invoke /context-save
 - Resume context → invoke /context-restore
 - Author a backlog-ready spec/issue → invoke /spec
+- Update, refresh or fact-check an existing course → invoke /course-update
 
 ## GBrain Configuration (configured by /setup-gbrain)
 - Mode: local-stdio

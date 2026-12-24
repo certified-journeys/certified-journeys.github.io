@@ -13,7 +13,7 @@ Free, open-source certification trackers for senior engineers and data professio
 | [Building with the Claude API](courses/claude-api-certified/) | 10 | 10 | Anthropic | Free |
 | [dlt (data load tool) Practitioner](courses/dlt-certified/) | 10 | 10 | dltHub | Free |
 | [Polars DataFrame Mastery](courses/polars-certified/) | 10 | 10 | Self-paced | Free |
-| [HashiCorp Terraform Associate (003)](courses/terraform-certified/) | 14 | — | HashiCorp | $70 |
+| [HashiCorp Terraform Associate (004)](courses/terraform-certified/) | 14 | — | HashiCorp | $70.50 |
 | [Professional Scrum Product Owner I](courses/pspo-certified/) | 14 | — | Scrum.org | $200 |
 | [Microsoft PL-300: Power BI Data Analyst](courses/powerbi-certified/) | 14 | — | Microsoft | $165 |
 | [AWS Certified ML – Specialty](courses/aws-ml-certified/) | 21 | — | Amazon | $300 |
