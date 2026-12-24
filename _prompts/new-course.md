@@ -243,27 +243,6 @@ a.res-pill:hover{background:var(--surface3);border-color:var(--border2);color:va
 .ai-link-btn:hover{background:var(--surface2);color:var(--text);text-decoration:none;}
 ```
 
-### GitHub sync modal CSS (required for both types)
-
-```css
-.gh-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:999;align-items:center;justify-content:center;}
-.gh-modal.open{display:flex;}
-.gh-modal-box{background:var(--surface);border-radius:var(--radius);padding:1.5rem;max-width:440px;width:90%;box-shadow:var(--shadow-md);}
-.gh-modal-box h3{font-size:17px;font-weight:600;margin-bottom:6px;}
-.gh-modal-sub{font-size:12px;color:var(--text2);margin-bottom:1rem;line-height:1.6;}
-.gh-field{margin-bottom:10px;}
-.gh-field label{display:block;font-size:11px;font-weight:500;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;}
-.gh-field input{width:100%;font-size:13px;padding:8px 10px;border:.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-family:'DM Mono',monospace;}
-.gh-field input:focus{outline:none;border-color:var(--green);}
-.gh-modal-actions{display:flex;gap:8px;align-items:center;margin-top:1rem;flex-wrap:wrap;}
-.gh-btn-save{font-size:13px;padding:8px 18px;border-radius:var(--radius-sm);background:var(--green);color:#fff;border:none;font-family:inherit;font-weight:500;cursor:pointer;}
-.gh-btn-save:hover{background:var(--green-dark);}
-.gh-btn-cancel{font-size:13px;padding:8px 14px;border-radius:var(--radius-sm);background:none;color:var(--text2);border:.5px solid var(--border2);font-family:inherit;cursor:pointer;}
-.gh-btn-cancel:hover{background:var(--surface2);}
-.gh-btn-disconnect{font-size:12px;padding:8px 14px;border-radius:var(--radius-sm);background:none;color:var(--coral-dark);border:.5px solid var(--coral);font-family:inherit;cursor:pointer;}
-.gh-modal-msg{font-size:12px;color:var(--text2);}
-```
-
 ### All other required CSS classes
 
 Layout: `.app`, `.breadcrumb`, `.breadcrumb-sep`  
@@ -428,7 +407,7 @@ let state = {
 - `renderResources()` — 4 sections: Core Reading, Hands-On, Ecosystem, Upgrade Path
 - `showPanel(name, btn)`, `renderAll()`
 - `goToDay(i)` — switches to Daily Plan tab and scrolls to day i
-- `updateSyncBadge(s)`, `openGHModal()`, `closeGHModal()`, `saveGHCreds()`, `disconnectGH()` — GitHub sync UI
+- `updateSyncBadge(s)` — GitHub sync badge (the window itself comes from `github-sync.js`)
 
 #### `renderTask`, `tickTask`, and `renderRes` helpers (required for both types)
 
@@ -750,13 +729,9 @@ function updateSyncBadge(s) {
   el.textContent = L[s] || L.disconnected;
   el.className = 'sync-badge' + (s==='connected' ? ' connected' : s==='syncing' ? ' syncing' : s==='error' ? ' error' : '');
 }
-function openGHModal() { /* populate fields from GHSync.getCreds(), open modal */ }
-function closeGHModal() { document.getElementById('gh-modal').classList.remove('open'); }
-async function saveGHCreds() { /* validate fields, GHSync.saveCreds(c), testConnection(), fetchState on success */ }
-function disconnectGH() { GHSync.saveCreds(null); updateSyncBadge('disconnected'); closeGHModal(); }
 ```
 
-### HTML — footer and modal
+### HTML — footer and sync script
 
 **Footer** — replace "Progress saved locally" text with sync badge:
 
@@ -767,73 +742,15 @@ function disconnectGH() { GHSync.saveCreds(null); updateSyncBadge('disconnected'
 </div>
 ```
 
-**Modal + shared script** — add between closing `</div>` of `.app` and the inline `<script>`:
+**Shared script** — add between closing `</div>` of `.app` and the inline `<script>`:
 
 ```html
-<!-- GitHub sync modal -->
-<div class="gh-modal" id="gh-modal" onclick="if(event.target===this)closeGHModal()">
-  <div class="gh-modal-box">
-    <h3>☁ GitHub Sync</h3>
-    <p class="gh-modal-sub">Progress is committed to <code>courses/[COURSE_ID]/progress.json</code>
-    in your repo on every change. Generate a Fine-grained token with Contents: Read &amp; Write.</p>
-    <div class="gh-field"><label>Personal Access Token</label><input id="gh-pat" type="password" placeholder="github_pat_…" autocomplete="off"></div>
-    <div class="gh-field"><label>Owner</label><input id="gh-owner" type="text" placeholder="your-username"></div>
-    <div class="gh-field"><label>Repository</label><input id="gh-repo" type="text" placeholder="certified-journeys.github.io"></div>
-    <div class="gh-field"><label>Branch</label><input id="gh-branch" type="text" placeholder="main"></div>
-    <div class="gh-modal-actions">
-      <button class="gh-btn-save" onclick="saveGHCreds()">Test &amp; Save</button>
-      <button class="gh-btn-cancel" onclick="closeGHModal()">Cancel</button>
-      <button class="gh-btn-disconnect" id="gh-disconnect-btn" style="display:none" onclick="disconnectGH()">Disconnect</button>
-      <span class="gh-modal-msg" id="gh-modal-msg"></span>
-    </div>
-  </div>
-</div>
-
 <script src="../../github-sync.js"></script>
 ```
 
 > `github-sync.js` lives at the repo root (`certified-journeys.github.io/github-sync.js`) and is shared by all courses. Do not inline it — always load with `../../github-sync.js`.
 
-#### `openGHModal` and `saveGHCreds` implementations (required)
-
-```js
-function openGHModal() {
-  const creds = GHSync.getCreds();
-  if (creds) {
-    document.getElementById('gh-pat').value    = creds.pat    || '';
-    document.getElementById('gh-owner').value  = creds.owner  || '';
-    document.getElementById('gh-repo').value   = creds.repo   || '';
-    document.getElementById('gh-branch').value = creds.branch || 'main';
-    document.getElementById('gh-disconnect-btn').style.display = 'inline-flex';
-  } else {
-    document.getElementById('gh-disconnect-btn').style.display = 'none';
-  }
-  document.getElementById('gh-modal').classList.add('open');
-}
-function closeGHModal() { document.getElementById('gh-modal').classList.remove('open'); }
-async function saveGHCreds() {
-  const c = {
-    pat:    document.getElementById('gh-pat').value.trim(),
-    owner:  document.getElementById('gh-owner').value.trim(),
-    repo:   document.getElementById('gh-repo').value.trim(),
-    branch: document.getElementById('gh-branch').value.trim() || 'main'
-  };
-  if (!c.pat || !c.owner || !c.repo) {
-    document.getElementById('gh-modal-msg').textContent = 'Fill in all fields.'; return;
-  }
-  document.getElementById('gh-modal-msg').textContent = 'Testing…';
-  GHSync.saveCreds(c);
-  const r = await GHSync.testConnection();
-  if (r.ok) {
-    document.getElementById('gh-modal-msg').textContent = '✓ Connected!';
-    updateSyncBadge('connected');
-    setTimeout(closeGHModal, 900);
-  } else {
-    document.getElementById('gh-modal-msg').textContent = 'Error: ' + r.msg;
-  }
-}
-function disconnectGH() { GHSync.saveCreds(null); updateSyncBadge('disconnected'); closeGHModal(); }
-```
+> `openGHModal()` and its window are in `github-sync.js`. Do not write a sync form in a course page.
 
 ### Init (last lines of `<script>`)
 
@@ -1014,14 +931,11 @@ No Jupyter notebooks are generated for `standard` courses.
 - [ ] `.breadcrumb-sep` rule has no trailing `"`
 - [ ] `notes/day-01.md` through `notes/day-NN.md` template files generated
 - [ ] GitHub sync: `loadState` is `async`, `saveState` calls `GHSync.saveDebounced`
-- [ ] GitHub sync: modal (`id="gh-modal"`), sync badge (`id="sync-badge"`) present in HTML
+- [ ] GitHub sync: sync badge (`id="sync-badge"`, `onclick="openGHModal()"`) present; no sync form in the page
 - [ ] GitHub sync: `<script src="../../github-sync.js"></script>` loads before inline script
 - [ ] GitHub sync: `GHSync` fallback object defined after `github-sync.js` `<script>` tag
-- [ ] `openGHModal` populates fields from `GHSync.getCreds()` and toggles disconnect button visibility
-- [ ] `saveGHCreds` validates all fields, calls `GHSync.testConnection()`, shows inline message
 - [ ] Init is `loadState().then(renderAll)` — not `loadState(); renderAll()`
 - [ ] Hero has exactly 4 meta items: Cost, Duration ([TOTAL_DAYS] days), Provider, Difficulty
-- [ ] `.gh-modal`, `.gh-field`, `.gh-btn-save`, `.gh-btn-cancel`, `.gh-btn-disconnect`, `.gh-modal-msg` CSS present
 - [ ] `.ai-prompt-box` and `.ai-link-btn` CSS present
 - [ ] `.score-row`, `.hours-row`, `.complete-btn` CSS present
 
@@ -1157,7 +1071,7 @@ Step 3: Write the complete file — do not truncate
 - broadcastStatus writes to 'cj_summary_[COURSE_ID]'
 - loadState must be async with GitHub sync integration
 - Init = loadState().then(renderAll)
-- GitHub modal (id="gh-modal"), sync badge (id="sync-badge") in HTML
+- Sync badge (id="sync-badge", onclick="openGHModal()") in HTML; no sync form in the page
 - <script src="../../github-sync.js"></script> before inline script
 - GHSync fallback object defined after that script tag
 - 3-button action row per day: notebook + Colab + notes
@@ -1267,7 +1181,7 @@ index.html — GitHub sync:
 - [ ] <script src="../../github-sync.js"></script> present
 - [ ] GHSync fallback object defined immediately after
 - [ ] loadState().then(renderAll) at bottom of inline script
-- [ ] id="gh-modal" and id="sync-badge" in HTML
+- [ ] id="sync-badge" with onclick="openGHModal()" in HTML
 
 index.html — structure:
 - [ ] id="panel-schedule", "panel-topics", "panel-ai", "panel-resources", "panel-exam" all present
