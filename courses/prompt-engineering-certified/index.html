@@ -293,7 +293,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);fon
       </div>
       <div class="meta-item">
         <span class="meta-label">Provider</span>
-        <span class="meta-val">DeepLearning.AI (Self-paced)</span>
+        <span class="meta-val">Certified Journeys (Self-paced)</span>
       </div>
       <div class="meta-item">
         <span class="meta-label">Difficulty</span>
@@ -371,18 +371,19 @@ const days = [
     badge: "learn",
     sub: "Day 1 · Prompting Fundamentals",
     tasks: [
-      {text: "Read the OpenAI prompt engineering guide", url: "https://platform.openai.com/docs/guides/prompt-engineering"},
+      {text: "Read the OpenAI prompt engineering guide", url: "https://developers.openai.com/api/docs/guides/prompt-engineering"},
       "Write three versions of the same prompt — vague, specific, role-assigned — and compare outputs",
       "Identify the failure mode in each vague prompt (hallucination, wrong format, off-topic)",
       "Practice output format control: ask for bullet points, JSON, and numbered steps from the same question",
-      {text: "Read the Anthropic prompt engineering overview", url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"}
+      {text: "Read the Anthropic prompt engineering overview", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"}
     ],
     resources: [
-      {text: "OpenAI Prompt Engineering Guide", url: "https://platform.openai.com/docs/guides/prompt-engineering"},
-      {text: "Anthropic Prompt Engineering Overview", url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"},
-      {text: "Learn Prompting — Basics", url: "https://learnprompting.org/docs/basics/intro"}
+      {text: "Hugging Face — Prompt Engineering", url: "https://huggingface.co/docs/transformers/main/en/tasks/prompting"},
+      {text: "OpenAI Prompt Engineering Guide", url: "https://developers.openai.com/api/docs/guides/prompt-engineering"},
+      {text: "Anthropic Prompt Engineering Overview", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"},
+      {text: "Learn Prompting — Basics", url: "https://learnprompting.org/docs/basics/introduction"}
     ],
-    tip: "Specificity is the single highest-leverage lever in prompting. A vague prompt forces the model to guess your intent; a specific prompt with a concrete output format almost always beats it.",
+    tip: "Start with specificity. A vague prompt makes the model guess what you want. Say who it is for, how long it should be and what shape it should take.",
     hasScore: false
   },
   {
@@ -392,16 +393,16 @@ const days = [
     tasks: [
       {text: "Read the few-shot prompting section of the Prompt Engineering Guide", url: "https://www.promptingguide.ai/techniques/fewshot"},
       "Write a zero-shot classifier for sentiment (positive/negative/neutral) and measure accuracy on 10 examples",
-      "Add 3 few-shot examples and measure the accuracy improvement",
+      "Add 3 few-shot examples that are not in your test set, and measure whether accuracy changes",
       "Test the limit: find a task where few-shot examples hurt performance (label bias, format confusion)",
-      {text: "Read Few-Shot Learners are Zero-Shot Reasoners overview", url: "https://arxiv.org/abs/2205.01068"}
+      {text: "Read the abstract of Large Language Models are Zero-Shot Reasoners", url: "https://arxiv.org/abs/2205.11916"}
     ],
     resources: [
       {text: "Prompt Engineering Guide — Few-Shot", url: "https://www.promptingguide.ai/techniques/fewshot"},
-      {text: "OpenAI Cookbook — Techniques to Improve Reliability", url: "https://cookbook.openai.com/articles/techniques_to_improve_reliability"},
+      {text: "OpenAI Cookbook — Techniques to Improve Reliability", url: "https://developers.openai.com/cookbook/articles/techniques_to_improve_reliability"},
       {text: "Learn Prompting — Few Shot", url: "https://learnprompting.org/docs/basics/few_shot"}
     ],
-    tip: "Few-shot examples should be diverse, representative, and in the same format as your expected output. Homogeneous examples teach the model to pattern-match format, not understand the task.",
+    tip: "Few-shot examples should be diverse, representative, and in the same format as your expected output. Never test on the same examples you put in the prompt.",
     hasScore: false
   },
   {
@@ -412,15 +413,17 @@ const days = [
       {text: "Read the chain-of-thought prompting guide", url: "https://www.promptingguide.ai/techniques/cot"},
       "Implement zero-shot CoT (\"Let's think step by step\") on three math word problems and compare to direct answers",
       "Implement few-shot CoT: write 3 worked examples with explicit reasoning steps and measure accuracy",
-      "Implement self-consistency: run the same CoT prompt 5 times and majority-vote the final answers",
+      "Implement self-consistency: run the same CoT prompt 5 times and majority-vote the final answers, then compare with a model that reasons by itself",
       {text: "Find a case where CoT produces a confident but wrong answer — document why it failed", url: "https://arxiv.org/abs/2201.11903"}
     ],
     resources: [
       {text: "Prompt Engineering Guide — Chain-of-Thought", url: "https://www.promptingguide.ai/techniques/cot"},
       {text: "Original CoT Paper (Wei et al. 2022)", url: "https://arxiv.org/abs/2201.11903"},
-      {text: "Self-Consistency Paper (Wang et al. 2022)", url: "https://arxiv.org/abs/2203.11171"}
+      {text: "Self-Consistency Paper (Wang et al. 2022)", url: "https://arxiv.org/abs/2203.11171"},
+      {text: "OpenAI — Reasoning Best Practices", url: "https://developers.openai.com/api/docs/guides/reasoning-best-practices"},
+      {text: "DeepLearning.AI — Reasoning with o1", url: "https://www.deeplearning.ai/short-courses/reasoning-with-o1/"}
     ],
-    tip: "Zero-shot CoT works by triggering the model's in-weights reasoning patterns. Few-shot CoT works by teaching the format of valid reasoning chains. Use few-shot CoT when the task has a specific structure; zero-shot CoT when you need quick improvement without writing examples.",
+    tip: "Check what your model does first. If it reasons by itself, give it a clear goal and adjust the effort setting instead of asking for steps. If not, ask for the steps, and add worked examples when the method matters.",
     hasScore: true
   },
   {
@@ -428,16 +431,16 @@ const days = [
     badge: "practice",
     sub: "Day 4 · Reasoning Techniques",
     tasks: [
-      {text: "Read the iterative prompt development section", url: "https://learn.deeplearning.ai/courses/chatgpt-prompt-eng"},
+      {text: "Read the iterative prompt development section", url: "https://www.deeplearning.ai/courses/chatgpt-prompt-eng"},
       "Take a failing prompt, identify its failure mode (wrong format, hallucination, off-topic), and apply one fix at a time",
       "Build a 3-column refinement log: prompt version | failure observed | fix applied",
-      {text: "Run at least 3 refinement iterations on a summarization prompt until it passes on 8/10 test cases", url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"},
+      {text: "Run at least 3 refinement iterations on a summarization prompt until it passes on 8/10 test cases", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"},
       "Write a post-mortem: what made the original prompt fail and what the minimal fix was"
     ],
     resources: [
-      {text: "DeepLearning.AI ChatGPT Prompt Engineering for Developers", url: "https://learn.deeplearning.ai/courses/chatgpt-prompt-eng"},
-      {text: "Anthropic — Be Clear and Direct", url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/be-clear-and-direct"},
-      {text: "OpenAI — Six Prompt Engineering Strategies", url: "https://platform.openai.com/docs/guides/prompt-engineering/six-strategies-for-getting-better-results"}
+      {text: "DeepLearning.AI ChatGPT Prompt Engineering for Developers", url: "https://www.deeplearning.ai/courses/chatgpt-prompt-eng"},
+      {text: "Anthropic — Prompting Best Practices", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"},
+      {text: "OpenAI — Reasoning Best Practices", url: "https://developers.openai.com/api/docs/guides/reasoning-best-practices"}
     ],
     tip: "Fix one variable at a time. If you change the role, the format instruction, and the examples simultaneously, you cannot tell which fix worked. Treat prompt refinement like an A/B test — isolate each change.",
     hasScore: true
@@ -447,18 +450,21 @@ const days = [
     badge: "practice",
     sub: "Day 5 · Output Control",
     tasks: [
-      {text: "Read the OpenAI structured outputs documentation", url: "https://platform.openai.com/docs/guides/structured-outputs"},
+      {text: "Read the OpenAI structured outputs documentation", url: "https://developers.openai.com/api/docs/guides/structured-outputs"},
       "Write a prompt that extracts entities (name, date, location) from unstructured text using JSON mode",
-      {text: "Implement function calling to extract the same entities — compare reliability vs JSON mode", url: "https://docs.anthropic.com/en/docs/build-with-claude/tool-use"},
-      "Demonstrate a failure: write a vanilla \"output JSON\" prompt and show it truncating or hallucinating keys",
+      {text: "Implement function calling and Structured Outputs to extract the same entities — compare both with JSON mode", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"},
+      "Demonstrate a failure: write a vanilla \"output JSON\" prompt and show how it can be cut off, add keys, or not be JSON at all",
       "Use Pydantic to validate the extracted output and handle the validation error gracefully"
     ],
     resources: [
-      {text: "OpenAI — Structured Outputs", url: "https://platform.openai.com/docs/guides/structured-outputs"},
-      {text: "Anthropic — Tool Use Guide", url: "https://docs.anthropic.com/en/docs/build-with-claude/tool-use"},
+      {text: "OpenAI — Structured Outputs", url: "https://developers.openai.com/api/docs/guides/structured-outputs"},
+      {text: "Anthropic — Tool Use Guide", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"},
+      {text: "Anthropic — Structured Outputs", url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"},
+      {text: "Hugging Face — Structured Outputs", url: "https://huggingface.co/docs/inference-providers/en/guides/structured-output"},
+      {text: "DeepLearning.AI — Getting Structured LLM Output", url: "https://www.deeplearning.ai/short-courses/getting-structured-llm-output/"},
       {text: "Outlines Library for Schema-Constrained Generation", url: "https://dottxt-ai.github.io/outlines/"}
     ],
-    tip: "JSON mode guarantees valid JSON syntax but not schema compliance — the model can still hallucinate keys or skip required fields. Function calling with a strict schema is the only reliable way to get exact-shape output at production scale.",
+    tip: "JSON mode gives you valid JSON, not your schema. Use Structured Outputs for data and strict function calling for tools. Then check the values: the right shape can still hold a wrong answer.",
     hasScore: true
   },
   {
@@ -475,9 +481,10 @@ const days = [
     resources: [
       {text: "Prompt Engineering Guide — ReAct", url: "https://www.promptingguide.ai/techniques/react"},
       {text: "Prompt Engineering Guide — Tree of Thought", url: "https://www.promptingguide.ai/techniques/tot"},
+      {text: "Hugging Face Agents Course — Thought and ReAct", url: "https://huggingface.co/learn/agents-course/unit1/thoughts"},
       {text: "Meta-Prompting Overview", url: "https://www.promptingguide.ai/techniques/meta-prompting"}
     ],
-    tip: "ReAct is the foundation of most production agents. The Thought step forces the model to plan before acting; without it, tool calls are random rather than intentional. Always include a Thought before every Action.",
+    tip: "The ReAct loop is the idea behind most agents: act, read the result, decide again. Never let the model write its own Observation. Stop its reply there and insert the real result.",
     hasScore: true
   },
   {
@@ -487,17 +494,19 @@ const days = [
     tasks: [
       "Design a prompt suite for summarization + classification: zero-shot, few-shot, and CoT variants",
       "Build a 20-item test set with ground-truth labels covering edge cases",
-      {text: "Implement an LLM-as-judge scorer: send each model output to a judge LLM with a scoring rubric", url: "https://www.promptingguide.ai/research/llm-eval"},
+      {text: "Implement an LLM-as-judge scorer: send each model output to a judge LLM with a scoring rubric", url: "https://huggingface.co/learn/cookbook/en/llm_judge"},
       "Run all three prompt variants and produce a results table: accuracy, consistency, avg tokens",
       "Document failure modes for the best-performing prompt and propose one further improvement",
       "Write a one-page decision guide: when to use zero-shot, few-shot, CoT, and structured output"
     ],
     resources: [
-      {text: "Prompt Engineering Guide — LLM-as-Judge", url: "https://www.promptingguide.ai/research/llm-eval"},
+      {text: "Hugging Face — Using an LLM as a Judge", url: "https://huggingface.co/learn/cookbook/en/llm_judge"},
       {text: "MT-Bench and Chatbot Arena Paper", url: "https://arxiv.org/abs/2306.05685"},
-      {text: "Anthropic — Evaluations Guide", url: "https://docs.anthropic.com/en/docs/test-and-evaluate/eval-overview"}
+      {text: "Anthropic — Define Success and Build Evaluations", url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"},
+      {text: "Anthropic Academy — Introduction to Evals", url: "https://academy.claude.com/courses/introduction-to-evals"},
+      {text: "DeepLearning.AI — Evaluating AI Agents", url: "https://www.deeplearning.ai/short-courses/evaluating-ai-agents/"}
     ],
-    tip: "The capstone is a miniature evaluation pipeline. Start with ground truth labels on your 20-item set before writing any prompts — anchoring on expected outputs prevents you from unconsciously tuning to your own model's tendencies.",
+    tip: "The capstone is a miniature evaluation pipeline. Start with ground truth labels on your 20-item set before writing any prompts — anchoring on expected outputs keeps the prompts from shaping what counts as correct.",
     hasScore: false
   }
 ];
@@ -515,9 +524,9 @@ const exam = {
   minutes:    null,
   passScore:  "N/A",
   cost:       "Free",
-  provider:   "DeepLearning.AI (Self-paced)",
-  link:       "https://www.deeplearning.ai/short-courses/",
-  notes:      "No formal exam. Seven focused days covering prompting techniques from basics to advanced patterns. Build a prompt evaluation system as the capstone."
+  provider:   "Certified Journeys (Self-paced)",
+  link:       "https://www.deeplearning.ai/courses/chatgpt-prompt-eng",
+  notes:      "No formal exam. Seven focused days covering prompting techniques from basics to advanced patterns. Build a prompt evaluation system as the capstone. This is an independent course that links to free material from OpenAI, Anthropic, Hugging Face and DeepLearning.AI. It is not made or endorsed by them, and it does not give you their certificates. Notebooks run without an API key using sample answers; live calls to a provider cost a little."
 };
 
 let state = {
@@ -789,7 +798,7 @@ function renderAI() {
       </div>
       <div class="ai-card-body">Upload your day-card notes plus the official docs as sources in NotebookLM, then generate a podcast covering key concepts and exam traps.</div>
       <div class="ai-prompt-box">Prompt for NotebookLM Audio:
-"Create a 10-minute podcast episode for someone studying Prompt Engineering for Developers. Cover: chain-of-thought mechanics — how step-by-step reasoning improves accuracy on multi-step problems and when self-consistency sampling (running CoT N times and majority-voting the answers) beats a single-pass response, and the failure mode where CoT confidently rationalizes a wrong answer, structured output reliability — the difference between JSON mode, function calling/tool use, and schema-constrained generation; why vanilla "output JSON" prompts fail at scale (truncation, key hallucination, nesting errors); and how to write prompts that stay within a schema even with smaller models, and LLM-as-judge evaluation — how to build automated prompt test suites using a judge LLM to score outputs for accuracy, relevance, and format compliance; how to calibrate judge agreement with human raters; and how to avoid positional bias and verbosity bias in LLM judges — include the most common misconceptions and the 3 things that will trip you up on the exam."</div>
+"Create a 10-minute podcast episode for someone studying Prompt Engineering for Developers. Cover: chain-of-thought mechanics — how step-by-step reasoning improves accuracy on multi-step problems and when self-consistency sampling (running CoT N times and majority-voting the answers) beats a single-pass response, and the failure mode where CoT confidently rationalizes a wrong answer, structured output reliability — the difference between JSON mode, strict function calling, and Structured Outputs; why vanilla "output JSON" prompts fail at scale (truncation, key hallucination, nesting errors); and how to write prompts that stay within a schema even with smaller models, and LLM-as-judge evaluation — how to build automated prompt test suites using a judge LLM to score outputs for accuracy, relevance, and format compliance; how to calibrate judge agreement with human raters; and how to avoid positional bias and verbosity bias in LLM judges — include the most common misconceptions and the 3 mistakes people make most often in practice."</div>
       <a class="ai-link-btn" href="https://notebooklm.google.com" target="_blank">→ Open NotebookLM</a>
     </div>
     <div class="ai-card">
@@ -802,7 +811,7 @@ function renderAI() {
       </div>
       <div class="ai-card-body">Upload your notes and the official docs to NotebookLM and use the Study Guide feature to generate Q&A flashcards.</div>
       <div class="ai-prompt-box">Prompt for NotebookLM Quiz:
-"Generate 20 flashcard-style Q&A pairs for someone studying Prompt Engineering for Developers. Include at least 5 cards on chain-of-thought mechanics — how step-by-step reasoning improves accuracy on multi-step problems and when self-consistency sampling (running CoT N times and majority-voting the answers) beats a single-pass response, and the failure mode where CoT confidently rationalizes a wrong answer, 5 on structured output reliability — the difference between JSON mode, function calling/tool use, and schema-constrained generation; why vanilla "output JSON" prompts fail at scale (truncation, key hallucination, nesting errors); and how to write prompts that stay within a schema even with smaller models, and 5 on LLM-as-judge evaluation — how to build automated prompt test suites using a judge LLM to score outputs for accuracy, relevance, and format compliance; how to calibrate judge agreement with human raters; and how to avoid positional bias and verbosity bias in LLM judges. Focus on concept distinctions, common misconceptions, and scenario-based questions."</div>
+"Generate 20 flashcard-style Q&A pairs for someone studying Prompt Engineering for Developers. Include at least 5 cards on chain-of-thought mechanics — how step-by-step reasoning improves accuracy on multi-step problems and when self-consistency sampling (running CoT N times and majority-voting the answers) beats a single-pass response, and the failure mode where CoT confidently rationalizes a wrong answer, 5 on structured output reliability — the difference between JSON mode, strict function calling, and Structured Outputs; why vanilla "output JSON" prompts fail at scale (truncation, key hallucination, nesting errors); and how to write prompts that stay within a schema even with smaller models, and 5 on LLM-as-judge evaluation — how to build automated prompt test suites using a judge LLM to score outputs for accuracy, relevance, and format compliance; how to calibrate judge agreement with human raters; and how to avoid positional bias and verbosity bias in LLM judges. Focus on concept distinctions, common misconceptions, and scenario-based questions."</div>
       <a class="ai-link-btn" href="https://notebooklm.google.com" target="_blank">→ Open NotebookLM</a>
     </div>
     <div class="ai-card">
@@ -818,7 +827,7 @@ function renderAI() {
 "I'm studying Prompt Engineering for Developers. Explain chain-of-thought mechanics — how step-by-step reasoning improves accuracy on multi-step problems and when self-consistency sampling (running CoT N times and majority-voting the answers) beats a single-pass response, and the failure mode where CoT confidently rationalizes a wrong answer as if I'm already experienced. Skip the basics — focus on nuance, edge cases, and real-world decisions."
 
 Prompt 2 — Exam scenario questions:
-"Give me 5 scenario-based exam questions for Prompt Engineering for Developers on structured output reliability — the difference between JSON mode, function calling/tool use, and schema-constrained generation; why vanilla "output JSON" prompts fail at scale (truncation, key hallucination, nesting errors); and how to write prompts that stay within a schema even with smaller models. After each question, explain why the correct answer is right and why the distractors are wrong."
+"Give me 5 scenario-based exam questions for Prompt Engineering for Developers on structured output reliability — the difference between JSON mode, strict function calling, and Structured Outputs; why vanilla "output JSON" prompts fail at scale (truncation, key hallucination, nesting errors); and how to write prompts that stay within a schema even with smaller models. After each question, explain why the correct answer is right and why the distractors are wrong."
 
 Prompt 3 — Gap analysis study plan:
 "I've studied Prompt Engineering for Developers but I'm unsure about LLM-as-judge evaluation — how to build automated prompt test suites using a judge LLM to score outputs for accuracy, relevance, and format compliance; how to calibrate judge agreement with human raters; and how to avoid positional bias and verbosity bias in LLM judges. Give me a focused 30-minute study plan with concrete exercises to fill that gap."</div>
@@ -833,14 +842,14 @@ function renderResources() {
         <div class="res-link-item">
           <span class="res-link-index">01</span>
           <div class="res-link-body">
-            <a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank">OpenAI Prompt Engineering Guide</a>
-            <div class="res-link-desc">Official OpenAI guide covering six strategies for better results, from clear instructions to systematic testing.</div>
+            <a href="https://developers.openai.com/api/docs/guides/prompt-engineering" target="_blank">OpenAI Prompt Engineering Guide</a>
+            <div class="res-link-desc">Official OpenAI guide: message roles, examples, context, and how to prompt reasoning models.</div>
           </div>
         </div>
         <div class="res-link-item">
           <span class="res-link-index">02</span>
           <div class="res-link-body">
-            <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank">Anthropic Prompt Engineering Overview</a>
+            <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank">Anthropic Prompt Engineering Overview</a>
             <div class="res-link-desc">Anthropic's comprehensive guide to prompt engineering for Claude, including clarity, structure, and formatting guidance.</div>
           </div>
         </div>
@@ -854,7 +863,7 @@ function renderResources() {
         <div class="res-link-item">
           <span class="res-link-index">04</span>
           <div class="res-link-body">
-            <a href="https://learnprompting.org/docs/basics/intro" target="_blank">Learn Prompting — Basics</a>
+            <a href="https://learnprompting.org/docs/basics/introduction" target="_blank">Learn Prompting — Basics</a>
             <div class="res-link-desc">Beginner-friendly introduction to prompting fundamentals with interactive examples.</div>
           </div>
         </div>
@@ -866,28 +875,28 @@ function renderResources() {
         <div class="res-link-item">
           <span class="res-link-index">05</span>
           <div class="res-link-body">
-            <a href="https://learn.deeplearning.ai/courses/chatgpt-prompt-eng" target="_blank">DeepLearning.AI — ChatGPT Prompt Engineering for Developers</a>
-            <div class="res-link-desc">Free course by Andrew Ng and Isa Fulford covering iterative refinement, summarization, inference, and chatbot development.</div>
+            <a href="https://www.deeplearning.ai/courses/chatgpt-prompt-eng" target="_blank">DeepLearning.AI — ChatGPT Prompt Engineering for Developers</a>
+            <div class="res-link-desc">Course by Isa Fulford and Andrew Ng on iterative refinement, summarization, inference and chatbots. Free for a limited time; the certificate needs a paid plan.</div>
           </div>
         </div>
         <div class="res-link-item">
           <span class="res-link-index">06</span>
           <div class="res-link-body">
-            <a href="https://cookbook.openai.com/articles/techniques_to_improve_reliability" target="_blank">OpenAI Cookbook — Techniques to Improve Reliability</a>
+            <a href="https://developers.openai.com/cookbook/articles/techniques_to_improve_reliability" target="_blank">OpenAI Cookbook — Techniques to Improve Reliability</a>
             <div class="res-link-desc">Practical techniques with code examples for improving output reliability, including CoT and self-consistency patterns.</div>
           </div>
         </div>
         <div class="res-link-item">
           <span class="res-link-index">07</span>
           <div class="res-link-body">
-            <a href="https://platform.openai.com/docs/guides/structured-outputs" target="_blank">OpenAI — Structured Outputs Documentation</a>
+            <a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank">OpenAI — Structured Outputs Documentation</a>
             <div class="res-link-desc">Official docs on JSON mode, function calling, and strict schema-constrained generation with Pydantic examples.</div>
           </div>
         </div>
         <div class="res-link-item">
           <span class="res-link-index">08</span>
           <div class="res-link-body">
-            <a href="https://docs.anthropic.com/en/docs/build-with-claude/tool-use" target="_blank">Anthropic — Tool Use Guide</a>
+            <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank">Anthropic — Tool Use Guide</a>
             <div class="res-link-desc">Complete guide to implementing function calling with Claude for structured output extraction and agentic workflows.</div>
           </div>
         </div>
@@ -946,8 +955,62 @@ function renderResources() {
         <div class="res-link-item">
           <span class="res-link-index">15</span>
           <div class="res-link-body">
-            <a href="https://docs.anthropic.com/en/docs/test-and-evaluate/eval-overview" target="_blank">Anthropic — Evaluations Guide</a>
-            <div class="res-link-desc">Anthropic's practical guide to building eval pipelines: human raters, automated metrics, and model-graded evaluations.</div>
+            <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank">Anthropic — Define Success and Build Evaluations</a>
+            <div class="res-link-desc">How to set measurable success criteria and grade results with code, people or another model.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-section">
+      <div class="res-section-title">🎓 Free Courses and Guides to Go Further</div>
+      <div class="res-link-list">
+        <div class="res-link-item">
+          <span class="res-link-index">16</span>
+          <div class="res-link-body">
+            <a href="https://academy.claude.com/courses/building-with-the-claude-api" target="_blank">Anthropic Academy — Building with the Claude API</a>
+            <div class="res-link-desc">Free course that includes prompt engineering, prompt evaluation and tool use.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">17</span>
+          <div class="res-link-body">
+            <a href="https://academy.claude.com/courses/introduction-to-evals" target="_blank">Anthropic Academy — Introduction to Evals</a>
+            <div class="res-link-desc">Free course on testing whether an AI system does what you need.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">18</span>
+          <div class="res-link-body">
+            <a href="https://huggingface.co/docs/transformers/main/en/tasks/prompting" target="_blank">Hugging Face — Prompt Engineering</a>
+            <div class="res-link-desc">Prompting guide for open models, with few-shot and chain-of-thought examples.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">19</span>
+          <div class="res-link-body">
+            <a href="https://huggingface.co/learn/agents-course" target="_blank">Hugging Face — Agents Course</a>
+            <div class="res-link-desc">Free course that starts with the thought, action and observation loop from Day 6.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">20</span>
+          <div class="res-link-body">
+            <a href="https://www.deeplearning.ai/short-courses/getting-structured-llm-output/" target="_blank">DeepLearning.AI — Getting Structured LLM Output</a>
+            <div class="res-link-desc">Short course on structured output, including open-source Outlines. Free for a limited time.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">21</span>
+          <div class="res-link-body">
+            <a href="https://www.deeplearning.ai/short-courses/reasoning-with-o1/" target="_blank">DeepLearning.AI — Reasoning with o1</a>
+            <div class="res-link-desc">Short course on prompting reasoning models. Uses an older model. Free for a limited time.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">22</span>
+          <div class="res-link-body">
+            <a href="https://www.deeplearning.ai/short-courses/evaluating-ai-agents/" target="_blank">DeepLearning.AI — Evaluating AI Agents</a>
+            <div class="res-link-desc">Short course on testing agents, including how to improve an LLM judge. Free for a limited time.</div>
           </div>
         </div>
       </div>
@@ -957,9 +1020,9 @@ function renderResources() {
 function renderExam() {
   const checklist = [
     "Can write a zero-shot, few-shot, and CoT variant of the same prompt and explain when each is appropriate",
-    "Implemented self-consistency sampling (run N times, majority vote) and verified it improves accuracy on at least one task",
-    "Built a structured output extractor using function calling / tool use with Pydantic validation — not just JSON mode",
-    "Implemented a ReAct loop with at least one tool and verified the Thought step changes which action is taken",
+    "Implemented self-consistency sampling (run N times, majority vote) and checked on known answers whether it helps",
+    "Built a structured output extractor using Structured Outputs or strict function calling, with Pydantic validation — not just JSON mode",
+    "Implemented a ReAct loop with at least one tool and confirmed it uses the real result, not one it made up",
     "Designed and ran an LLM-as-judge evaluation with a scoring rubric and produced a results table across 3 prompt variants"
   ];
 
@@ -978,12 +1041,12 @@ function renderExam() {
       <div class="exam-card">
         <div class="exam-card-label">Cost</div>
         <div class="exam-card-val">Free</div>
-        <div class="exam-card-sub">DeepLearning.AI (Self-paced)</div>
+        <div class="exam-card-sub">Live API calls are optional and paid</div>
       </div>
       <div class="exam-card">
         <div class="exam-card-label">Provider</div>
-        <div class="exam-card-val" style="font-size:14px;">DeepLearning.AI</div>
-        <div class="exam-card-sub"><a href="${exam.link}" target="_blank" style="color:var(--blue-dark);text-decoration:none;">View course →</a></div>
+        <div class="exam-card-val" style="font-size:14px;">Certified Journeys</div>
+        <div class="exam-card-sub"><a href="${exam.link}" target="_blank" style="color:var(--blue-dark);text-decoration:none;">Free companion course →</a></div>
       </div>
     </div>
     <div class="info-box">${exam.notes}</div>

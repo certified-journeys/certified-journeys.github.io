@@ -1,4 +1,9 @@
 {
+  "prompt-engineering-certified": {
+    "last_verified": "2026-12-24",
+    "note": "gpt-4o-mini replaced; OpenAI, Anthropic or Hugging Face selectable. Live mode tested only against a simulated service, not with a real key.",
+    "status": "updated"
+  },
   "terraform-certified": {
     "last_verified": "2026-12-23",
     "note": "Moved from exam 003 to 004. Not verified: official question count, explicit rule on notes, Udemy practice exam coverage of 004.",
