@@ -147,6 +147,18 @@ class FreeKit(unittest.TestCase):
         (job,) = s.waiting.values()
         self.assertIn("quota exceeded", job["why"])
 
+    def test_a_clip_made_in_flow_instead_is_credited_to_flow(self):
+        s = self.studio()
+        ask = dict(refs=[self.real_picture()], seconds=4, via="huggingface")
+        with mock.patch.dict(free_studio.CODE, {"huggingface": mock.Mock(side_effect=RuntimeError("quota"))}):
+            s.video("clip", "x", **ask)
+            (job,) = s.waiting.values()
+            shutil.copy(self.real_clip(seconds=4), job["save_as"])
+            s.video("clip", "x", **ask)
+        text = self.out(s.report)
+        self.assertIn("Google Flow: 1", text)
+        self.assertNotIn("Hugging Face", text)
+
     def test_daily_allowance_is_respected(self):
         s = self.studio()
         s.daily = {**s.daily, "huggingface": 1}
