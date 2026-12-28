@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-line="0">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI video cost calculator · certified-journeys</title>
+<meta name="description" content="Compare what an AI video costs with free tools, pay-per-second APIs and monthly plans, retakes included.">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,400..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../ride.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+html .app.calc{width:min(100%,1080px);margin:0 auto;padding:84px clamp(18px,3vw,48px) 80px}
+.calc h1{font-weight:850;font-stretch:118%;font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:-.03em;margin:20px 0 12px;text-wrap:balance}
+.calc h2{font-weight:800;font-size:24px;margin:0 0 14px}
+.calc .lead{max-width:62ch;margin:0 0 28px}
+.box{background:var(--paper);border:3px solid var(--ink);padding:20px;margin:0 0 28px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px 20px;align-items:end}
+.fields label{display:flex;flex-direction:column;gap:6px;font-weight:500}
+.fields small{font-weight:400;color:var(--soft);font-size:15px}
+.calc input,.calc select{min-height:48px;width:100%;border:3px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font-size:17px;font-weight:650;padding:0 12px}
+.calc input[type]{width:100%!important}
+.calc button{min-height:48px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);font-size:16px;font-weight:700;padding:0 16px;cursor:pointer}
+.calc button:hover{background:var(--tint)}
+.calc button.main{background:var(--btn);color:var(--btn-fg)}
+.summary{font-size:19px;margin:0 0 16px}
+.calc table{width:100%;border-collapse:collapse}
+.calc th,.calc td{text-align:left;vertical-align:top;padding:12px 10px;border-top:1px solid var(--soft)}
+.calc thead th{border-top:0;border-bottom:3px solid var(--ink);font-weight:700}
+.calc .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc tbody .num{font:750 19px Anybody,sans-serif}
+.calc tbody th strong{font:750 18px Anybody,sans-serif}
+.calc tbody th span{display:block;font-weight:400;font-size:15.5px;color:var(--soft)}
+.calc .over{text-decoration:underline wavy;text-underline-offset:4px}
+.calc .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.calc pre{background:var(--tint);padding:14px;overflow-x:auto;font:14px/1.5 'DM Mono',monospace;margin:14px 0 0}
+.calc .gone{padding:0;border:0;min-height:44px;text-decoration:underline;background:none}
+@media(max-width:560px){.box{padding:16px 14px}.calc th,.calc td{padding:12px 4px}.calc tbody .num{font-size:17px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html">certified-journeys</a>
+    <button type="button" class="theme-btn" id="theme" aria-label="Switch between light and dark">◐</button>
+  </div>
+</nav>
+<main class="app calc">
+  <p>Part of <a href="index.html">AI Video Creator</a> and its <a href="../ai-video-free-certified/index.html">free edition</a></p>
+  <h1>What will your AI video cost?</h1>
+  <p class="lead">Describe one film. The table compares free tools, pay-per-second services and monthly plans, with your retakes counted.</p>
+
+  <form class="box" id="job" onsubmit="return false">
+    <h2>Your film</h2>
+    <div class="fields">
+      <label>Finished length, seconds<input type="number" name="seconds" min="1" max="7200" value="60" inputmode="numeric"></label>
+      <label>Shot length, seconds<input type="number" name="clip" min="1" max="60" value="8" inputmode="numeric"></label>
+      <label>Tries per good shot<input type="number" name="tries" min="1" max="20" step="0.5" value="2" inputmode="decimal"></label>
+      <label>Films a month<input type="number" name="films" min="1" max="100" value="1" inputmode="numeric"></label>
+      <label>Pictures per film<input type="number" name="images" min="0" max="1000" value="12" inputmode="numeric"></label>
+      <label>Spoken words per film<input type="number" name="words" min="0" max="50000" value="130" inputmode="numeric"></label>
+      <label>Pictures made with<select name="image"></select></label>
+      <label>Voice made with<select name="voice"></select></label>
+      <label>Monthly budget, US$<input type="number" name="budget" min="0" max="100000" value="100" inputmode="decimal"></label>
+      <label>Show<select name="show"><option value="all">Every video tool</option><option value="free">Free tools</option><option value="metered">Pay per second</option><option value="plan">Monthly plans</option></select></label>
+    </div>
+  </form>
+
+  <section class="box" aria-labelledby="res">
+    <h2 id="res">Cheapest first</h2>
+    <p class="summary" id="summary" aria-live="polite">Loading prices…</p>
+    <table hidden id="table">
+      <thead><tr><th scope="col">Video tool</th><th scope="col" class="num">One film</th><th scope="col" class="num">A month</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <form class="box" id="own">
+    <h2>Try a new model</h2>
+    <p>A model came out today? Add its price here to compare it at once. It is saved in this browser only.</p>
+    <div class="fields">
+      <label>Model name<input name="name" required maxlength="60"></label>
+      <label>Sold by<input name="provider" required maxlength="60"></label>
+      <label>US$ per second of video<input type="number" name="price" min="0.0001" step="any" required inputmode="decimal"></label>
+      <label>Longest clip, seconds<small>Leave empty if unknown</small><input type="number" name="maxClip" min="1" inputmode="numeric"></label>
+      <label>Link to the price page<input type="url" name="url" required pattern="https://.*" placeholder="https://"></label>
+    </div>
+    <div class="actions"><button class="main">Add to the table</button></div>
+    <div id="entry" hidden>
+      <p>To add it for everyone, run this in the project folder:</p>
+      <pre id="command" tabindex="0"></pre>
+      <div class="actions"><button type="button" id="copy">Copy the command</button></div>
+    </div>
+  </form>
+
+  <section class="box">
+    <h2>How the sums work</h2>
+    <p>Every try is a whole clip, so 60 seconds in 8-second shots with two tries is 16 clips, or 128 paid seconds. If a tool makes shorter clips than your shot, the shot is split. Monthly plans are charged by the whole month. Tax, plan discounts and the time you spend are not included.</p>
+    <p>Prices were read on the date shown and change often. Open the price link before you pay.</p>
+  </section>
+  <footer class="page-footer"></footer>
+</main>
+<script src="calculator.js"></script>
+<script src="../../ride.js"></script>
+<script>
+const $ = id => document.getElementById(id), form = $('job'), KEY = 'ai-video-own-models', STALE_DAYS = 30;
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const usd = n => n === 0 ? '$0' : '$' + (n < 100 ? n.toFixed(2) : Math.round(n).toLocaleString('en-US'));
+const many = (n, word) => n.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' ' + word + (n === 1 ? '' : 's');
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+const store = list => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} };
+let listed = [], own = load();
+
+$('theme').onclick = () => {
+  const t = Ride.isDark() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem('cj-theme', t); } catch (e) {}
+};
+try { const t = localStorage.getItem('cj-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+
+function job() {
+  const j = {};
+  for (const n of ['seconds', 'clip', 'tries', 'films', 'images', 'words', 'budget']) {
+    const el = form.elements[n], v = parseFloat(el.value); j[n] = Math.max(+el.min, Math.min(+el.max, Number.isFinite(v) ? v : +el.min));
+  }
+  return j;
+}
+function detail(t, e) {
+  const b = t.billing, parts = [];
+  if (b.type === 'metered') parts.push(`$${b.price} a second${b.perClip ? ` plus $${b.perClip} a clip` : ''}`);
+  if (b.type === 'plan') parts.push(e.months > 1 ? `Needs ${e.months} months of a $${b.price} plan` : `$${b.price} plan, ${Math.max(1, Math.round(100 * e.credits / b.credits))}% used`);
+  if (b.type === 'free') parts.push(e.days ? `Takes ${many(e.days, 'day')} of free allowance` : 'No daily limit published');
+  parts.push(many(e.clips, 'clip'));
+  return parts.join('. ') + '.' + (t.note ? ' ' + t.note : '');
+}
+function draw() {
+  const j = job(), all = [...listed, ...own], pick = k => all.find(t => t.id === form.elements[k].value);
+  const extra = ['image', 'voice'].reduce((sum, k) => { const t = pick(k); return sum + (t && j[k === 'image' ? 'images' : 'words'] ? estimate(j, t).cost : 0); }, 0);
+  const show = form.elements.show.value;
+  const rows = all.filter(t => t.kind === 'video' && (show === 'all' || t.billing.type === show)).map(t => { const e = estimate(j, t); return { t, e, month: e.cost + extra }; })
+    .sort((a, b) => a.month - b.month || (a.e.days || 0) - (b.e.days || 0));
+  $('table').hidden = !rows.length;
+  if (!rows.length) { $('summary').textContent = 'No tool of this type is listed.'; return; }
+  const paid = rows.find(r => r.month > 0), fit = rows.filter(r => r.month <= j.budget).length;
+  $('summary').textContent = `${fit} of ${rows.length} tools fit your ${usd(j.budget)} budget.` + (paid ? ` Cheapest that costs money: ${paid.t.name} with ${paid.t.provider}, ${usd(paid.month)} a month.` : '') + (extra ? ` Pictures and voice add ${usd(extra)} to every row.` : '');
+  $('table').tBodies[0].innerHTML = rows.map(({ t, e, month }) => {
+    const age = Math.floor((Date.now() - Date.parse(t.checked)) / 864e5), over = month > j.budget;
+    const where = { official: 'price page', reseller: 'reseller price page', 'third-party': 'price reported by others' }[t.source] || 'price page';
+    return `<tr><th scope="row"><strong>${esc(t.name)}</strong><span>${esc(t.provider)}. ${esc(detail(t, e))}</span><span><a href="${esc(t.url)}" target="_blank" rel="noopener">${where}</a>, read ${esc(t.checked)}${age > STALE_DAYS ? '. Check it again' : ''}</span>${t.mine ? `<button type="button" class="gone" data-id="${esc(t.id)}">Remove ${esc(t.name)}</button>` : ''}</th>
+      <td class="num">${usd(month / j.films)}</td><td class="num${over ? ' over' : ''}">${usd(month)}${over ? '<span style="display:block;font:400 15px \'DM Sans\'">over budget</span>' : ''}</td></tr>`;
+  }).join('');
+}
+$('table').onclick = ev => { const b = ev.target.closest('.gone'); if (b) { own = own.filter(t => t.id !== b.dataset.id); store(own); draw(); } };
+form.addEventListener('input', draw);
+
+$('own').onsubmit = ev => {
+  ev.preventDefault();
+  const f = ev.target.elements, v = n => f[n].value.trim(), id = 'mine-' + (v('name') + '-' + v('provider')).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const t = { id, mine: true, name: v('name'), provider: v('provider'), kind: 'video', billing: { type: 'metered', price: +v('price') }, source: 'official', url: v('url'), checked: new Date().toISOString().slice(0, 10) };
+  if (v('maxClip')) t.maxClip = +v('maxClip');
+  own = [...own.filter(o => o.id !== id), t]; store(own); draw();
+  const q = s => "'" + String(s).replace(/'/g, "'\\''") + "'";
+  $('command').textContent = `python3 _scripts/ai_video_prices.py add ${q(t.name)} --provider ${q(t.provider)} --price ${t.billing.price}${t.maxClip ? ` --max-clip ${t.maxClip}` : ''} --url ${q(t.url)}`;
+  $('entry').hidden = false; ev.target.reset();
+};
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('command').textContent); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select the text above to copy it'; } setTimeout(() => { $('copy').textContent = 'Copy the command'; }, 2500); };
+
+fetch('prices.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  const probe = job();
+  listed = data.tools.filter(t => { try { return Number.isFinite(estimate(probe, t).cost); } catch (e) { console.warn('Skipped', t.id, e.message); return false; } });   // one bad entry must not stop the page
+  for (const k of ['image', 'voice']) form.elements[k].innerHTML = listed.filter(t => t.kind === k).map(t => `<option value="${esc(t.id)}">${esc(t.name)}, ${esc(t.provider)}</option>`).join('');
+  draw();
+}).catch(() => { $('summary').textContent = 'The price list did not load. Open this page from the website. On your own computer, run "python3 -m http.server" in the project folder first.'; });
+</script>
+</body>
+</html>

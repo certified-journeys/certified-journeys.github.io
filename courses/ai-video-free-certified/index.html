@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en" data-line="0">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Creator, Free Edition: Seven Formats for $0 · certified-journeys</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#0B7A75; --green-light:#D8F3EF; --green-dark:#075E5A;--accent-fill:#075E5A;
+  --blue:#378ADD; --blue-light:#EAF3FD; --blue-dark:#185FA5;
+  --amber:#BA7517; --amber-light:#FDF3E3;--amber-dark:#8A5410;
+  --coral:#D85A30; --coral-light:#FAEDE8; --coral-dark:#993C1D;
+  --purple:#7F77DD; --purple-light:#EEEDFE;
+  --orange:#E8890C; --orange-light:#FEF3E2;
+  --teal:#0891B2; --teal-light:#E0F5FA;
+  --bg:#F5F4F0; --surface:#FFFFFF; --surface2:#EEECE5; --surface3:#E8E6DF;
+  --border:rgba(0,0,0,0.08); --border2:rgba(0,0,0,0.16);
+  --text:#18181A; --text2:#52524E; --text3:#696862;
+  --radius:14px; --radius-sm:9px; --radius-xs:5px;
+  --shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 16px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.1),0 1px 3px rgba(0,0,0,0.06);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111113; --surface:#1C1C1F; --surface2:#252528; --surface3:#2E2E33;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.15);
+  --text:#F0EFEA; --text2:#A09F9B; --text3:#94938E;
+  --green-light:#04302E;
+  --blue-light:#061E38; --amber-light:#221900;
+  --coral-light:#2A0E05; --purple-light:#161440;
+  --orange-light:#1F1200; --teal-light:#021E26;
+  --green-dark:#3FBDB5;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
+}}
+[data-theme="dark"]{
+  --bg:#111113; --surface:#1C1C1F; --surface2:#252528; --surface3:#2E2E33;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.15);
+  --text:#F0EFEA; --text2:#A09F9B; --text3:#94938E;
+  --green-light:#04302E;
+  --blue-light:#061E38; --amber-light:#221900;
+  --coral-light:#2A0E05; --purple-light:#161440;
+  --orange-light:#1F1200; --teal-light:#021E26;
+  --green-dark:#3FBDB5;--blue-dark:#4894E0;--coral-dark:#DE724E;color-scheme:dark;
+  --amber-dark:#CC8019;
+}
+/* Nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,0.85);border-bottom:0.5px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav{background:rgba(26,26,26,0.85);}}
+[data-theme="dark"] nav{background:rgba(26,26,26,0.85);}
+.nav-inner{max-width:860px;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;height:56px;}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-0.025em;color:var(--text);text-decoration:none;}
+.nav-brand:hover{text-decoration:none;opacity:0.85;}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:#1a1a2e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;letter-spacing:0.01em;flex-shrink:0;box-shadow:0 1px 4px rgba(26,26,46,0.25);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.nav-gh-icon{width:34px;height:34px;border-radius:99px;border:0.5px solid var(--border2);color:var(--text2);display:flex;align-items:center;justify-content:center;transition:all 0.15s;text-decoration:none;flex-shrink:0;}
+.nav-gh-icon:hover{background:var(--surface2);color:var(--text);text-decoration:none;}
+.theme-btn{width:34px;height:34px;border-radius:99px;flex-shrink:0;border:0.5px solid var(--border2);background:none;color:var(--text2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;}
+.theme-btn:hover{background:var(--surface2);color:var(--text);}
+/* Action row */
+.nb-row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+.nb-btn{font-size:12px;padding:6px 14px;border-radius:99px;border:.5px solid var(--border2);color:var(--text2);background:none;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .15s;font-family:inherit;}
+.nb-btn:hover{background:var(--surface2);color:var(--text);text-decoration:none;}
+.nb-btn-colab{background:#F9AB00;border-color:#F9AB00;color:#000;}
+.nb-btn-colab:hover{background:#e09900;color:#000;text-decoration:none;}
+/* Linked resources & tasks */
+a.res-pill{text-decoration:none;cursor:pointer;}
+a.res-pill:hover{background:var(--surface3);border-color:var(--border2);color:var(--text);}
+.task-link{color:var(--blue-dark);font-size:11px;margin-left:6px;flex-shrink:0;opacity:0.7;line-height:1.5;}
+.task-link:hover{opacity:1;text-decoration:none;}
+/* Task tick checkboxes */
+.task-tick{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border2);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;margin-top:2px;background:none;padding:0;}
+.task-tick:hover{border-color:var(--green);}
+.task-tick.ticked{background:var(--green);border-color:var(--green);}
+.task-tick.ticked::after{content:"✓";font-size:10px;color:#fff;font-weight:700;line-height:1;}
+.task.task-done>span{text-decoration:line-through;color:var(--text3);}
+/* Per-day task progress bar */
+.task-progress{height:3px;border-radius:99px;background:var(--surface2);margin-bottom:8px;overflow:hidden;}
+.task-progress-fill{height:100%;background:var(--green);border-radius:99px;transition:width .3s;}
+/* Score, hours, complete */
+.score-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.score-row label{font-size:12px;color:var(--text2);}
+.score-row input{width:72px;font-size:13px;padding:5px 10px;border:.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:'DM Mono',monospace;}
+.hours-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:var(--text2);}
+.hours-row input{width:60px;font-size:13px;padding:4px 8px;border:.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:'DM Mono',monospace;}
+.complete-btn{width:100%;font-size:13px;padding:9px;border:.5px solid var(--border2);border-radius:var(--radius-sm);background:none;color:var(--text2);cursor:pointer;font-family:inherit;transition:all .2s;font-weight:400;}
+.complete-btn:hover{background:var(--green-light);color:var(--green-dark);border-color:var(--green);}
+.complete-btn.done{background:var(--green-light);color:var(--green-dark);border-color:var(--green);font-weight:500;}
+/* AI cards */
+.ai-prompt-box{background:var(--surface2);border:.5px solid var(--border);border-radius:var(--radius-sm);padding:.8rem 1rem;margin-top:10px;font-size:12px;color:var(--text2);font-family:'DM Mono',monospace;line-height:1.7;white-space:pre-wrap;}
+.ai-link-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;padding:6px 14px;border-radius:99px;border:.5px solid var(--border2);background:none;color:var(--text2);cursor:pointer;font-family:inherit;text-decoration:none;}
+.ai-link-btn:hover{background:var(--surface2);color:var(--text);text-decoration:none;}
+/* GitHub sync modal */
+/* Sync badge */
+.sync-badge{font-size:12px;padding:4px 12px;border-radius:99px;border:.5px solid var(--border2);background:none;color:var(--text3);cursor:pointer;font-family:inherit;transition:all .15s;}
+.sync-badge:hover{background:var(--surface2);color:var(--text);}
+.sync-badge.connected{color:var(--green-dark);border-color:var(--green);}
+.sync-badge.syncing{color:var(--blue-dark);border-color:var(--blue);}
+.sync-badge.error{color:var(--coral-dark);border-color:var(--coral);}
+/* Layout */
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;}
+.app{max-width:860px;margin:0 auto;padding:1.5rem 1.25rem 3rem;}
+.breadcrumb{font-size:12px;color:var(--text3);margin-bottom:1.25rem;display:flex;align-items:center;gap:6px;}
+.breadcrumb a{color:var(--text3);text-decoration:none;}
+.breadcrumb a:hover{color:var(--text);}
+.breadcrumb-sep{opacity:0.5;}
+/* Hero */
+.course-hero{background:var(--surface);border-radius:var(--radius);border:.5px solid var(--border);padding:1.5rem;margin-bottom:1rem;box-shadow:var(--shadow);}
+.course-hero-top{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem;}
+.course-icon-wrap{flex-shrink:0;}
+.course-icon{width:52px;height:52px;border-radius:12px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;letter-spacing:-.02em;}
+.course-title-block{flex:1;}
+.course-title-block h1{font-size:20px;font-weight:700;letter-spacing:-.03em;margin-bottom:4px;}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+.tag{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--surface2);color:var(--text2);border:.5px solid var(--border);}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px;}
+.meta-item{display:flex;flex-direction:column;gap:2px;}
+.meta-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:500;}
+.meta-val{font-size:13px;font-weight:600;color:var(--text);}
+/* Progress strip */
+.prog-strip{background:var(--surface);border-radius:var(--radius);border:.5px solid var(--border);padding:1.25rem 1.5rem;margin-bottom:1rem;box-shadow:var(--shadow);}
+.prog-strip-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.prog-label{font-size:13px;font-weight:500;}
+.prog-pct{font-size:22px;font-weight:700;color:var(--green-dark);}
+.bar-bg{height:6px;border-radius:99px;background:var(--surface2);margin-bottom:10px;overflow:hidden;}
+.bar-fill{height:100%;background:var(--green);border-radius:99px;transition:width .4s;}
+.readiness{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--surface2);color:var(--text3);}
+.readiness.early{background:var(--surface2);color:var(--text3);}
+.readiness.close{background:var(--amber-light);color:var(--amber-dark);}
+.readiness.ready{background:var(--green-light);color:var(--green-dark);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
+.stat{background:var(--surface2);border-radius:var(--radius-sm);padding:8px 10px;display:flex;flex-direction:column;gap:2px;}
+.stat-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;}
+.stat-val{font-size:16px;font-weight:700;}
+.stat-val.ok{color:var(--green-dark);}
+.stat-val.warn{color:var(--amber-dark);}
+.stat-val.danger{color:var(--coral-dark);}
+/* Tabs */
+.tabs{display:flex;gap:4px;margin-bottom:1rem;flex-wrap:wrap;}
+.tab{font-size:13px;padding:7px 14px;border-radius:var(--radius-sm);border:.5px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;font-family:inherit;transition:all .15s;font-weight:400;}
+.tab:hover{background:var(--surface2);color:var(--text);}
+.tab.active{background:var(--accent-fill);color:#fff;border-color:var(--green);font-weight:500;}
+.panel{display:none;}
+.panel.active{display:block;}
+/* Day cards */
+.day-card{background:var(--surface);border-radius:var(--radius);border:.5px solid var(--border);margin-bottom:8px;box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .2s;}
+.day-card.completed{border-color:var(--green);}
+.day-card:hover{box-shadow:var(--shadow-md);}
+.day-header{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;user-select:none;}
+.day-num{font-size:11px;font-weight:700;color:var(--text3);font-family:'DM Mono',monospace;min-width:36px;}
+.day-meta{flex:1;}
+.day-title{font-size:14px;font-weight:600;margin-bottom:1px;}
+.day-sub{font-size:11px;color:var(--text3);}
+.day-badge{font-size:10px;font-weight:600;padding:3px 9px;border-radius:99px;flex-shrink:0;}
+.chevron{font-size:12px;color:var(--text3);transition:transform .2s;flex-shrink:0;}
+.day-card.open .chevron{transform:rotate(90deg);}
+.day-body{padding:0 16px 16px;display:none;}
+.day-card.open .day-body{display:block;}
+.tip-box{background:var(--green-light);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:12px;font-size:12px;color:var(--green-dark);line-height:1.6;border:.5px solid var(--green);}
+.task-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+.task{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.5;}
+.resources-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.res-pill{font-size:11px;padding:4px 10px;border-radius:99px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text2);display:inline-flex;align-items:center;gap:4px;}
+.score-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;}
+/* Topic pills on day cards */
+.day-topic-pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.day-topic-pill{font-size:10px;padding:2px 9px;border-radius:99px;border:.5px solid;font-weight:500;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+.day-topic-pill:hover{opacity:.7;}
+.topic-days{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.topic-day-btn{font-size:11px;padding:2px 8px;border-radius:99px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text2);cursor:pointer;font-family:'DM Mono',monospace;transition:all .15s;}
+.topic-day-btn:hover{background:var(--surface3);color:var(--text);}
+.topic-day-btn.done{background:var(--green-light);color:var(--green-dark);border-color:var(--green);}
+/* Topics */
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.topic-card{background:var(--surface);border-radius:var(--radius);border:.5px solid var(--border);padding:1rem 1.25rem;box-shadow:var(--shadow);}
+.topic-card h4{font-size:14px;font-weight:600;margin-bottom:8px;}
+.t-bar-bg{height:4px;border-radius:99px;background:var(--surface2);margin-bottom:5px;overflow:hidden;}
+.t-bar-fill{height:100%;border-radius:99px;transition:width .4s;}
+.t-pct{font-size:11px;color:var(--text3);}
+/* AI cards */
+.ai-card{background:var(--surface);border-radius:var(--radius);border:.5px solid var(--border);padding:1.25rem;margin-bottom:10px;box-shadow:var(--shadow);}
+.ai-card-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.ai-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.ai-card-title{font-size:14px;font-weight:600;}
+.ai-card-sub{font-size:11px;color:var(--text3);margin-top:1px;}
+.ai-card-body{font-size:13px;color:var(--text2);margin-bottom:4px;line-height:1.6;}
+/* Exam */
+.exam-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px;}
+.exam-card{background:var(--surface);border-radius:var(--radius);border:.5px solid var(--border);padding:1rem 1.25rem;box-shadow:var(--shadow);}
+.exam-card-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:500;margin-bottom:4px;}
+.exam-card-val{font-size:20px;font-weight:700;margin-bottom:2px;}
+.exam-card-sub{font-size:11px;color:var(--text3);}
+/* Resources */
+.res-section{background:var(--surface);border-radius:var(--radius);border:.5px solid var(--border);padding:1.25rem;margin-bottom:10px;box-shadow:var(--shadow);}
+.res-section-title{font-size:13px;font-weight:600;margin-bottom:12px;}
+.res-link-list{display:flex;flex-direction:column;gap:10px;}
+.res-link-item{display:flex;gap:10px;align-items:flex-start;}
+.res-link-index{font-size:11px;font-family:'DM Mono',monospace;color:var(--text3);min-width:24px;margin-top:1px;}
+.res-link-body{flex:1;}
+.res-link-body a{font-size:13px;font-weight:500;color:var(--blue-dark);text-decoration:none;}
+.res-link-body a:hover{text-decoration:underline;}
+.res-link-desc{font-size:11px;color:var(--text3);margin-top:1px;}
+/* Shared */
+.info-box{background:var(--surface2);border-radius:var(--radius-sm);padding:10px 14px;font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:12px;}
+.badge-learn{background:var(--blue-light);color:var(--blue-dark);}
+.badge-practice{background:var(--orange-light);color:var(--amber-dark);}
+.badge-review{background:var(--amber-light);color:var(--amber-dark);}
+.badge-exam{background:var(--green-light);color:var(--green-dark);}
+.page-footer{text-align:center;font-size:12px;color:var(--text3);margin-top:2rem;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
+.page-footer a{color:var(--text3);text-decoration:none;}
+.page-footer a:hover{color:var(--text);}
+/* Responsive */
+@media(max-width:640px){
+  .topic-grid{grid-template-columns:1fr;}
+  .hero-meta{gap:10px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .exam-grid{grid-template-columns:1fr;}
+}
+/* Phones: full day titles, no orphaned stat */
+@media(max-width:640px){
+  .day-title{white-space:normal;overflow:visible;line-height:1.35;}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+/* Space between the day header line and its first row */
+.day-card.open .day-body{padding-top:14px;}
+/* Phones: 44px touch targets */
+@media(max-width:640px){
+  button:not(.task-tick),.nb-btn,.ai-link-btn,.day-body input[type=number]{min-height:44px;}
+  .breadcrumb a,.page-footer a{display:inline-flex;align-items:center;min-height:44px;}
+  input[type=checkbox]{width:20px!important;height:20px!important;}
+  .theme-btn,.nav-gh-icon,.nav-brand{min-width:44px;min-height:44px;}
+  .topic-day-btn{min-width:44px;}
+  a.res-pill,.day-topic-pill{display:inline-flex;align-items:center;min-height:44px;white-space:normal;}
+  .task{padding:12px 0;}
+  .task-tick{position:relative;width:20px;height:20px;margin-top:1px;}
+  .task-tick::before{content:'';position:absolute;inset:-13px;}
+  .task-link{padding:13px 16px;margin:-13px -8px -13px 0;}
+}
+/* Visible keyboard focus; calmer motion when the system asks for it */
+:focus-visible{outline:2px solid var(--blue-dark)!important;outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;}}
+</style>
+<script>(function(){const t=localStorage.getItem('cj-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../ride.css">
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html">
+      <div class="brand-mark">CJ</div>
+      certified-journeys
+    </a>
+    <div class="nav-right">
+      <button class="theme-btn" id="theme-btn" aria-label="Switch to dark mode" onclick="toggleTheme()"></button>
+      <a class="nav-gh-icon" href="https://github.com/certified-journeys" target="_blank" aria-label="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="app">
+  <div class="breadcrumb">
+    <a href="../../index.html">certified-journeys</a>
+    <span class="breadcrumb-sep">›</span>
+    <span>AI Video Creator, Free Edition: Seven Formats for $0</span>
+  </div>
+
+  <div class="course-hero">
+    <div class="course-hero-top">
+      <div class="course-icon-wrap">
+        <div class="course-icon">AV</div>
+      </div>
+      <div class="course-title-block">
+        <h1>AI Video Creator, Free Edition: Seven Formats for $0</h1>
+        <div class="tag-row">
+          <span class="tag">AI Video</span>
+          <span class="tag">Animation</span>
+          <span class="tag">Storytelling</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Cost</span>
+        <span class="meta-val">Free</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Duration</span>
+        <span class="meta-val">7 days</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Provider</span>
+        <span class="meta-val">Self-paced</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Difficulty</span>
+        <span class="meta-val">Beginner to intermediate</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="prog-strip">
+    <div class="prog-strip-top">
+      <span class="prog-label">Overall Progress</span>
+      <span class="prog-pct" id="prog-pct">0%</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="bar-fill" style="width:0%"></div></div>
+    <span class="readiness early" id="readiness-badge">Not started</span>
+    <div class="stats-grid">
+      <div class="stat">
+        <span class="stat-label">Days Done</span>
+        <span class="stat-val" id="stat-days">0 / 7</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Avg Score</span>
+        <span class="stat-val" id="stat-score">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Total Hours</span>
+        <span class="stat-val" id="stat-hours">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Streak</span>
+        <span class="stat-val" id="stat-streak">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showPanel('schedule',this)">📅 Daily Plan</button>
+    <button class="tab" onclick="showPanel('topics',this)">📚 Topics</button>
+    <button class="tab" onclick="showPanel('ai',this)">🤖 AI Tools</button>
+    <button class="tab" onclick="showPanel('resources',this)">🔗 Resources</button>
+    <button class="tab" onclick="showPanel('exam',this)">🎓 Exam Prep</button>
+  </div>
+
+  <div id="panel-schedule"  class="panel active"></div>
+  <div id="panel-topics"    class="panel"></div>
+  <div id="panel-ai"        class="panel"></div>
+  <div id="panel-resources" class="panel"></div>
+  <div id="panel-exam"      class="panel"></div>
+
+  <div class="page-footer">
+    <button class="sync-badge" id="sync-badge" onclick="openGHModal()">☁ Connect GitHub</button>
+    · <span id="sk-display">cj_ai-video-free-certified_v1</span> · <a href="../../index.html">← All journeys</a>
+  </div>
+</div>
+
+<script src="../../github-sync.js"></script>
+<script>
+const COURSE_ID   = 'ai-video-free-certified';
+const STORAGE_KEY = 'cj_ai-video-free-certified_v1';
+const TOTAL_DAYS  = 7;
+
+const NOTEBOOKS = [
+  "day-01-motion-graphics",
+  "day-02-2d-cartoon",
+  "day-03-3d-scene",
+  "day-04-cinematic",
+  "day-05-mini-documentary",
+  "day-06-bible-and-animatic",
+  "day-07-capstone-episode"
+];
+
+const days = [
+  {
+    "title": "Motion Graphics from Code",
+    "badge": "learn",
+    "sub": "Day 1 · 2D motion graphics · $0",
+    "tasks": [
+      "Set up: open the notebook on your own computer, or in Colab, and run it top to bottom",
+      {
+        "text": "Watch: motion graphics by prompting a coding agent (5 min)",
+        "url": "https://www.youtube.com/watch?v=5NRAOnKc3c8"
+      },
+      {
+        "text": "Watch: a launch video made with Claude Code and HyperFrames, including its limits (17 min)",
+        "url": "https://www.youtube.com/watch?v=qvd4ZrOhL2Q"
+      },
+      "Write a five-line script: hook, setup, proof, proof, payoff",
+      "Record the voice, time the pictures to it, then render",
+      "Make: your own 20 to 30-second vertical explainer (the challenge cell)",
+      {
+        "text": "Get ready for tomorrow 1: make a free Hugging Face account and a READ token",
+        "url": "https://huggingface.co/settings/tokens"
+      },
+      {
+        "text": "Get ready 2: install Codex and sign in with ChatGPT, or plan to make pictures by hand",
+        "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+      },
+      {
+        "text": "Get ready 3: open Google Flow, read how free credits work, and make one 10-credit test clip",
+        "url": "https://support.google.com/flow/answer/16526234"
+      }
+    ],
+    "resources": [
+      {
+        "text": "Cost calculator",
+        "url": "../ai-video-free-certified/calculator.html"
+      },
+      {
+        "text": "Kokoro voice model",
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M"
+      },
+      {
+        "text": "Remotion with Claude Code",
+        "url": "https://www.remotion.dev/docs/agents"
+      },
+      {
+        "text": "HyperFrames quickstart",
+        "url": "https://hyperframes.heygen.com/quickstart"
+      }
+    ],
+    "tip": "Voice first, pictures second. The voice decides when each picture changes.",
+    "hasScore": false
+  },
+  {
+    "title": "A 2D Cartoon with a Character Who Stays the Same",
+    "badge": "practice",
+    "sub": "Day 2 · 2D cartoon · Hugging Face · $0",
+    "tasks": [
+      {
+        "text": "Watch: a 2D story video with Claude Code, with its prompt pack (8 min)",
+        "url": "https://www.youtube.com/watch?v=IIiq_2MonYg"
+      },
+      {
+        "text": "Watch: \"wants, but, so\" story recipe with Claude (12 min)",
+        "url": "https://www.youtube.com/watch?v=2mT8hW0-VgQ"
+      },
+      {
+        "text": "Read: how free daily minutes work on Hugging Face",
+        "url": "https://huggingface.co/docs/hub/spaces-zerogpu"
+      },
+      "Write one character record and make a character sheet in ChatGPT, through Codex",
+      "Run the whole notebook in practice mode, then set LIVE = True",
+      "Approve all stills, then make three clips from Python",
+      "Make: an 18-second cartoon, and score it",
+      "Challenge: invent the character you may keep for the capstone"
+    ],
+    "resources": [
+      {
+        "text": "LTX-2.5 Space",
+        "url": "https://huggingface.co/spaces/Upsampler/ltx-2-5"
+      },
+      {
+        "text": "Codex with your ChatGPT plan",
+        "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+      },
+      {
+        "text": "Backup: Google Flow credits",
+        "url": "https://support.google.com/flow/answer/16526234"
+      }
+    ],
+    "tip": "Find your mistakes in stills. Pictures are plentiful; you get about three clips a day here.",
+    "hasScore": true
+  },
+  {
+    "title": "A 3D Scene You Direct in Code",
+    "badge": "practice",
+    "sub": "Day 3 · 3D animation · Hugging Face · $0",
+    "tasks": [
+      {
+        "text": "Watch: a kids cartoon made with Claude and Blender, failures included (7 min)",
+        "url": "https://www.youtube.com/watch?v=VOu2lPXD4t8"
+      },
+      {
+        "text": "Read what PixRenderer does with a rough 3D clip",
+        "url": "https://huggingface.co/Enderfga/PixRenderer"
+      },
+      "Block the scene in Python and try five camera moves for free",
+      "Render the 8-second greybox",
+      "Paint the first frame, then turn the greybox into a finished shot",
+      "Make: a before-and-after film, and score it",
+      {
+        "text": "Optional: a 3D animation with Claude and Blender, all in code",
+        "url": "https://www.kevinsingh.com/p/make-a-3d-animation-with-claude-and"
+      }
+    ],
+    "resources": [
+      {
+        "text": "PixRenderer Space",
+        "url": "https://huggingface.co/spaces/Enderfga/PixRenderer"
+      },
+      {
+        "text": "Blender Python API",
+        "url": "https://docs.blender.org/api/current/"
+      },
+      {
+        "text": "Optional: Claude Code and Blender tutorial (17 min)",
+        "url": "https://www.youtube.com/watch?v=imQt0eZVWFM"
+      }
+    ],
+    "tip": "If you cannot explain why the camera moves, keep it still.",
+    "hasScore": true
+  },
+  {
+    "title": "A Cinematic Scene, Planned Like a Film Crew",
+    "badge": "practice",
+    "sub": "Day 4 · Cinematic live-action style · Google Flow · $0",
+    "tasks": [
+      {
+        "text": "Watch: a short film in three parts. Part 1, references (6 min)",
+        "url": "https://www.youtube.com/watch?v=LD55SB10ChA"
+      },
+      {
+        "text": "Part 2, all the shots (4 min)",
+        "url": "https://www.youtube.com/watch?v=HKvB7R4TUH0"
+      },
+      {
+        "text": "Part 3, music, effects and edit (6 min)",
+        "url": "https://www.youtube.com/watch?v=V3TQYoDbBkU"
+      },
+      "Plan four shots: size, lens, move, light",
+      {
+        "text": "Read: how to make a clip from a picture in Flow",
+        "url": "https://support.google.com/flow/answer/16353334"
+      },
+      "Storyboard in stills and check light and direction",
+      "Make four clips from their job cards, outside 2 to 5 PM UTC",
+      "Make: a 20-second scene, trimmed for rhythm, and score it",
+      {
+        "text": "Read when YouTube needs an AI disclosure",
+        "url": "https://support.google.com/youtube/answer/14328491"
+      },
+      {
+        "text": "Optional: directing AI shots in depth (46 min)",
+        "url": "https://www.youtube.com/watch?v=wTnrt_jKkDo"
+      }
+    ],
+    "resources": [
+      {
+        "text": "Flow: create videos",
+        "url": "https://support.google.com/flow/answer/16353334"
+      },
+      {
+        "text": "Flow: credits and free limits",
+        "url": "https://support.google.com/flow/answer/16526234"
+      },
+      {
+        "text": "Meta's AI label rules",
+        "url": "https://creators.facebook.com/blog/evolving-our-approach-to-labeling-ai-generated-content"
+      },
+      {
+        "text": "Runway prompting guide",
+        "url": "https://academy.runwayml.com/guides/prompting-guide"
+      }
+    ],
+    "tip": "Mute the film and watch. Then close your eyes and listen. Both should make sense.",
+    "hasScore": true
+  },
+  {
+    "title": "A Mini Documentary You Can Defend",
+    "badge": "practice",
+    "sub": "Day 5 · Documentary · Hugging Face · $0",
+    "tasks": [
+      {
+        "text": "Watch: a history documentary from script to thumbnail (35 min)",
+        "url": "https://www.youtube.com/watch?v=ziUTV0O8VJc"
+      },
+      {
+        "text": "Watch: a paper-style 3D documentary look (14 min)",
+        "url": "https://www.youtube.com/watch?v=3Y4AU47Uv7E"
+      },
+      {
+        "text": "Open two of the NASA sources and check the sample claims",
+        "url": "https://science.nasa.gov/mission/voyager/golden-record-contents/"
+      },
+      "Build the claims table: no source, no sentence",
+      "Draw the counter and the chart to scale in code",
+      "Make: a 35 to 50-second documentary with labels and sources, and score it",
+      "Ask Claude to act as a hostile fact-checker, then fix what it finds"
+    ],
+    "resources": [
+      {
+        "text": "NASA media guidelines",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      {
+        "text": "LTX-2.5 Space",
+        "url": "https://huggingface.co/spaces/Upsampler/ltx-2-5"
+      },
+      {
+        "text": "Optional: Wan 2.2 notebook for Colab",
+        "url": "https://github.com/Isi-dev/Google-Colab_Notebooks"
+      }
+    ],
+    "tip": "When you are tempted to say \"scientists say\", name the page instead.",
+    "hasScore": true
+  },
+  {
+    "title": "Series Bible, Characters and Animatic",
+    "badge": "practice",
+    "sub": "Day 6 · Animatic and screen test · Google Flow · $0",
+    "tasks": [
+      "Choose path A (animated series) or path B (story for kids)",
+      {
+        "text": "Read YouTube's test for made for kids",
+        "url": "https://support.google.com/youtube/answer/9528076"
+      },
+      {
+        "text": "Read YouTube's quality principles for kids and family content",
+        "url": "https://support.google.com/youtube/answer/10774223"
+      },
+      {
+        "text": "Read: how one series keeps seven characters consistent",
+        "url": "https://higgsfield.ai/@onceuponahighshow/blogs/how-we-keep-seven-cartoon-characters-consistent-across-a-whole-series"
+      },
+      "Write your bible: two characters, each with a want and a flaw",
+      "Write eight shots and pass the script check",
+      "Make: the full animatic, and show it to one person without explaining it",
+      "Make one screen test in Flow, then save episode-1.json",
+      "Open Day 7, run Steps 1 to 4, and make the first four shots with today's remaining credits"
+    ],
+    "resources": [
+      {
+        "text": "Making AI videos for kids, by Dr. Carla Engelbrecht",
+        "url": "https://carlaeng.substack.com/p/make-ai-videos-kids-guide"
+      },
+      {
+        "text": "AI kids stories with a consistent character (28 min)",
+        "url": "https://www.youtube.com/watch?v=4LryAnzFLMw"
+      },
+      {
+        "text": "Flow: create videos",
+        "url": "https://support.google.com/flow/answer/16353334"
+      }
+    ],
+    "tip": "If the animatic is boring, better animation only makes it a prettier kind of boring.",
+    "hasScore": true
+  },
+  {
+    "title": "Capstone: Your Animated Episode",
+    "badge": "exam",
+    "sub": "Day 7 · Animated series or kids story · Google Flow · $0",
+    "tasks": [
+      {
+        "text": "Read the step-by-step capstone guide",
+        "url": "capstone.md"
+      },
+      {
+        "text": "Watch: a five-minute anime made with Claude, with costs and failures (15 min)",
+        "url": "https://www.youtube.com/watch?v=-Ux2DlhRLj4"
+      },
+      {
+        "text": "Read what YouTube will not monetise in mass-produced content",
+        "url": "https://support.google.com/youtube/answer/1311392"
+      },
+      "Load your plan. Last night's clips are picked up from the inbox",
+      "Make the other four clips, then retake only what fails",
+      "Finish: voice, music, captions, end card",
+      "Pass the computer checks and answer the five human questions",
+      "Package: thumbnail, vertical cut, upload sheet and the list of tools used",
+      "Plan episode 2 with a new problem"
+    ],
+    "resources": [
+      {
+        "text": "Capstone guide",
+        "url": "capstone.md"
+      },
+      {
+        "text": "Cost calculator",
+        "url": "../ai-video-free-certified/calculator.html"
+      },
+      {
+        "text": "Flow: credits and free limits",
+        "url": "https://support.google.com/flow/answer/16526234"
+      },
+      {
+        "text": "YouTube Audio Library",
+        "url": "https://support.google.com/youtube/answer/3376882"
+      }
+    ],
+    "tip": "Publish when it passes, not when it is perfect. Episode 2 will teach you more.",
+    "hasScore": false
+  }
+];
+
+const topics = [
+  {
+    "name": "Story and script",
+    "color": "#e8401f",
+    "days": [
+      0,
+      1,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "Character consistency",
+    "color": "#7a44e6",
+    "days": [
+      1,
+      2,
+      5,
+      6
+    ]
+  },
+  {
+    "name": "Camera, light and edit",
+    "color": "#0f6fe0",
+    "days": [
+      2,
+      3,
+      6
+    ]
+  },
+  {
+    "name": "Voice, music and sound",
+    "color": "#008f5d",
+    "days": [
+      0,
+      3,
+      5,
+      6
+    ]
+  },
+  {
+    "name": "Budget and take control",
+    "color": "#d98200",
+    "days": [
+      1,
+      2,
+      3,
+      6
+    ]
+  },
+  {
+    "name": "Rules, labels and rights",
+    "color": "#d92f86",
+    "days": [
+      3,
+      4,
+      5,
+      6
+    ]
+  }
+];
+
+const exam = {
+  "questions": null,
+  "minutes": null,
+  "passScore": "N/A",
+  "cost": "Free",
+  "provider": "Self-paced",
+  "link": "https://support.google.com/flow/answer/16526234",
+  "notes": "No formal exam. You finish a video in a different format every day, and the capstone is a 60 to 75-second animated episode or kids story. Everything runs on free allowances, plus the ChatGPT Plus plan many learners already have. Without it, make the pictures in Google Flow. No payment card is needed. Allowances were read on 2026-12-28 and can shrink without notice."
+};
+
+let state = {
+  completed:    [],
+  scores:       {},
+  hours:        {},
+  completedAt:  {},
+  tasksDone:    {},
+  openDay:      null,
+  startDate:    null,
+  lastActivity: null,
+  status:       'not_started'
+};
+
+async function loadState() {
+  try { const s = localStorage.getItem(STORAGE_KEY); if (s) state = {...state, ...JSON.parse(s)}; } catch(e) {}
+  if (GHSync.isConnected()) {
+    updateSyncBadge('syncing');
+    const gh = await GHSync.fetchState(COURSE_ID);
+    if (gh) { state = {...state, ...gh}; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {} }
+    updateSyncBadge(gh ? 'connected' : 'error');
+  } else { updateSyncBadge('disconnected'); }
+}
+
+function saveState() {
+  const now = new Date().toISOString();
+  if (state.completed.length === 0) state.status = 'not_started';
+  else if (state.completed.length === TOTAL_DAYS) state.status = 'complete';
+  else state.status = 'in_progress';
+  if (state.completed.length > 0 && !state.startDate) state.startDate = now;
+  state.lastActivity = now;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  broadcastStatus();
+  if (GHSync.isConnected())
+    GHSync.saveDebounced(COURSE_ID, state, 2500,
+      () => updateSyncBadge('syncing'),
+      ok => updateSyncBadge(ok ? 'connected' : 'error'));
+}
+
+function broadcastStatus() {
+  const summary = {
+    id: COURSE_ID, status: state.status,
+    completed: state.completed.length, total: TOTAL_DAYS,
+    scores: Object.values(state.scores).filter(s => s > 0),
+    totalHours: Object.values(state.hours).reduce((a, b) => a + b, 0),
+    completedAt: state.completedAt, startDate: state.startDate,
+    lastActivity: state.lastActivity
+  };
+  try { localStorage.setItem('cj_summary_ai-video-free-certified', JSON.stringify(summary)); } catch(e) {}
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress?')) return;
+  state = {completed:[], scores:{}, hours:{}, completedAt:{}, tasksDone:{}, openDay:null, startDate:null, lastActivity:null, status:'not_started'};
+  saveState(); renderAll();
+}
+
+function isCompleted(i) { return state.completed.includes(i); }
+
+function toggleComplete(i) {
+  if (isCompleted(i)) {
+    state.completed = state.completed.filter(x => x !== i);
+    delete state.completedAt[i];
+  } else {
+    state.completed.push(i);
+    state.completedAt[i] = new Date().toISOString();
+  }
+  saveState(); renderSchedule(); updateStats();
+}
+
+function toggleDay(i) {
+  state.openDay = state.openDay === i ? null : i;
+  saveState(); renderSchedule();
+}
+
+function logScore(i, val) {
+  state.scores[i] = parseFloat(val) || 0;
+  saveState(); updateStats();
+}
+
+function logHours(i, val) {
+  state.hours[i] = parseFloat(val) || 0;
+  saveState(); updateStats();
+}
+
+function scoreClass(s) {
+  if (s >= 80) return 'ok';
+  if (s >= 60) return 'warn';
+  return 'danger';
+}
+
+function badgeClass(b) {
+  return 'badge-' + b;
+}
+
+function badgeLabel(b) {
+  return {learn:'Learn', practice:'Practice', review:'Review', exam:'Capstone'}[b] || b;
+}
+
+const dayTopics = (() => {
+  const m = {};
+  topics.forEach(t => t.days.forEach(d => { (m[d] = m[d] || []).push(t); }));
+  return m;
+})();
+
+function goToDay(i) {
+  showPanel('schedule', document.querySelector('.tab'));
+  setTimeout(() => {
+    state.openDay = i; saveState(); renderSchedule();
+    const el = document.querySelector('.day-card:nth-child(' + (i + 1) + ')');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 50);
+}
+
+function renderTask(t, di, ti) {
+  const done = (state.tasksDone[di] || []).includes(ti);
+  const text = typeof t === 'string' ? t : t.text;
+  const link = (typeof t === 'object' && t.url)
+    ? `<a class="task-link" href="${t.url}" target="_blank" rel="noopener">↗</a>` : '';
+  return `<div class="task${done ? ' task-done' : ''}">
+    <button class="task-tick${done ? ' ticked' : ''}"
+      onclick="event.stopPropagation();tickTask(${di},${ti})"></button>
+    <span>${text}</span>${link}
+  </div>`;
+}
+
+function tickTask(di, ti) {
+  const arr = state.tasksDone[di] || (state.tasksDone[di] = []);
+  const idx = arr.indexOf(ti);
+  if (idx === -1) arr.push(ti); else arr.splice(idx, 1);
+  const total = days[di].tasks.length;
+  const done  = arr.length;
+  if (done === total && !isCompleted(di)) { toggleComplete(di); return; }
+  if (done < total  &&  isCompleted(di)) {
+    state.completed = state.completed.filter(x => x !== di);
+    delete state.completedAt[di];
+  }
+  saveState(); renderSchedule();
+}
+
+function renderRes(r) {
+  if (typeof r === 'string')
+    return `<span class="res-pill">📎 ${r}</span>`;
+  return r.url
+    ? `<a class="res-pill" href="${r.url}" target="_blank" rel="noopener">📎 ${r.text}</a>`
+    : `<span class="res-pill">📎 ${r.text}</span>`;
+}
+
+function updateStats() {
+  const done = state.completed.length;
+  const pct = Math.round((done / TOTAL_DAYS) * 100);
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('bar-fill').style.width = pct + '%';
+  document.getElementById('stat-days').textContent = done + ' / ' + TOTAL_DAYS;
+
+  const scores = Object.values(state.scores).filter(s => s > 0);
+  const avg = scores.length ? Math.round(scores.reduce((a,b) => a+b,0) / scores.length) : null;
+  const scoreEl = document.getElementById('stat-score');
+  if (avg !== null) {
+    scoreEl.textContent = avg + '%';
+    scoreEl.className = 'stat-val ' + scoreClass(avg);
+  } else {
+    scoreEl.textContent = '—';
+    scoreEl.className = 'stat-val';
+  }
+
+  const totalHrs = Object.values(state.hours).reduce((a,b) => a+b, 0);
+  document.getElementById('stat-hours').textContent = totalHrs > 0 ? totalHrs.toFixed(1) : '0';
+
+  const rb = document.getElementById('readiness-badge');
+  if (pct >= 100) { rb.textContent = '🎉 Ready!'; rb.className = 'readiness ready'; }
+  else if (pct >= 50) { rb.textContent = '🔥 Getting close'; rb.className = 'readiness close'; }
+  else { rb.textContent = 'In progress'; rb.className = 'readiness early'; }
+
+  document.getElementById('stat-streak').textContent = done > 0 ? done + ' day' + (done > 1 ? 's' : '') : '—';
+}
+
+function renderSchedule() {
+  const html = days.map((d, i) => {
+    const comp = isCompleted(i);
+    const open = state.openDay === i;
+    const score = state.scores[i];
+    const hrs = state.hours[i];
+    const tot = d.tasks.length;
+    const taskDone = (state.tasksDone[i] || []).length;
+
+    const topicPills = (dayTopics[i]||[]).length
+      ? `<div class="day-topic-pills">${(dayTopics[i]||[]).map(t =>
+          `<span class="day-topic-pill" role="button" tabindex="0"
+            style="background:${t.color}18;color:var(--text);border-color:${t.color}40"
+            onclick="event.stopPropagation();showPanel('topics',document.querySelectorAll('.tab')[1])"
+            title="View topic in Topics tab">${t.name}</span>`
+        ).join('')}</div>` : '';
+
+    const progressBar = tot
+      ? `<div class="task-progress"><div class="task-progress-fill" style="width:${Math.round(taskDone/tot*100)}%"></div></div>`
+      : '';
+
+    const scoreHtml = d.hasScore
+      ? `<div class="score-row"><label>Practice score (%):</label><input type="number" min="0" max="100" placeholder="e.g. 84" value="${score||''}" onchange="logScore(${i},this.value)">${score ? `<span class="score-badge ${scoreClass(score)==='ok'?'badge-learn':scoreClass(score)==='warn'?'badge-review':'badge-exam'}">${score}%</span>` : ''}</div>`
+      : '';
+
+    const nbSlug = NOTEBOOKS[i];
+    const dayNum = String(i+1).padStart(2,'0');
+
+    return `<div class="day-card${comp ? ' completed' : ''}${open ? ' open' : ''}">
+      <div class="day-header" role="button" tabindex="0" aria-expanded="${state.openDay===i}" onclick="toggleDay(${i})">
+        <span class="day-num">${comp ? '✓' : 'Day ' + (i+1)}</span>
+        <div class="day-meta">
+          <div class="day-title">${d.title}</div>
+          <div class="day-sub">${d.sub}</div>
+        </div>
+        <span class="day-badge ${badgeClass(d.badge)}">${badgeLabel(d.badge)}</span>
+        <span class="chevron">›</span>
+      </div>
+      <div class="day-body">
+        <div class="nb-row">
+          <a class="nb-btn" href="notebooks/${nbSlug}.ipynb" target="_blank">📓 Open notebook</a>
+          <a class="nb-btn nb-btn-colab"
+             href="https://colab.research.google.com/github/certified-journeys/certified-journeys.github.io/blob/main/courses/ai-video-free-certified/notebooks/${nbSlug}.ipynb"
+             target="_blank">▶ Open in Colab</a>
+          <a class="nb-btn" href="https://github.com/certified-journeys/certified-journeys.github.io/edit/main/courses/${COURSE_ID}/notes/day-${dayNum}.md" target="_blank">📝 notes/day-${dayNum}.md</a>
+        </div>
+        <div class="tip-box"><p><strong>💡 Tip:</strong> ${d.tip}</p></div>
+        ${topicPills}
+        ${progressBar}
+        <div class="task-list">${d.tasks.map((t, j) => renderTask(t, i, j)).join('')}</div>
+        <div class="resources-row">${d.resources.map(renderRes).join('')}</div>
+        ${scoreHtml}
+        <div class="hours-row"><label>Hours spent today:</label><input type="number" min="0" max="24" step="0.5" placeholder="e.g. 2.5" value="${hrs||''}" onchange="logHours(${i},this.value)"><span style="font-size:11px;color:var(--text3);">hrs</span></div>
+        <button class="complete-btn ${comp?'done':''}" onclick="event.stopPropagation();toggleComplete(${i})">${comp?'✓ Completed':'Mark as complete'}</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('panel-schedule').innerHTML =
+    html + `<div style="margin-top:12px;text-align:right;"><button onclick="resetAll()" style="font-size:11px;color:var(--text3);background:none;border:none;cursor:pointer;font-family:inherit;">Reset all progress</button></div>`;
+  updateStats();
+}
+
+function renderTopics() {
+  document.getElementById('panel-topics').innerHTML = `<div class="topic-grid">${
+    topics.map(t => {
+      const cov = t.days.filter(d => state.completed.includes(d)).length;
+      const pct = Math.round((cov / t.days.length) * 100);
+      const dayBtns = t.days.map(d =>
+        `<button class="topic-day-btn${state.completed.includes(d) ? ' done' : ''}"
+          onclick="goToDay(${d})">Day ${d + 1}</button>`
+      ).join('');
+      return `<div class="topic-card">
+        <h4>${t.name}</h4>
+        <div class="t-bar-bg"><div class="t-bar-fill" style="width:${pct}%;background:${t.color}"></div></div>
+        <div class="t-pct">${pct}% covered · ${cov}/${t.days.length} sessions</div>
+        <div class="topic-days">${dayBtns}</div>
+      </div>`;
+    }).join('')
+  }</div>`;
+}
+
+function renderAI() {
+  document.getElementById('panel-ai').innerHTML = `
+    <div class="ai-card">
+      <div class="ai-card-head">
+        <div class="ai-icon" style="background:#E8F0FE;">🎙</div>
+        <div>
+          <div class="ai-card-title">NotebookLM: Audio Podcast Summary</div>
+          <div class="ai-card-sub">Generate a personalized audio briefing of your learning</div>
+        </div>
+      </div>
+      <div class="ai-card-body">Upload your day-card notes plus the official docs as sources in NotebookLM, then generate a podcast covering the key ideas and common mistakes.</div>
+      <div class="ai-prompt-box">Prompt for NotebookLM Audio:
+"Create a 10-minute podcast episode for someone taking AI Video Creator, Free Edition: Seven Formats for $0. Cover: character consistency: when to use a sheet, an opening frame or a voice sample, and why pictures beat words when they disagree; shot design: one action per shot, changing shot sizes, and giving every camera move a reason; and retake decisions: when to retake a clip, trim it, or rewrite the shot, and how to use scarce free clips well. Include the most common mistakes and how to spot them on screen."</div>
+      <a class="ai-link-btn" href="https://notebooklm.google.com" target="_blank">→ Open NotebookLM</a>
+    </div>
+    <div class="ai-card">
+      <div class="ai-card-head">
+        <div class="ai-icon" style="background:#FEF3E2;">🃏</div>
+        <div>
+          <div class="ai-card-title">NotebookLM: AI Flashcards</div>
+          <div class="ai-card-sub">Generate quiz cards from your notes</div>
+        </div>
+      </div>
+      <div class="ai-card-body">Upload your notes and the official docs to NotebookLM and use the Study Guide feature to generate Q&A flashcards.</div>
+      <div class="ai-prompt-box">Prompt for NotebookLM Quiz:
+"Generate 20 flashcard-style Q&A pairs for someone taking AI Video Creator, Free Edition: Seven Formats for $0. Include at least 5 cards on character consistency: when to use a sheet, an opening frame or a voice sample, and why pictures beat words when they disagree, 5 on shot design: one action per shot, changing shot sizes, and giving every camera move a reason, and 5 on retake decisions: when to retake a clip, trim it, or rewrite the shot, and how to use scarce free clips well. Focus on decisions: give a faulty shot and ask what to change."</div>
+      <a class="ai-link-btn" href="https://notebooklm.google.com" target="_blank">→ Open NotebookLM</a>
+    </div>
+    <div class="ai-card">
+      <div class="ai-card-head">
+        <div class="ai-icon" style="background:#EEE9FF;">💬</div>
+        <div>
+          <div class="ai-card-title">Claude: your writers' room</div>
+          <div class="ai-card-sub">Paste your real work, not a description of it</div>
+        </div>
+      </div>
+      <div class="ai-card-body">Three jobs for Claude during the week: story doctor, shot critic and producer.</div>
+      <div class="ai-prompt-box">Prompt 1: story doctor
+"Here is my series bible and an eight-shot episode: [paste episode-1.json]. Find the weakest shot, the first moment a viewer could stop watching, and any ending that comes from luck instead of character. Suggest one fix for each. Do not rewrite the whole thing."
+
+Prompt 2: shot critic
+"I'm working on shot design: one action per shot, changing shot sizes, and giving every camera move a reason. Here is my contact sheet: [attach image] and the shot list: [paste]. For each shot, say what a viewer would understand with the sound off, and which shots look too similar."
+
+Prompt 3: producer
+"I'm working on retake decisions: when to retake a clip, trim it, or rewrite the shot, and how to use scarce free clips well. Here is my ledger: [paste free-ledger.jsonl]. Which shots needed the most retakes, what do their prompts have in common, and what should I change before episode 2?"</div>
+    </div>`;
+}
+
+function renderResources() {
+  document.getElementById('panel-resources').innerHTML = `
+    <div class="res-section">
+      <div class="res-section-title">🧮 Plan Your Costs</div>
+      <div class="res-link-list">
+        <div class="res-link-item">
+          <span class="res-link-index">01</span>
+          <div class="res-link-body">
+            <a href="../ai-video-certified/calculator.html" target="_blank">AI video cost calculator</a>
+            <div class="res-link-desc">Compare free tools, pay-per-second services and monthly plans for your own film, retakes included. New models can be added in one step.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-section">
+      <div class="res-section-title">📖 Core Reading</div>
+      <div class="res-link-list">
+        <div class="res-link-item">
+          <span class="res-link-index">02</span>
+          <div class="res-link-body">
+            <a href="https://support.google.com/flow/answer/16526234" target="_blank">Google Flow: credits and free limits</a>
+            <div class="res-link-desc">50 free credits a day and 10 for a Veo 3.1 Lite clip when read on 2026-12-28. Free video can be blocked 2 to 5 PM UTC.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">03</span>
+          <div class="res-link-body">
+            <a href="https://support.google.com/flow/answer/16353334" target="_blank">Google Flow: create videos</a>
+            <div class="res-link-desc">How to start a clip from your approved still.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">04</span>
+          <div class="res-link-body">
+            <a href="https://huggingface.co/docs/hub/spaces-zerogpu" target="_blank">Hugging Face: free GPU minutes</a>
+            <div class="res-link-desc">5 minutes a day with a free account, 2 without one. Users also report a limit of about three runs a day.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">05</span>
+          <div class="res-link-body">
+            <a href="https://support.google.com/youtube/answer/1311392" target="_blank">YouTube: what can and cannot be monetised</a>
+            <div class="res-link-desc">Includes the rules on inauthentic, mass-produced and AI-made content.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-section">
+      <div class="res-section-title">🛠 Free Video and Picture Tools</div>
+      <div class="res-link-list">
+        <div class="res-link-item">
+          <span class="res-link-index">06</span>
+          <div class="res-link-body">
+            <a href="https://huggingface.co/spaces/Upsampler/ltx-2-5" target="_blank">LTX-2.5 on Hugging Face</a>
+            <div class="res-link-desc">Picture to clip, up to 5 seconds, called from Python. We made a real clip with it on 2026-12-28 in 47 seconds.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">07</span>
+          <div class="res-link-body">
+            <a href="https://huggingface.co/spaces/Enderfga/PixRenderer" target="_blank">PixRenderer on Hugging Face</a>
+            <div class="res-link-desc">Rough 3D clip to finished clip. New on 2026-12-25 and not yet tested by us.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">08</span>
+          <div class="res-link-body">
+            <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank">Codex with your ChatGPT plan</a>
+            <div class="res-link-desc">Pictures from Python inside ChatGPT Plus. OpenAI publishes no picture limit, so work in sittings of 10 to 12.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">09</span>
+          <div class="res-link-body">
+            <a href="https://support.google.com/flow/answer/16729550" target="_blank">Google Flow: images</a>
+            <div class="res-link-desc">Pictures for 0 credits. The free choice if you have no ChatGPT Plus.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-section">
+      <div class="res-section-title">🔧 Optional Extras</div>
+      <div class="res-link-list">
+        <div class="res-link-item">
+          <span class="res-link-index">10</span>
+          <div class="res-link-body">
+            <a href="https://modal.com/docs/guide/billing" target="_blank">Modal billing</a>
+            <div class="res-link-desc">&#36;30 of free compute a month, but a payment card must be on file. If you use it, set a &#36;30 budget first.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">11</span>
+          <div class="res-link-body">
+            <a href="https://modal.com/docs/guide/budgets" target="_blank">Modal budgets</a>
+            <div class="res-link-desc">Where to set that limit.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">12</span>
+          <div class="res-link-body">
+            <a href="https://github.com/digitalsamba/agent-video-toolkit" target="_blank">Open-source video toolkit</a>
+            <div class="res-link-desc">Runs LTX on your Modal account. Set its folder in VIDEO_TOOLKIT, then use via=&quot;modal&quot;.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">13</span>
+          <div class="res-link-body">
+            <a href="https://github.com/Isi-dev/Google-Colab_Notebooks" target="_blank">Wan 2.2 notebooks for Colab</a>
+            <div class="res-link-desc">Run an open model yourself. Free GPUs are not guaranteed. Turn off the CausVid option: its licence is non-commercial.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">14</span>
+          <div class="res-link-body">
+            <a href="https://www.alibabacloud.com/help/en/model-studio/new-free-quota" target="_blank">Alibaba Model Studio free quota</a>
+            <div class="res-link-desc">A one-time 30 seconds of Wan 3.0 video. Turn on &quot;Free Quota Only&quot; before the first call, or billing starts by itself.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-section">
+      <div class="res-section-title">⚖ Rights and Rules</div>
+      <div class="res-link-list">
+        <div class="res-link-item">
+          <span class="res-link-index">15</span>
+          <div class="res-link-body">
+            <a href="https://support.google.com/flow/answer/16353333" target="_blank">Google Flow: ownership and commercial use</a>
+            <div class="res-link-desc">Google does not claim ownership. We found no ban on commercial use, and no explicit yes.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">16</span>
+          <div class="res-link-body">
+            <a href="https://ltx.io/model/license" target="_blank">LTX licence</a>
+            <div class="res-link-desc">Free to publish under &#36;10 million in yearly revenue. You must say the clip is AI-made.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">17</span>
+          <div class="res-link-body">
+            <a href="https://support.google.com/youtube/answer/9527654" target="_blank">What made for kids switches off</a>
+            <div class="res-link-desc">Personalised ads, comments, end screens and more.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">18</span>
+          <div class="res-link-body">
+            <a href="https://support.google.com/youtube/answer/12843009" target="_blank">YouTube Partner Program changes from 1 February 2027</a>
+            <div class="res-link-desc">The bar for ad revenue doubles for new channels.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-section">
+      <div class="res-section-title">⬆ When Free Is Not Enough</div>
+      <div class="res-link-list">
+        <div class="res-link-item">
+          <span class="res-link-index">19</span>
+          <div class="res-link-body">
+            <a href="../ai-video-certified/index.html" target="_blank">The paid edition of this course</a>
+            <div class="res-link-desc">The same seven films with every clip made from Python, for about &#36;25.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">20</span>
+          <div class="res-link-body">
+            <a href="https://docs.grok.com/developers/models" target="_blank">Grok Imagine API</a>
+            <div class="res-link-desc">The cheapest paid clips we found: about &#36;0.03 a second at 720p on 2026-12-28. Not tested by us.</div>
+          </div>
+        </div>
+        <div class="res-link-item">
+          <span class="res-link-index">21</span>
+          <div class="res-link-body">
+            <a href="https://docs.blender.org/api/current/" target="_blank">Blender Python API</a>
+            <div class="res-link-desc">For real models and rigs once the greybox feels limiting.</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderExam() {
+  const checklist = [
+    "Published or exported seven finished videos, one per format, from Days 1 to 7",
+    "A person who had not seen the script could retell the capstone story after one viewing",
+    "Every character in the capstone matches its original sheet in every shot, checked side by side",
+    "No stand-ins are left, no paid plan was started for the course, and you know your hours per finished minute",
+    "The audience setting and any AI label were chosen from the official rules, and you can say why",
+    "Episode 2 is planned with a different problem, setting and ending"
+];
+
+  document.getElementById('panel-exam').innerHTML = `
+    <div class="exam-grid">
+      <div class="exam-card">
+        <div class="exam-card-label">Format</div>
+        <div class="exam-card-val">Portfolio</div>
+        <div class="exam-card-sub">Project-based capstone</div>
+      </div>
+      <div class="exam-card">
+        <div class="exam-card-label">Pass Score</div>
+        <div class="exam-card-val">N/A</div>
+        <div class="exam-card-sub">No formal exam</div>
+      </div>
+      <div class="exam-card">
+        <div class="exam-card-label">Cost</div>
+        <div class="exam-card-val">Free</div>
+        <div class="exam-card-sub">No payment card needed</div>
+      </div>
+      <div class="exam-card">
+        <div class="exam-card-label">Provider</div>
+        <div class="exam-card-val" style="font-size:14px;">Self-paced</div>
+        <div class="exam-card-sub"><a href="${exam.link}" target="_blank" style="color:var(--blue-dark);text-decoration:none;">Free credit rules →</a></div>
+      </div>
+    </div>
+    <div class="info-box">${exam.notes}</div>
+    <div style="background:var(--surface);border-radius:var(--radius);border:.5px solid var(--border);padding:1.25rem;box-shadow:var(--shadow);">
+      <div style="font-size:14px;font-weight:600;margin-bottom:4px;">Capstone Project</div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.6;">Produce a 60 to 75-second animated episode with your own two characters, as path A (a series with dialogue) or path B (a narrated story for kids). Deliver the film, a vertical cut, a thumbnail, an upload sheet, the list of tools used and a plan for episode 2. <a href="capstone.md" target="_blank">Read the step-by-step guide</a>.</div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px;">Readiness Checklist</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${checklist.map((item, idx) => `
+        <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;cursor:pointer;line-height:1.5;">
+          <input type="checkbox" id="chk-${idx}" style="margin-top:3px;accent-color:var(--green);flex-shrink:0;">
+          <span>${item}</span>
+        </label>`).join('')}
+      </div>
+    </div>`;
+}
+
+function showPanel(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (name === 'topics') renderTopics();
+  if (name === 'ai') renderAI();
+  if (name === 'resources') renderResources();
+  if (name === 'exam') renderExam();
+}
+
+function renderAll() {
+  renderSchedule();
+  updateStats();
+}
+
+function updateSyncBadge(s) {
+  const el = document.getElementById('sync-badge'); if (!el) return;
+  const L = {disconnected:'☁ Connect GitHub', connected:'✓ Synced', syncing:'↑ Syncing…', error:'⚠ Sync failed'};
+  el.textContent = L[s] || L.disconnected;
+  el.className = 'sync-badge' + (s==='connected' ? ' connected' : s==='syncing' ? ' syncing' : s==='error' ? ' error' : '');
+}
+
+if (typeof GHSync === 'undefined') {
+  window.GHSync = {
+    isConnected: () => false, saveCreds: () => {}, getCreds: () => null,
+    connect: async () => ({ok:false,msg:''}), fetchState: async () => null,
+    pushState: async () => false, saveDebounced: () => {},
+    testConnection: async () => ({ok:false,msg:''}),
+    exportConfig: () => '', importConfig: () => null, getLastSynced: () => null
+  };
+}
+
+loadState().then(renderAll);
+
+// ── Dark mode toggle ──────────────────────────────────────────
+const MOON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const SUN  = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+function getEffectiveTheme(){const t=document.documentElement.getAttribute('data-theme');if(t)return t;return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function applyThemeBtn(){const btn=document.getElementById('theme-btn');if(!btn)return;const dark=getEffectiveTheme()==='dark';btn.innerHTML=dark?SUN:MOON;btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}
+window.toggleTheme=function(){const next=getEffectiveTheme()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);localStorage.setItem('cj-theme',next);applyThemeBtn();};
+applyThemeBtn();
+</script>
+<script>
+/* Keyboard access: Enter/Space on day headers and topic pills; keep focus when the plan redraws */
+(function(){
+  const KINDS=['.day-header','.task-tick','.complete-btn','.day-topic-pill','a','button','input'];
+  const draw=renderSchedule;
+  renderSchedule=function(){
+    const el=document.activeElement,card=el&&el.closest('#panel-schedule .day-card');
+    let day,kind,nth;
+    if(card){
+      day=[...document.querySelectorAll('#panel-schedule .day-card')].indexOf(card);
+      kind=KINDS.find(k=>el.matches(k));
+      nth=kind?[...card.querySelectorAll(kind)].indexOf(el):-1;
+    }
+    draw.apply(this,arguments);
+    if(kind){
+      const now=document.querySelectorAll('#panel-schedule .day-card')[day];
+      const to=now&&(now.querySelectorAll(kind)[nth]||now.querySelector('.day-header'));
+      if(to)to.focus({preventScroll:true});
+    }
+  };
+  document.addEventListener('keydown',function(e){
+    if((e.key!=='Enter'&&e.key!==' ')||!e.target.matches('.day-header,.day-topic-pill'))return;
+    e.preventDefault();
+    if(e.repeat)return;
+    const pill=e.target.matches('.day-topic-pill');
+    e.target.click();
+    if(pill){const tab=document.querySelector('.tab.active');if(tab)tab.focus();}
+  });
+  /* "Day N" buttons in Topics: a keyboard press (detail 0) moves focus to the opened day */
+  document.addEventListener('click',function(e){
+    if(e.detail!==0||!e.target.closest('.topic-day-btn'))return;
+    setTimeout(function(){const h=document.querySelector('.day-card.open .day-header');if(h)h.focus({preventScroll:true});},80);
+  });
+})();
+</script>
+<script src="../../ride.js"></script>
+</body>
+</html>

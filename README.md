@@ -12,6 +12,8 @@ Free, open-source certification trackers for senior engineers and data professio
 |---|---|---|---|---|
 | [Building with the Claude API](courses/claude-api-certified/) | 10 | 10 | Anthropic | Free |
 | [dlt (data load tool) Practitioner](courses/dlt-certified/) | 10 | 10 | dltHub | Free |
+| [AI Video Creator: Seven Formats in Seven Days](courses/ai-video-certified/) | 7 | 7 | Self-paced | About $25 in API credits (paid version not tested yet) |
+| [AI Video Creator, Free Edition: Seven Formats for $0](courses/ai-video-free-certified/) | 7 | 7 | Self-paced | Free |
 | [Polars DataFrame Mastery](courses/polars-certified/) | 10 | 10 | Self-paced | Free |
 | [HashiCorp Terraform Associate (004)](courses/terraform-certified/) | 14 | — | HashiCorp | $70.50 |
 | [Professional Scrum Product Owner I](courses/pspo-certified/) | 14 | — | Scrum.org | $200 |
@@ -129,6 +131,17 @@ Use the prompt template in [`_prompts/new-course.md`](_prompts/new-course.md):
 - **Study plan corrections** — wrong info, outdated links, better task sequencing
 - **Notebook improvements** — better explanations, additional code examples, fixed bugs
 - **New resources** — add links to the Resources tab in the course tracker
+
+### Update the AI video cost calculator
+
+Prices are in `courses/ai-video-certified/prices.json`. Adding or updating a model takes one command:
+
+```bash
+python3 _scripts/ai_video_prices.py add "New Model 3" --provider "Acme" --price 0.05 --url https://acme.example/pricing
+python3 _scripts/ai_video_prices.py check    # mistakes, and prices older than 30 days
+```
+
+`--help` shows how to add monthly plans, free tools, pictures and voices.
 
 ### Hard rules (please read before contributing)
 

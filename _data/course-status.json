@@ -1,4 +1,14 @@
 {
+  "ai-video-certified": {
+    "last_verified": "2026-12-28",
+    "note": "New course. Prices, links and policy pages read 2026-12-28. Notebooks run in practice mode and against a local fake of the API; not run against the paid API.",
+    "status": "current"
+  },
+  "ai-video-free-certified": {
+    "last_verified": "2026-12-28",
+    "note": "New course. Allowances, links and terms read 2026-12-28. One real LTX-2.5 clip made on Hugging Face; the other providers are not run.",
+    "status": "current"
+  },
   "terraform-certified": {
     "last_verified": "2026-12-23",
     "note": "Moved from exam 003 to 004. Not verified: official question count, explicit rule on notes, Udemy practice exam coverage of 004.",

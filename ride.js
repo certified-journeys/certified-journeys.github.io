@@ -1,7 +1,7 @@
 /* Ride: the floating track shared by the homepage and every course page. */
 (function () {
   const LINES = [
-    { name: 'Build with LLMs', ids: 'prompt-engineering claude-api llama llama4 huggingface-nlp llm-engineering vectordb llamaindex' },
+    { name: 'Build with LLMs', ids: 'prompt-engineering claude-api llama llama4 huggingface-nlp llm-engineering vectordb llamaindex ai-video ai-video-free' },
     { name: 'AI agents', ids: 'ai-agents langgraph crewai hf-agents hf-mcp openai-agents' },
     { name: 'Data pipelines', ids: 'dlt duckdb polars hamilton prefect kestra' },
     { name: 'Data quality and reporting', short: 'Data quality', ids: 'pydantic pandera great-expectations sodacore altair powerbi' },

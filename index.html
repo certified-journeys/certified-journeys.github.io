@@ -482,6 +482,8 @@ const COURSES = [
   {id:'llm-engineering-certified', name:'LangChain', fullName:'LLM Engineering with LangChain', icon:'LC', color:'#1C7A4A', colorDim:'#E6F5ED', provider:'Self-paced', cost:'Free', totalDays:14, tags:['LLMs','Python','LangChain','RAG','Prompt Engineering'], domains:['AI','Python'], examLink:'https://python.langchain.com/docs/introduction/'},
   {id:'github-actions-certified', name:'GH Actions', fullName:'GitHub Actions for MLOps', icon:'GA', color:'#24292F', colorDim:'#F0F2F4', provider:'GitHub (Self-paced)', cost:'Free', totalDays:7, tags:['CI/CD','MLOps','GitHub','Automation','DevOps'], domains:['IaC','Python'], examLink:'https://skills.github.com/'},
   {id:'prompt-engineering-certified', name:'Prompt Eng', fullName:'Prompt Engineering for Developers', icon:'PE', color:'#E040FB', colorDim:'#FCE4FF', provider:'DeepLearning.AI (Self-paced)', cost:'Free', totalDays:7, tags:['Prompt Engineering','LLMs','Python','AI'], domains:['AI','Python'], examLink:'https://www.deeplearning.ai/short-courses/'},
+  {id:'ai-video-certified', name:'AI Video', fullName:'AI Video Creator: Seven Formats in Seven Days', icon:'AV', color:'#D9480F', colorDim:'#FFE8DC', provider:'Self-paced', cost:'~$25', costNote:'About $25 in API credits; practice mode is free. The paid version is not tested yet.', totalDays:7, tags:['AI Video','Animation','Storytelling','Python'], domains:['AI','Python'], examLink:'https://dev.meta.ai/docs/muse-video'},
+  {id:'ai-video-free-certified', name:'AI Video Free', fullName:'AI Video Creator, Free Edition: Seven Formats for $0', icon:'A0', color:'#0B7A75', colorDim:'#D8F3EF', provider:'Self-paced', cost:'Free', totalDays:7, tags:['AI Video','Animation','Storytelling','Python'], domains:['AI','Python'], examLink:'https://support.google.com/flow/answer/16526234'},
   {id:'ai-agents-certified', name:'AI Agents', fullName:'Building AI Agents with LangGraph', icon:'AG', color:'#6366F1', colorDim:'#EEF2FF', provider:'Self-paced', cost:'Free', totalDays:10, tags:['AI Agents','LangGraph','Python','LLMs','Workflows'], domains:['AI','Python'], examLink:'https://langchain-ai.github.io/langgraph/'},
   {id:'llama-certified', name:'Llama', fullName:'Llama & Local LLMs in Production', icon:'LL', color:'#0057FF', colorDim:'#E6EEFF', provider:'Meta / Ollama (Self-paced)', cost:'Free', totalDays:10, tags:['LLMs','Llama','Ollama','Python','Inference'], domains:['AI','Python'], examLink:'https://llama.meta.com/docs/'},
   {id:'great-expectations-certified', name:'Great Expectations', fullName:'Great Expectations for Data Quality', icon:'GX', color:'#FF6B6B', colorDim:'#FFF0F0', provider:'Great Expectations (Self-paced)', cost:'Free', totalDays:7, tags:['Data Quality','Python','Testing','Data Engineering'], domains:['Data','Python'], examLink:'https://docs.greatexpectations.io/'},
@@ -526,6 +528,8 @@ function timeAgo(ts) {
 }
 
 const NEXT_JOURNEY = {
+  'ai-video-certified':    'claude-api-certified',
+  'ai-video-free-certified': 'claude-api-certified',
   'claude-api-certified':  'aws-ml-certified',
   'aws-ml-certified':      'terraform-certified',
   'terraform-certified':   'aws-ml-certified',
@@ -583,7 +587,7 @@ function renderTable(all) {
   $id('table-count').textContent = q || only !== 'All' ? `${list.length} of ${STOPS.length} courses` : `${STOPS.length} courses. ${totals()}`;
   document.querySelectorAll('#topics button').forEach(b => b.setAttribute('aria-pressed', b.dataset.topic === topic));
   $id('rows').innerHTML = list.map(s => {
-    const c = s.c, line = `<i style="background:${Ride.COLOR[s.line]}"></i>${ROUTE[s.line].name}`, cost = c.cost === 'Free' ? 'Free' : 'Exam ' + safe(c.cost);
+    const c = s.c, line = `<i style="background:${Ride.COLOR[s.line]}"></i>${ROUTE[s.line].name}`, cost = c.cost === 'Free' ? 'Free' : (c.costNote ? '' : 'Exam ') + safe(c.cost);
     const n = Math.min(c.totalDays, s.p.completed || 0), prog = s.done ? `Finished <a href="certificate.html?c=${encodeURIComponent(c.id)}&t=${encodeURIComponent(c.fullName)}" aria-label="Certificate for ${safe(c.fullName)}">Certificate</a>` : s.p.status === 'in_progress' ? `${n} of ${c.totalDays} days` : 'Not started';
     return `<tr><th scope="row"><a href="courses/${c.id}/index.html">${safe(c.fullName)}</a><small>${line}, ${cost.toLowerCase()}</small></th><td class="ln">${line}</td><td class="num">${c.totalDays}</td><td class="cost">${cost}</td><td>${prog}</td></tr>`;
   }).join('') || '<tr><td colspan="5">No course matches that. Try a tool, such as Polars.</td></tr>';
@@ -615,7 +619,7 @@ function panel(s) {
   } else {
     const c = s.c, p = s.p, n = Math.min(c.totalDays, p.completed || 0), ago = p.status !== 'not_started' ? timeAgo(p.lastActivity) : null, nx = NEXT_JOURNEY[c.id] && stopOf(NEXT_JOURNEY[c.id]);
     const act = p.status === 'completed' ? 'Review this course' : p.status === 'in_progress' ? `Continue with day ${Math.min(c.totalDays, n + 1)}` : 'Start day 1';
-    $id('info').innerHTML = `<div class="in"><p class="ride-line">${ROUTE[s.line].name}</p><h2>${safe(c.fullName)}</h2><p>${c.totalDays} days. ${safe(cleanProvider(c))}. ${c.cost === 'Free' ? 'Free.' : 'Free plan, exam ' + c.cost + '.'}${ago ? ' Last opened ' + ago + '.' : ''}</p>
+    $id('info').innerHTML = `<div class="in"><p class="ride-line">${ROUTE[s.line].name}</p><h2>${safe(c.fullName)}</h2><p>${c.totalDays} days. ${safe(cleanProvider(c))}. ${c.costNote || (c.cost === 'Free' ? 'Free.' : 'Free plan, exam ' + c.cost + '.')}${ago ? ' Last opened ' + ago + '.' : ''}</p>
       <span class="ride-ticks" role="img" aria-label="${n} of ${c.totalDays} days done">${Array.from({ length: c.totalDays }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>
       <div class="acts"><a class="ride-go" href="courses/${c.id}/index.html">${act}</a>${p.status === 'completed' ? `<a href="certificate.html?c=${encodeURIComponent(c.id)}&t=${encodeURIComponent(c.fullName)}">Get your certificate</a>${nx ? `<a href="#" data-go="${nx.c.id}">Next: ${safe(nx.c.name)}</a>` : ''}` : ''}<a href="${c.examLink}" target="_blank" rel="noopener">Official page</a></div></div>`;
   }
