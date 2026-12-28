@@ -2,6 +2,8 @@
 
 Make a 60 to 75-second episode with your own characters, and leave with a pipeline for the next one. Work through this with the [Day 6](notebooks/day-06-bible-and-animatic.ipynb) and [Day 7](notebooks/day-07-capstone-episode.ipynb) notebooks open.
 
+**Curious what paid tools would cost?** Put your film's length into the [cost calculator](../ai-video-certified/calculator.html).
+
 **Time:** about 6 to 7 hours over two days. **Cost:** $0, using ChatGPT Plus or Google Flow for pictures and Google Flow for clips. Prefer to make clips from code? The [paid edition](../ai-video-certified/capstone.md) costs about $12 to $17.
 
 **The allowance:** Google Flow gave 50 free credits a day when read on 2026-12-28, and a Veo 3.1 Lite clip costs 10. That is five clips a day, with no saving up. Eight shots therefore need **two days**, which is why the shoot starts on the evening of Day 6.

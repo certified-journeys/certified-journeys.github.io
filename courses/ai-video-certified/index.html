@@ -390,6 +390,10 @@ const days = [
     ],
     "resources": [
       {
+        "text": "Cost calculator",
+        "url": "calculator.html"
+      },
+      {
         "text": "Kokoro voice model",
         "url": "https://huggingface.co/hexgrad/Kokoro-82M"
       },
@@ -637,6 +641,10 @@ const days = [
       {
         "text": "Capstone guide",
         "url": "capstone.md"
+      },
+      {
+        "text": "Cost calculator",
+        "url": "calculator.html"
       },
       {
         "text": "Muse Video docs",
@@ -1036,31 +1044,43 @@ Prompt 3: producer
 function renderResources() {
   document.getElementById('panel-resources').innerHTML = `
     <div class="res-section">
-      <div class="res-section-title">📖 Core Reading</div>
+      <div class="res-section-title">🧮 Plan Your Costs</div>
       <div class="res-link-list">
         <div class="res-link-item">
           <span class="res-link-index">01</span>
+          <div class="res-link-body">
+            <a href="calculator.html" target="_blank">AI video cost calculator</a>
+            <div class="res-link-desc">Compare free tools, pay-per-second services and monthly plans for your own film, retakes included. New models can be added in one step.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-section">
+      <div class="res-section-title">📖 Core Reading</div>
+      <div class="res-link-list">
+        <div class="res-link-item">
+          <span class="res-link-index">02</span>
           <div class="res-link-body">
             <a href="https://dev.meta.ai/docs/muse-video" target="_blank">Muse Video 2 documentation</a>
             <div class="res-link-desc">Clip length, sizes, references, voices, errors and safety checks for the video model used all week.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">02</span>
+          <span class="res-link-index">03</span>
           <div class="res-link-body">
             <a href="https://dev.meta.ai/docs/skills/muse-video-2-guide.md" target="_blank">Meta's video prompting guide</a>
             <div class="res-link-desc">The best single craft reference we found: sheets, keyframes, blocking, dialogue and long stories. Claude can read it too.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">03</span>
+          <span class="res-link-index">04</span>
           <div class="res-link-body">
             <a href="https://dev.meta.ai/docs/pricing-rate-limits" target="_blank">Meta Model API pricing</a>
             <div class="res-link-desc">$0.08 a second for video and $0.01 an image when read on 2026-12-28. Check it before you go live.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">04</span>
+          <span class="res-link-index">05</span>
           <div class="res-link-body">
             <a href="https://support.google.com/youtube/answer/1311392" target="_blank">YouTube: what can and cannot be monetised</a>
             <div class="res-link-desc">Includes the rules on inauthentic, mass-produced and AI-made content.</div>
@@ -1072,35 +1092,35 @@ function renderResources() {
       <div class="res-section-title">🛠 Hands-On Resources</div>
       <div class="res-link-list">
         <div class="res-link-item">
-          <span class="res-link-index">05</span>
+          <span class="res-link-index">06</span>
           <div class="res-link-body">
             <a href="https://github.com/meta-models/meta-model-cookbook/tree/main/09_muse_image_video" target="_blank">Meta cookbook: image and video recipes</a>
             <div class="res-link-desc">Five runnable Python recipes, including a 30-second story with two consistent characters.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">06</span>
+          <span class="res-link-index">07</span>
           <div class="res-link-body">
             <a href="https://www.remotion.dev/docs/agents" target="_blank">Remotion with Claude Code</a>
             <div class="res-link-desc">The official path to richer motion graphics in React. Free for individuals.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">07</span>
+          <span class="res-link-index">08</span>
           <div class="res-link-body">
             <a href="https://hyperframes.heygen.com/quickstart" target="_blank">HyperFrames quickstart</a>
             <div class="res-link-desc">Video from HTML with a coding agent. Open source, Apache-2.0.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">08</span>
+          <span class="res-link-index">09</span>
           <div class="res-link-body">
             <a href="https://github.com/JohnHeibel/ClaudeAnimationBase" target="_blank">ClaudeAnimationBase</a>
             <div class="res-link-desc">A free starter kit for hand-painted 2D cartoons written by Claude.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">09</span>
+          <span class="res-link-index">10</span>
           <div class="res-link-body">
             <a href="https://higgsfield.ai/academy/courses/ai-animated-short" target="_blank">Higgsfield Academy: Make an AI Animated Short</a>
             <div class="res-link-desc">Free to watch: one story in eight visual styles. The homework needs a paid plan, so treat it as inspiration.</div>
@@ -1112,35 +1132,35 @@ function renderResources() {
       <div class="res-section-title">🔧 Ecosystem &amp; Tooling</div>
       <div class="res-link-list">
         <div class="res-link-item">
-          <span class="res-link-index">10</span>
+          <span class="res-link-index">11</span>
           <div class="res-link-body">
             <a href="https://github.com/thewh1teagle/kokoro-onnx" target="_blank">kokoro-onnx</a>
             <div class="res-link-desc">The free local voice used in every notebook.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">11</span>
+          <span class="res-link-index">12</span>
           <div class="res-link-body">
             <a href="https://support.google.com/flow/answer/16526234" target="_blank">Google Flow credits</a>
             <div class="res-link-desc">50 free credits a day when read on 2026-12-28. A good no-code backup for single shots. The <a href="../ai-video-free-certified/index.html">free edition</a> of this course is built on it.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">12</span>
+          <span class="res-link-index">13</span>
           <div class="res-link-body">
             <a href="https://support.google.com/youtube/answer/3376882" target="_blank">YouTube Audio Library</a>
             <div class="res-link-desc">Music and effects that are safe to monetise on YouTube. Some tracks need a credit.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">13</span>
+          <span class="res-link-index">14</span>
           <div class="res-link-body">
             <a href="https://elevenlabs.io/use-policy" target="_blank">ElevenLabs use policy</a>
             <div class="res-link-desc">Optional paid voices. Read the clause on products and experiences for under-18s before you use them for kids content.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">14</span>
+          <span class="res-link-index">15</span>
           <div class="res-link-body">
             <a href="https://dev.meta.ai/legal/terms-of-service" target="_blank">Meta Model API terms</a>
             <div class="res-link-desc">You must be 18 or older, and may not build apps or tools aimed at under-18s with it. Read it yourself before publishing for children.</div>
@@ -1152,35 +1172,35 @@ function renderResources() {
       <div class="res-section-title">⬆ Upgrade Path</div>
       <div class="res-link-list">
         <div class="res-link-item">
-          <span class="res-link-index">15</span>
+          <span class="res-link-index">16</span>
           <div class="res-link-body">
             <a href="https://support.google.com/youtube/answer/12843009" target="_blank">YouTube Partner Program changes from 1 February 2027</a>
             <div class="res-link-desc">The bar for ad revenue doubles for new channels. Plan for the new numbers.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">16</span>
+          <span class="res-link-index">17</span>
           <div class="res-link-body">
             <a href="https://support.google.com/youtube/answer/9527654" target="_blank">What made for kids switches off</a>
             <div class="res-link-desc">Personalised ads, comments, end screens and more.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">17</span>
+          <span class="res-link-index">18</span>
           <div class="res-link-body">
             <a href="https://www.deeplearning.ai/courses/ai-agents-for-image-and-video-generation" target="_blank">DeepLearning.AI: AI Agents for Image and Video Generation</a>
             <div class="res-link-desc">A Python course on generating, scoring and retrying automatically. The next step for a pipeline.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">18</span>
+          <span class="res-link-index">19</span>
           <div class="res-link-body">
             <a href="https://docs.blender.org/api/current/" target="_blank">Blender Python API</a>
             <div class="res-link-desc">For real models and rigs once the greybox feels limiting.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">19</span>
+          <span class="res-link-index">20</span>
           <div class="res-link-body">
             <a href="https://curiousrefuge.com/ai-animation" target="_blank">Curious Refuge: AI Animation</a>
             <div class="res-link-desc">The best-known paid school, $749 when read on 2026-12-28. Its public outline is useful even if you never enrol.</div>

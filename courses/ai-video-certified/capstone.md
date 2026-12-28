@@ -2,6 +2,8 @@
 
 Make a 60 to 75-second episode with your own characters, and leave with a pipeline for the next one. Work through this with the [Day 6](notebooks/day-06-bible-and-animatic.ipynb) and [Day 7](notebooks/day-07-capstone-episode.ipynb) notebooks open.
 
+**Plan the money first:** put your own film's length into the [cost calculator](calculator.html).
+
 **Time:** about 6 hours over two days. **Cost:** about $12 to $17 live, and never more than $28 with the caps on Days 6 and 7.
 
 ## Choose your path

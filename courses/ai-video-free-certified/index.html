@@ -398,6 +398,10 @@ const days = [
     ],
     "resources": [
       {
+        "text": "Cost calculator",
+        "url": "../ai-video-free-certified/calculator.html"
+      },
+      {
         "text": "Kokoro voice model",
         "url": "https://huggingface.co/hexgrad/Kokoro-82M"
       },
@@ -655,6 +659,10 @@ const days = [
       {
         "text": "Capstone guide",
         "url": "capstone.md"
+      },
+      {
+        "text": "Cost calculator",
+        "url": "../ai-video-free-certified/calculator.html"
       },
       {
         "text": "Flow: credits and free limits",
@@ -1054,31 +1062,43 @@ Prompt 3: producer
 function renderResources() {
   document.getElementById('panel-resources').innerHTML = `
     <div class="res-section">
-      <div class="res-section-title">📖 Core Reading</div>
+      <div class="res-section-title">🧮 Plan Your Costs</div>
       <div class="res-link-list">
         <div class="res-link-item">
           <span class="res-link-index">01</span>
+          <div class="res-link-body">
+            <a href="../ai-video-certified/calculator.html" target="_blank">AI video cost calculator</a>
+            <div class="res-link-desc">Compare free tools, pay-per-second services and monthly plans for your own film, retakes included. New models can be added in one step.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-section">
+      <div class="res-section-title">📖 Core Reading</div>
+      <div class="res-link-list">
+        <div class="res-link-item">
+          <span class="res-link-index">02</span>
           <div class="res-link-body">
             <a href="https://support.google.com/flow/answer/16526234" target="_blank">Google Flow: credits and free limits</a>
             <div class="res-link-desc">50 free credits a day and 10 for a Veo 3.1 Lite clip when read on 2026-12-28. Free video can be blocked 2 to 5 PM UTC.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">02</span>
+          <span class="res-link-index">03</span>
           <div class="res-link-body">
             <a href="https://support.google.com/flow/answer/16353334" target="_blank">Google Flow: create videos</a>
             <div class="res-link-desc">How to start a clip from your approved still.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">03</span>
+          <span class="res-link-index">04</span>
           <div class="res-link-body">
             <a href="https://huggingface.co/docs/hub/spaces-zerogpu" target="_blank">Hugging Face: free GPU minutes</a>
             <div class="res-link-desc">5 minutes a day with a free account, 2 without one. Users also report a limit of about three runs a day.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">04</span>
+          <span class="res-link-index">05</span>
           <div class="res-link-body">
             <a href="https://support.google.com/youtube/answer/1311392" target="_blank">YouTube: what can and cannot be monetised</a>
             <div class="res-link-desc">Includes the rules on inauthentic, mass-produced and AI-made content.</div>
@@ -1090,28 +1110,28 @@ function renderResources() {
       <div class="res-section-title">🛠 Free Video and Picture Tools</div>
       <div class="res-link-list">
         <div class="res-link-item">
-          <span class="res-link-index">05</span>
+          <span class="res-link-index">06</span>
           <div class="res-link-body">
             <a href="https://huggingface.co/spaces/Upsampler/ltx-2-5" target="_blank">LTX-2.5 on Hugging Face</a>
             <div class="res-link-desc">Picture to clip, up to 5 seconds, called from Python. We made a real clip with it on 2026-12-28 in 47 seconds.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">06</span>
+          <span class="res-link-index">07</span>
           <div class="res-link-body">
             <a href="https://huggingface.co/spaces/Enderfga/PixRenderer" target="_blank">PixRenderer on Hugging Face</a>
             <div class="res-link-desc">Rough 3D clip to finished clip. New on 2026-12-25 and not yet tested by us.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">07</span>
+          <span class="res-link-index">08</span>
           <div class="res-link-body">
             <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank">Codex with your ChatGPT plan</a>
             <div class="res-link-desc">Pictures from Python inside ChatGPT Plus. OpenAI publishes no picture limit, so work in sittings of 10 to 12.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">08</span>
+          <span class="res-link-index">09</span>
           <div class="res-link-body">
             <a href="https://support.google.com/flow/answer/16729550" target="_blank">Google Flow: images</a>
             <div class="res-link-desc">Pictures for 0 credits. The free choice if you have no ChatGPT Plus.</div>
@@ -1123,35 +1143,35 @@ function renderResources() {
       <div class="res-section-title">🔧 Optional Extras</div>
       <div class="res-link-list">
         <div class="res-link-item">
-          <span class="res-link-index">09</span>
+          <span class="res-link-index">10</span>
           <div class="res-link-body">
             <a href="https://modal.com/docs/guide/billing" target="_blank">Modal billing</a>
             <div class="res-link-desc">&#36;30 of free compute a month, but a payment card must be on file. If you use it, set a &#36;30 budget first.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">10</span>
+          <span class="res-link-index">11</span>
           <div class="res-link-body">
             <a href="https://modal.com/docs/guide/budgets" target="_blank">Modal budgets</a>
             <div class="res-link-desc">Where to set that limit.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">11</span>
+          <span class="res-link-index">12</span>
           <div class="res-link-body">
             <a href="https://github.com/digitalsamba/agent-video-toolkit" target="_blank">Open-source video toolkit</a>
             <div class="res-link-desc">Runs LTX on your Modal account. Set its folder in VIDEO_TOOLKIT, then use via=&quot;modal&quot;.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">12</span>
+          <span class="res-link-index">13</span>
           <div class="res-link-body">
             <a href="https://github.com/Isi-dev/Google-Colab_Notebooks" target="_blank">Wan 2.2 notebooks for Colab</a>
             <div class="res-link-desc">Run an open model yourself. Free GPUs are not guaranteed. Turn off the CausVid option: its licence is non-commercial.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">13</span>
+          <span class="res-link-index">14</span>
           <div class="res-link-body">
             <a href="https://www.alibabacloud.com/help/en/model-studio/new-free-quota" target="_blank">Alibaba Model Studio free quota</a>
             <div class="res-link-desc">A one-time 30 seconds of Wan 3.0 video. Turn on &quot;Free Quota Only&quot; before the first call, or billing starts by itself.</div>
@@ -1163,28 +1183,28 @@ function renderResources() {
       <div class="res-section-title">⚖ Rights and Rules</div>
       <div class="res-link-list">
         <div class="res-link-item">
-          <span class="res-link-index">14</span>
+          <span class="res-link-index">15</span>
           <div class="res-link-body">
             <a href="https://support.google.com/flow/answer/16353333" target="_blank">Google Flow: ownership and commercial use</a>
             <div class="res-link-desc">Google does not claim ownership. We found no ban on commercial use, and no explicit yes.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">15</span>
+          <span class="res-link-index">16</span>
           <div class="res-link-body">
             <a href="https://ltx.io/model/license" target="_blank">LTX licence</a>
             <div class="res-link-desc">Free to publish under &#36;10 million in yearly revenue. You must say the clip is AI-made.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">16</span>
+          <span class="res-link-index">17</span>
           <div class="res-link-body">
             <a href="https://support.google.com/youtube/answer/9527654" target="_blank">What made for kids switches off</a>
             <div class="res-link-desc">Personalised ads, comments, end screens and more.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">17</span>
+          <span class="res-link-index">18</span>
           <div class="res-link-body">
             <a href="https://support.google.com/youtube/answer/12843009" target="_blank">YouTube Partner Program changes from 1 February 2027</a>
             <div class="res-link-desc">The bar for ad revenue doubles for new channels.</div>
@@ -1196,21 +1216,21 @@ function renderResources() {
       <div class="res-section-title">⬆ When Free Is Not Enough</div>
       <div class="res-link-list">
         <div class="res-link-item">
-          <span class="res-link-index">18</span>
+          <span class="res-link-index">19</span>
           <div class="res-link-body">
             <a href="../ai-video-certified/index.html" target="_blank">The paid edition of this course</a>
             <div class="res-link-desc">The same seven films with every clip made from Python, for about &#36;25.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">19</span>
+          <span class="res-link-index">20</span>
           <div class="res-link-body">
             <a href="https://docs.grok.com/developers/models" target="_blank">Grok Imagine API</a>
             <div class="res-link-desc">The cheapest paid clips we found: about &#36;0.03 a second at 720p on 2026-12-28. Not tested by us.</div>
           </div>
         </div>
         <div class="res-link-item">
-          <span class="res-link-index">20</span>
+          <span class="res-link-index">21</span>
           <div class="res-link-body">
             <a href="https://docs.blender.org/api/current/" target="_blank">Blender Python API</a>
             <div class="res-link-desc">For real models and rigs once the greybox feels limiting.</div>
