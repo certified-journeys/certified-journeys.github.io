@@ -2,6 +2,8 @@
 
 Make a 60 to 75-second episode with your own characters, and leave with a pipeline for the next one. Work through this with the [Day 6](notebooks/day-06-bible-and-animatic.ipynb) and [Day 7](notebooks/day-07-capstone-episode.ipynb) notebooks open.
 
+**The paid version is not tested yet.** Practice mode has been tested, but the paid video services have not been run for real. Start with one cheap clip.
+
 **Plan the money first:** put your own film's length into the [cost calculator](calculator.html).
 
 **Time:** about 6 hours over two days. **Cost:** about $12 to $17 live, and never more than $28 with the caps on Days 6 and 7.
@@ -117,7 +119,7 @@ Use animals, robots, toys or creatures. Video tools often refuse realistic child
 
 **25. Set the AI label.** YouTube does not ask for one on [fully animated work](https://support.google.com/youtube/answer/14328491). Label it if any part looks or sounds real.
 
-**26. Read the terms of every tool you used.** For children's content, read Meta's and ElevenLabs' clauses on under-18s. Section 8 of the [dossier](research/README.md) explains the open question.
+**26. Read the terms of every tool you used.** For children's content, read Meta's and ElevenLabs' clauses on under-18s.
 
 **27. Upload as unlisted.** Watch it on a phone, then publish.
 

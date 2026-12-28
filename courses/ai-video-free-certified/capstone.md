@@ -127,7 +127,7 @@ Use animals, robots, toys or creatures. Video tools often refuse realistic child
 
 **25. Set the AI label.** YouTube does not ask for one on [fully animated work](https://support.google.com/youtube/answer/14328491). Label it if any part looks or sounds real.
 
-**26. Read the terms of every tool you used.** Step 10 of the notebook lists them. We found no ban on commercial use for Google Flow, but no explicit yes either. The [free-tool reports](../ai-video-certified/research/free/google_flow.md) quote the clauses.
+**26. Read the terms of every tool you used.** Step 10 of the notebook lists them. We found no ban on commercial use for Google Flow, but no explicit yes either.
 
 **27. Upload as unlisted.** Watch it on a phone, then publish.
 
