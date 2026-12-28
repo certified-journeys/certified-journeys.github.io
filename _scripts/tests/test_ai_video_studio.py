@@ -45,6 +45,16 @@ class Kit(unittest.TestCase):
         s.poll_seconds = 0
         return s
 
+    # ---- sound
+    def test_sparse_dialogue_still_reaches_the_target_loudness(self):
+        s = self.studio()
+        silent = Path(self.tmp.name) / "silent.mp4"
+        studio.ff("-f", "lavfi", "-i", "color=navy:s=320x180:r=24", "-t", 40, "-preset", "ultrafast", "-pix_fmt", "yuv420p", silent)
+        line = s.tone(2, "line")
+        film = s.mix(silent, "sparse", voices=[(line, 1), (line, 30)], music=s.music(40), music_level=.05)
+        loud = {label: (ok, detail) for label, ok, detail in s.check(film)}["loudness"]
+        self.assertTrue(loud[0], loud[1])
+
     # ---- money
     def test_practice_mode_costs_nothing_and_never_calls_the_api(self):
         with mock.patch.object(studio.requests, "request", side_effect=AssertionError("network used")):

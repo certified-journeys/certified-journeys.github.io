@@ -330,6 +330,11 @@ class Studio:
                      f"apad,atrim=0:{info['seconds']},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
         path = self.out / f"{name}.mp4"
         ff(*args, "-filter_complex", ";".join(chain), "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", path)
+        gap = -14 - loudness(path)                  # a few lines among long silences can still end up too quiet
+        if 1 < abs(gap) < 30:
+            draft = path.replace(self.out / f"{name}-draft.mp4")
+            ff("-i", draft, "-af", f"volume={gap:.1f}dB,alimiter=limit=0.84:level=false", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", path)
+            draft.unlink()
         return path
 
     def captions(self, video, lines, name, y=.84):
@@ -396,6 +401,12 @@ class Studio:
         for label, ok, detail in report:
             print(f"{'PASS' if ok else 'FAIL'}  {label}: {detail}")
         return report
+
+
+def loudness(path):
+    """Average loudness in LUFS, or -70 for silence."""
+    found = re.findall(r"I:\s+(-?[\d.]+) LUFS", ff("-i", path, "-vn", "-af", "ebur128", "-f", "null", "-"))
+    return float(found[-1]) if found else -70.0
 
 
 def write_wav(path, samples, rate):
