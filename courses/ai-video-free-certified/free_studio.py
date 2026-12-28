@@ -130,14 +130,14 @@ class FreeStudio(Studio):
         key = self._fingerprint(kind, [prompt, size, seconds], files, take)
         suffix = ".png" if kind == "image" else ".mp4"
         path = self._target(name, key, suffix)
-        self.waiting.pop(key, None)
+        self.waiting.pop(f"{name}-{key}", None)
         self.blocked = {k: b for k, b in self.blocked.items() if b["name"] != name}
         if path.exists():
             return path
         job = dict(name=name, kind=kind, prompt=prompt, refs=list(refs), size=size, seconds=seconds, motion=motion, take=take, via=via)
         if self.live:
             if any("-practice-" in Path(f).name for f in files):
-                self.blocked[key] = job
+                self.blocked[path.stem] = job
             elif self._collect(job, key, path) or self._run(job, key, path):
                 return path
         return self._practice(job, key, suffix)
@@ -218,7 +218,7 @@ class FreeStudio(Studio):
         (folder / "card.txt").write_text(
             f"{job['name']} (take {job['take']})\n\nTOOL\n{PROVIDERS[route][0]}\n{STEPS[route, kind].format(length=length)}\n\n"
             f"PROMPT\n{plain(job['prompt'], job['kind'])}\n\nSAVE THE DOWNLOAD AS\n{save_as}\n", encoding="utf-8")
-        self.waiting[key] = {**job, "folder": folder, "save_as": save_as, "why": why, "route": route}
+        self.waiting[save_as.stem] = {**job, "folder": folder, "save_as": save_as, "why": why, "route": route}
 
     # -------------------------------------------------------------- planning and records
     def _note(self, job, status):
