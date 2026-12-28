@@ -483,6 +483,7 @@ const COURSES = [
   {id:'github-actions-certified', name:'GH Actions', fullName:'GitHub Actions for MLOps', icon:'GA', color:'#24292F', colorDim:'#F0F2F4', provider:'GitHub (Self-paced)', cost:'Free', totalDays:7, tags:['CI/CD','MLOps','GitHub','Automation','DevOps'], domains:['IaC','Python'], examLink:'https://skills.github.com/'},
   {id:'prompt-engineering-certified', name:'Prompt Eng', fullName:'Prompt Engineering for Developers', icon:'PE', color:'#E040FB', colorDim:'#FCE4FF', provider:'DeepLearning.AI (Self-paced)', cost:'Free', totalDays:7, tags:['Prompt Engineering','LLMs','Python','AI'], domains:['AI','Python'], examLink:'https://www.deeplearning.ai/short-courses/'},
   {id:'ai-video-certified', name:'AI Video', fullName:'AI Video Creator: Seven Formats in Seven Days', icon:'AV', color:'#D9480F', colorDim:'#FFE8DC', provider:'Self-paced', cost:'~$25', costNote:'About $25 in API credits; practice mode is free.', totalDays:7, tags:['AI Video','Animation','Storytelling','Python'], domains:['AI','Python'], examLink:'https://dev.meta.ai/docs/muse-video'},
+  {id:'ai-video-free-certified', name:'AI Video Free', fullName:'AI Video Creator, Free Edition: Seven Formats for $0', icon:'A0', color:'#0B7A75', colorDim:'#D8F3EF', provider:'Self-paced', cost:'Free', totalDays:7, tags:['AI Video','Animation','Storytelling','Python'], domains:['AI','Python'], examLink:'https://support.google.com/flow/answer/16526234'},
   {id:'ai-agents-certified', name:'AI Agents', fullName:'Building AI Agents with LangGraph', icon:'AG', color:'#6366F1', colorDim:'#EEF2FF', provider:'Self-paced', cost:'Free', totalDays:10, tags:['AI Agents','LangGraph','Python','LLMs','Workflows'], domains:['AI','Python'], examLink:'https://langchain-ai.github.io/langgraph/'},
   {id:'llama-certified', name:'Llama', fullName:'Llama & Local LLMs in Production', icon:'LL', color:'#0057FF', colorDim:'#E6EEFF', provider:'Meta / Ollama (Self-paced)', cost:'Free', totalDays:10, tags:['LLMs','Llama','Ollama','Python','Inference'], domains:['AI','Python'], examLink:'https://llama.meta.com/docs/'},
   {id:'great-expectations-certified', name:'Great Expectations', fullName:'Great Expectations for Data Quality', icon:'GX', color:'#FF6B6B', colorDim:'#FFF0F0', provider:'Great Expectations (Self-paced)', cost:'Free', totalDays:7, tags:['Data Quality','Python','Testing','Data Engineering'], domains:['Data','Python'], examLink:'https://docs.greatexpectations.io/'},
@@ -528,6 +529,7 @@ function timeAgo(ts) {
 
 const NEXT_JOURNEY = {
   'ai-video-certified':    'claude-api-certified',
+  'ai-video-free-certified': 'claude-api-certified',
   'claude-api-certified':  'aws-ml-certified',
   'aws-ml-certified':      'terraform-certified',
   'terraform-certified':   'aws-ml-certified',

@@ -262,6 +262,10 @@ class FreeStudio(Studio):
         if self.blocked:
             print("Blocked until their pictures are real:", ", ".join(b["name"] for b in self.blocked.values()))
 
+    def tools(self):
+        """Names of the tools that made real files so far, for your upload notes."""
+        return sorted({PROVIDERS[r["via"]][0] for r in self._notes() if r["status"] == "saved"})
+
     def report(self):
         """Which tools made the film, and what their terms say. Keep this with your upload."""
         saved = [r for r in self._notes() if r["status"] == "saved"]

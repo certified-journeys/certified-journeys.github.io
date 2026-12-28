@@ -49,6 +49,10 @@ class FreeKit(unittest.TestCase):
             self.addCleanup(p.stop)
 
     def studio(self, live=True, day=2):
+        if live:                                  # stand-in clips are not looked at here, so do not spend time encoding them
+            p = mock.patch.object(studio, "motion_clip", side_effect=lambda img, path, *a, **k: path.write_bytes(b"stand-in") and path)
+            p.start()
+            self.addCleanup(p.stop)
         return free_studio.FreeStudio(day=day, live=live, root=self.root)
 
     def real_clip(self, seconds=2, size=(854, 480)):
